@@ -1,0 +1,37 @@
+:root {
+  color-scheme: dark;
+  --bg: #0b1224;
+  --surface: #121c36;
+  --line: #24315a;
+  --text: #f1f4fb;
+  --sub: #a6b0c8;
+  --blue: #3b82f6;
+  --amber: #fcd34d;
+  --amber2: #f59e0b;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 16px/1.65 Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+main { max-width: 720px; margin: 0 auto; padding: 48px 24px 96px; }
+header { display: flex; align-items: center; gap: 12px; margin-bottom: 40px; }
+header a { color: var(--text); text-decoration: none; font-weight: 600; font-size: 18px; }
+.logo { width: 36px; height: 36px; border-radius: 8px; }
+h1 { font-size: 36px; line-height: 1.15; letter-spacing: -0.02em; font-weight: 600; margin: 0 0 8px; }
+h2 { font-size: 20px; margin: 40px 0 8px; font-weight: 600; color: var(--amber); }
+h3 { font-size: 17px; margin: 24px 0 6px; font-weight: 600; }
+p, li { color: #d7dcea; }
+.meta { color: var(--sub); font-size: 14px; margin-bottom: 32px; }
+a { color: var(--amber); }
+ul, ol { padding-left: 20px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-left: 3px solid var(--amber2); border-radius: 18px; padding: 20px 24px; margin: 24px 0; }
+.card p { margin: 0; }
+hr { border: 0; border-top: 1px solid var(--line); margin: 56px 0 0; }
+footer { margin-top: 64px; color: var(--sub); font-size: 14px; display: flex; gap: 20px; flex-wrap: wrap; }
+footer a { color: var(--sub); }
+footer span { margin-left: auto; }
+.hero p { font-size: 18px; color: var(--sub); max-width: 34em; }
