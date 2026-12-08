@@ -129,6 +129,7 @@
 
     $("#navCenter").innerHTML = `
       <a href="#${APPS[0].id}">${esc(t("nav.apps"))}</a>
+      <a href="#studio">${esc(t("nav.studio"))}</a>
       <a href="#about">${esc(t("nav.about"))}</a>
       <a href="#contact">${esc(t("nav.contact"))}</a>`;
 
@@ -139,6 +140,7 @@
       </ul>
       <p class="drawer-label">Avora</p>
       <ul class="drawer-links">
+        <li><a href="#studio">${esc(t("nav.studio"))}</a></li>
         <li><a href="#about">${esc(t("nav.about"))}</a></li>
         <li><a href="#contact">${esc(t("nav.contact"))}</a></li>
         <li><a href="${esc(SITE.impressum)}">${esc(t("footer.impressum"))}</a></li>
@@ -180,6 +182,26 @@
       </section>`;
     }).join("");
 
+    const STUDIO_ICONS = [
+      `<path d="M8 3h8a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M11 18h2"/>`,
+      `<rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 8h18M8 21h8"/>`,
+      `<path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="8" cy="8" r="1.5"/>`
+    ];
+    const studio = `
+      <section class="panel studio" data-theme="light" id="studio">
+        <div class="studio-inner reveal">
+          <p class="eyebrow" lang="en">${esc(t("studio.eyebrow"))}</p>
+          <h2>${esc(t("studio.title"))}</h2>
+          <p class="lead">${esc(t("studio.body"))}</p>
+          <ul class="studio-grid">
+            ${[1, 2, 3].map((n) => `<li><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${STUDIO_ICONS[n - 1]}</svg><strong>${esc(t(`studio.s${n}t`))}</strong><span>${esc(t(`studio.s${n}`))}</span></li>`).join("")}
+          </ul>
+          <div class="panel-actions static">
+            <a class="btn btn-dark" href="mailto:${esc(SITE.email)}?subject=${encodeURIComponent("Avora Studio · " + t("studio.subject"))}">${esc(t("studio.cta"))}</a>
+          </div>
+        </div>
+      </section>`;
+
     const about = `
       <section class="panel about" data-theme="dark" id="about">
         <div class="about-inner reveal">
@@ -218,7 +240,7 @@
         </footer>
       </section>`;
 
-    $("#main").innerHTML = hero + apps + about + contact;
+    $("#main").innerHTML = hero + apps + studio + about + contact;
     reveal();
     updateHeader();
   }
