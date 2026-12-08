@@ -42,3 +42,10 @@ footer span { margin-left: auto; }
 .points { display: grid; gap: 14px; margin: 56px 0 0; padding: 0; list-style: none; }
 .points li { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 18px 22px; }
 .points strong { color: var(--text); display: block; margin-bottom: 2px; }
+
+/* Even line endings: justified text with hyphenation */
+p, li { text-wrap: pretty; }
+@media (min-width: 640px) {
+  p, li { text-align: justify; -webkit-hyphens: auto; hyphens: auto; }
+  .hero p, .support { text-align: center; }
+}
