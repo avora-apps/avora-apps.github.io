@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Avora Apps · Small apps. Calm days.</title>
+<meta name="description" content="Avora Apps makes simple, private mobile apps for everyday life.">
+<meta name="theme-color" content="#0b0c10">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Avora Apps">
+<meta property="og:title" content="Avora Apps · Small apps. Calm days.">
+<meta property="og:description" content="Simple, private mobile apps for everyday life.">
+<meta property="og:image" content="https://avora-apps.github.io/assets/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<!-- Aşağıdaki içerik JavaScript kapalıyken de görünsün diye gömülüdür (İngilizce).
+     JavaScript açıkken main.js aynı yapıyı ziyaretçinin diline göre yeniden çizer.
+     Metinleri değiştirmek için i18n.js / apps.js dosyalarını düzenleyin. -->
+<a class="skip" href="#main">Apps</a>
+<header class="site-header" id="siteHeader" data-on="dark">
+  <a class="logo" href="#top" aria-label="Avora Apps"><svg class="mark" viewBox="0 0 100 100" fill="none" aria-hidden="true"><path d="M18 82 L50 20 L82 82" stroke="currentColor" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"></path><path class="mark-sun" d="M33 82 A17 17 0 0 1 67 82 Z" fill="currentColor"></path></svg><span>AVORA</span></a>
+  <nav class="nav-center" id="navCenter">
+    <a href="#okloop">Apps</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <div class="nav-right">
+    <button class="nav-btn lang-btn" id="langOpen" aria-haspopup="dialog" aria-label="Language"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"></path></svg><span id="langCode">EN</span></button>
+    <button class="nav-btn" id="menuOpen" aria-expanded="false" aria-controls="drawer">Menu</button>
+  </div>
+</header>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-hidden="true" tabindex="-1">
+  <button class="icon-btn drawer-close" data-close aria-label="Close menu"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg></button>
+  <div id="drawerBody"></div>
+</aside>
+<div class="lang-sheet" id="langSheet" role="dialog" aria-modal="true" aria-hidden="true" tabindex="-1">
+  <div class="lang-card">
+    <div class="lang-head"><span id="langTitle">Language</span><button class="icon-btn" data-close><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg></button></div>
+    <ul class="lang-grid"><li><button data-lang="en" lang="en" dir="ltr" class="is-active"><span>English</span><small>EN</small></button></li><li><button data-lang="tr" lang="tr" dir="ltr"><span>Türkçe</span><small>TR</small></button></li><li><button data-lang="de" lang="de" dir="ltr"><span>Deutsch</span><small>DE</small></button></li><li><button data-lang="fa" lang="fa" dir="rtl"><span>فارسی</span><small>FA</small></button></li><li><button data-lang="ar" lang="ar" dir="rtl"><span>العربية</span><small>AR</small></button></li><li><button data-lang="zh" lang="zh" dir="ltr"><span>中文</span><small>ZH</small></button></li><li><button data-lang="es" lang="es" dir="ltr"><span>Español</span><small>ES</small></button></li><li><button data-lang="hi" lang="hi" dir="ltr"><span>हिन्दी</span><small>HI</small></button></li><li><button data-lang="fr" lang="fr" dir="ltr"><span>Français</span><small>FR</small></button></li></ul>
+  </div>
+</div>
+
+<main id="main">
+  <section class="panel hero" data-theme="dark" id="top">
+    <div class="dawn" aria-hidden="true"><div class="sky"></div><div class="sun-glow"></div><div class="sun"></div><div class="horizon"></div><div class="stars"></div></div>
+    <div class="panel-head reveal">
+      <h1 class="wordmark">AVORA</h1>
+      <p class="hero-tag">Small apps. Calm days.</p>
+      <p class="hero-sub">Simple, private mobile apps for everyday life.</p>
+    </div>
+    <div class="panel-actions reveal">
+      <a class="btn btn-white" href="#okloop">Explore apps</a>
+      <a class="btn btn-glass-dark" href="#about">Our story</a>
+    </div>
+  </section>
+
+  <section class="panel app-panel" data-theme="light" id="okloop" style="--bg:#fbf7f2;--a:#2e7d5b;--a2:#2e7d5b">
+    <div class="panel-head reveal"><p class="eyebrow">Daily check-in</p><h2>OKloop</h2><p class="tagline">One tap a day. Someone always knows you're OK.</p><p class="platforms">iOS · Android</p></div>
+    <div class="panel-visual reveal"><img class="app-icon static-icon" src="okloop/icon.svg" alt="" width="96" height="96"></div>
+    <div class="panel-actions reveal"><a class="btn btn-dark" href="okloop/">Learn more</a><a class="btn btn-glass" href="okloop/privacy.html">Privacy</a></div>
+  </section>
+
+  <section class="panel app-panel" data-theme="dark" id="halalfoodradar" style="--bg:#07100d;--a:#13805f;--a2:#e8c976">
+    <div class="panel-head reveal"><p class="eyebrow">Halal food scanner</p><h2>Halal Food Radar</h2><p class="tagline">Is it halal? Know in seconds.</p><p class="platforms">iOS · Android</p></div>
+    <div class="panel-visual reveal"><img class="app-icon static-icon" src="halalfoodradar/icon.svg" alt="" width="96" height="96"></div>
+    <div class="panel-actions reveal"><a class="btn btn-white" href="halalfoodradar/">Learn more</a><a class="btn btn-glass-dark" href="halalfoodradar/privacy.html">Privacy</a></div>
+  </section>
+
+  <section class="panel app-panel" data-theme="dark" id="lighto" style="--bg:#07080a;--a:#4f8cff;--a2:#4f8cff">
+    <div class="panel-head reveal"><p class="eyebrow">Phone &amp; photo cleaner</p><h2>Lighto</h2><p class="tagline">A lighter iPhone, in minutes.</p><p class="platforms">iOS</p></div>
+    <div class="panel-visual reveal"><img class="app-icon static-icon" src="lighto/icon.svg" alt="" width="96" height="96"></div>
+    <div class="panel-actions reveal"><a class="btn btn-white" href="lighto/">Learn more</a><a class="btn btn-glass-dark" href="lighto/privacy.html">Privacy</a></div>
+  </section>
+
+  <section class="panel app-panel" data-theme="dark" id="platesure" style="--bg:#08090b;--a:#ff7a45;--a2:#ff7a45">
+    <div class="panel-head reveal"><p class="eyebrow">AI calorie tracker</p><h2>PlateSure</h2><p class="tagline">Know exactly what's on your plate.</p><p class="platforms">iOS · Android</p></div>
+    <div class="panel-visual reveal"><span class="app-icon mono static-icon" style="--a:#ff7a45" aria-hidden="true">P</span></div>
+    <div class="panel-actions reveal"><a class="btn btn-white" href="platesure/">Learn more</a><a class="btn btn-glass-dark" href="platesure/privacy.html">Privacy</a></div>
+  </section>
+
+  <section class="panel app-panel" data-theme="light" id="skinblush" style="--bg:#fbf3f3;--a:#c4607a;--a2:#c4607a">
+    <div class="panel-head reveal"><p class="eyebrow">AI skin analysis</p><h2>SkinBlush</h2><p class="tagline">Your skin, understood.</p><p class="platforms">iOS · Android</p></div>
+    <div class="panel-visual reveal"><span class="app-icon mono static-icon" style="--a:#c4607a" aria-hidden="true">S</span></div>
+    <div class="panel-actions reveal"><a class="btn btn-dark" href="skinblush/">Learn more</a><a class="btn btn-glass" href="skinblush/privacy.html">Privacy</a></div>
+  </section>
+
+  <section class="panel app-panel" data-theme="light" id="pawlyn" style="--bg:#fbf8f3;--a:#2f8f83;--a2:#2f8f83">
+    <div class="panel-head reveal"><p class="eyebrow">Pet health &amp; care</p><h2>Pawlyn</h2><p class="tagline">Your pet's health, all in one place.</p><p class="platforms">iOS · Android</p></div>
+    <div class="panel-visual reveal"><img class="app-icon static-icon" src="pawlyn/icon.svg" alt="" width="96" height="96"></div>
+    <div class="panel-actions reveal"><a class="btn btn-dark" href="pawlyn/">Learn more</a><a class="btn btn-glass" href="pawlyn/privacy.html">Privacy</a></div>
+  </section>
+
+  <section class="panel app-panel" data-theme="light" id="ovelo" style="--bg:#f5f3ee;--a:#1f6b56;--a2:#e06b3b">
+    <div class="panel-head reveal"><p class="eyebrow">Documents &amp; bills</p><h2>Ovelo</h2><p class="tagline">Your household paperwork, in one private place.</p><p class="platforms">iOS · Android</p></div>
+    <div class="panel-visual reveal"><img class="app-icon static-icon" src="ovelo/icon.svg" alt="" width="96" height="96"></div>
+    <div class="panel-actions reveal"><a class="btn btn-dark" href="ovelo/">Learn more</a><a class="btn btn-glass" href="ovelo/privacy.html">Privacy</a></div>
+  </section>
+
+  <section class="panel app-panel" data-theme="dark" id="tefter" style="--bg:#0b1224;--a:#3b82f6;--a2:#3b82f6">
+    <div class="panel-head reveal"><p class="eyebrow">Credit book</p><h2>Tefter</h2><p class="tagline">Your shop's credit book, in your pocket.</p><p class="platforms">iOS · Android</p></div>
+    <div class="panel-visual reveal"><img class="app-icon static-icon" src="tefter/icon.svg" alt="" width="96" height="96"></div>
+    <div class="panel-actions reveal"><a class="btn btn-white" href="tefter/">Learn more</a><a class="btn btn-glass-dark" href="tefter/privacy.html">Privacy</a></div>
+  </section>
+
+  <section class="panel about" data-theme="dark" id="about">
+    <div class="about-inner reveal">
+      <div class="about-mark"><svg class="mark" viewBox="0 0 100 100" fill="none" aria-hidden="true"><path d="M18 82 L50 20 L82 82" stroke="currentColor" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"></path><path class="mark-sun" d="M33 82 A17 17 0 0 1 67 82 Z" fill="currentColor"></path></svg></div>
+      <p class="eyebrow">About</p>
+      <h2>Avora means a new dawn.</h2>
+      <p class="lead">We build small, focused apps that respect your privacy. No clutter, no noise. Just the one thing you need, done well, so your day feels a little lighter.</p>
+    </div>
+  </section>
+
+  <section class="panel contact" data-theme="light" id="contact">
+    <div class="contact-inner reveal">
+      <p class="eyebrow">Contact</p>
+      <h2>Say hello.</h2>
+      <p class="lead">Questions, feedback or support for any of our apps. We read every message.</p>
+      <div class="panel-actions static"><a class="btn btn-dark" href="mailto:emmdnn@gmail.com">Email us</a></div>
+      <a class="mail" href="mailto:emmdnn@gmail.com" dir="ltr">emmdnn@gmail.com</a>
+    </div>
+    <footer class="site-footer">
+      <a class="foot-logo" href="#top"><svg class="mark" viewBox="0 0 100 100" fill="none" aria-hidden="true"><path d="M18 82 L50 20 L82 82" stroke="currentColor" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"></path><path class="mark-sun" d="M33 82 A17 17 0 0 1 67 82 Z" fill="currentColor"></path></svg><span>© 2026 Avora Apps</span></a>
+      <span class="foot-sep"></span>
+      <a href="lighto/impressum.html">Impressum</a>
+      <a href="mailto:emmdnn@gmail.com">Contact</a>
+      <span class="foot-rights">All rights reserved.</span>
+    </footer>
+  </section>
+</main>
+
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/apps.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>
