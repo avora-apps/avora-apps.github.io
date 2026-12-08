@@ -144,6 +144,7 @@
         <li><a href="#studio">${esc(t("nav.studio"))}</a></li>
         <li><a href="#about">${esc(t("nav.about"))}</a></li>
         <li><a href="#contact">${esc(t("nav.contact"))}</a></li>
+        <li><a href="privacy.html">${esc(t("app.privacy"))}</a></li>
         <li><a href="${esc(SITE.impressum)}">${esc(t("footer.impressum"))}</a></li>
       </ul>
       <button class="drawer-lang" data-open-lang>${GLOBE}<span>${esc(L.label)}</span></button>`;
@@ -254,6 +255,7 @@
         <footer class="site-footer">
           <a class="foot-logo" href="#top">${LOGO}<span>© ${SITE.year} ${esc(SITE.name)}</span></a>
           <span class="foot-sep"></span>
+          <a href="privacy.html">${esc(t("app.privacy"))}</a>
           <a href="${esc(SITE.impressum)}">${esc(t("footer.impressum"))}</a>
           <a href="mailto:${esc(SITE.email)}">${esc(t("nav.contact"))}</a>
           <span class="foot-rights">${esc(t("footer.rights"))}</span>
