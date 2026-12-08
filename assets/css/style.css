@@ -318,6 +318,25 @@ button { font: inherit; color: inherit; }
 .icon-row a:hover { transform: translateY(-4px); opacity: 1; }
 .icon-row .app-icon { width: 46px; height: 46px; }
 
+/* ---------- Studio (işletmeler için) ---------- */
+.studio { background: #fff; color: var(--ink); justify-content: center; }
+.studio::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: radial-gradient(60% 45% at 50% 0%, rgba(242,180,90,.14), transparent 70%);
+}
+.studio-inner { max-width: 980px; margin: auto 0; }
+.studio .eyebrow { color: #b0742f; opacity: 1; }
+.studio h2 { font-size: clamp(34px, 5.2vw, 56px); line-height: 1.08; max-width: 18ch; margin-inline: auto; }
+.studio .lead { color: var(--ink-2); opacity: 1; max-width: 62ch; margin-inline: auto; }
+.studio-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 44px; text-align: start; }
+.studio-grid li {
+  display: flex; flex-direction: column; gap: 8px; padding: 24px 22px;
+  border-radius: 16px; background: #f6f4ef; box-shadow: inset 0 0 0 1px rgba(0,0,0,.04);
+}
+.studio-grid svg { color: #b0742f; margin-bottom: 4px; }
+.studio-grid strong { font-weight: 500; font-size: 17px; }
+.studio-grid span { font-size: 14px; line-height: 1.55; color: var(--ink-2); }
+
 /* ---------- Contact + footer ---------- */
 .contact { background: #f6f4ef; color: var(--ink); padding-bottom: 0; }
 .contact .eyebrow { color: #b0742f; opacity: 1; }
@@ -364,6 +383,9 @@ button { font: inherit; color: inherit; }
   .btn { min-width: 0; width: 100%; }
   .lang-grid { grid-template-columns: repeat(2, 1fr); }
   .about-grid { gap: 10px; }
+  .studio-grid { grid-template-columns: 1fr; gap: 10px; margin-top: 30px; }
+  .studio-grid li { display: grid; grid-template-columns: auto 1fr; column-gap: 14px; row-gap: 2px; padding: 16px 18px; }
+  .studio-grid svg { grid-row: span 2; margin: 2px 0 0; }
   .panel-index { display: none; }
   .sun { width: 78vw; }
   .logo span { font-size: 14px; }
