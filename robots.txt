@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://avoraapps.com/sitemap.xml
