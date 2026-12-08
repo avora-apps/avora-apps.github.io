@@ -34,10 +34,25 @@
     return `<span class="app-icon mono ${cls}" style="--a:${a.accent}" aria-hidden="true">${esc(a.name.charAt(0))}</span>`;
   }
 
+  // Real screen in the visitor's language, else English, else the drawn mockup.
+  function screenFor(a) {
+    const langs = (a.screens || "").split(" ").filter(Boolean);
+    const l = langs.includes(lang) ? lang : (langs.includes("en") ? "en" : "");
+    return l ? `assets/img/screens/${a.id}-${l}.webp` : "";
+  }
+
   function phone(a) {
-    return `
-      <div class="phone" style="--a:${a.accent};--a2:${a.accent2 || a.accent};--pbg:${a.bg}" data-mode="${a.mode}" aria-hidden="true">
-        <div class="phone-screen">
+    const src = screenFor(a);
+    const shell = (inner, cls = "") => `
+      <div class="phone${cls}" style="--a:${a.accent};--a2:${a.accent2 || a.accent};--pbg:${a.bg}" data-mode="${a.mode}" aria-hidden="true">
+        <div class="phone-screen">${inner}</div>
+      </div>`;
+    if (src) {
+      return shell(`
+          <img class="phone-shot" src="${src}" alt="" width="720" height="1560" loading="lazy" decoding="async">
+          ${a.island === false ? "" : '<div class="phone-island"></div>'}`, " has-shot");
+    }
+    return shell(`
           <div class="phone-island"></div>
           <div class="phone-status"><span>9:41</span><span class="bars"><i></i><i></i><i></i></span></div>
           <div class="phone-hero">${appIcon(a, "lg")}<strong>${esc(a.name)}</strong></div>
@@ -47,9 +62,7 @@
             <span class="ui-row"><b></b><i></i></span>
             <span class="ui-row"><b></b><i class="s"></i></span>
           </div>
-          <div class="phone-home"></div>
-        </div>
-      </div>`;
+          <div class="phone-home"></div>`);
   }
 
   const mailto = (subject) => `mailto:${esc(SITE.email)}?subject=${encodeURIComponent(subject)}`;
