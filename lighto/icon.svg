@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="38%" r="75%">
+      <stop offset="0" stop-color="#16202F"/>
+      <stop offset="0.55" stop-color="#0B0E13"/>
+      <stop offset="1" stop-color="#07080A"/>
+    </radialGradient>
+    <linearGradient id="ring" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#4F8CFF"/>
+      <stop offset="1" stop-color="#7CE0FF"/>
+    </linearGradient>
+    <linearGradient id="vane" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#C9D3E3"/>
+    </linearGradient>
+    <linearGradient id="vane2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#E6ECF5"/>
+      <stop offset="1" stop-color="#AEBBD0"/>
+    </linearGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="18"/>
+    </filter>
+  </defs>
+  <rect width="1024" height="1024" fill="url(#bg)"/>
+  <path d="M 704.8362829059618 282.18666706430656 A 300 300 0 1 1 409.3939570022992 230.09221376422755" fill="none" stroke="url(#ring)" stroke-width="38" stroke-linecap="round"/>
+  <circle cx="409.3939570022992" cy="230.09221376422755" r="34" fill="#7CE0FF" filter="url(#glow)" opacity="0.9"/>
+  <circle cx="409.3939570022992" cy="230.09221376422755" r="16" fill="#FFFFFF"/>
+  
+  <g transform="rotate(35 512 530)">
+    <!-- left (wider) half of the vane -->
+    <path d="M512 290 C 446 352, 414 468, 424 606 C 452 640, 486 664, 512 684 Z" fill="url(#vane)"/>
+    <!-- right (narrower) half -->
+    <path d="M512 290 C 566 356, 592 462, 584 590 C 562 620, 536 650, 512 676 Z" fill="url(#vane2)"/>
+    <!-- splits in the vane, cut with the background colour -->
+    <clipPath id="vclip">
+      <path d="M512 290 C 446 352, 414 468, 424 606 C 452 640, 486 664, 512 684 Z"/>
+      <path d="M512 290 C 566 356, 592 462, 584 590 C 562 620, 536 650, 512 676 Z"/>
+    </clipPath>
+    <path clip-path="url(#vclip)" d="M396 506 L478 552 M414 402 L486 452 M614 486 L540 532" stroke="#0D1118" stroke-width="12" stroke-linecap="round"/>
+    <!-- quill -->
+    <path d="M512 310 L512 770" stroke="#0D1118" stroke-width="6" stroke-linecap="round" opacity="0.6"/>
+    <path d="M512 684 L512 770" stroke="#F5F6F8" stroke-width="12" stroke-linecap="round"/>
+  </g></svg>
