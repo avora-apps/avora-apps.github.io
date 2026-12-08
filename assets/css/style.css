@@ -1,7 +1,17 @@
 /* =========================================================================
    AVORA APPS — sade · şık · minimal
-   Not: Harici font yüklenmez (gizlilik / GDPR). Sistem fontları kullanılır.
+   Not: Harici font servisi yok (gizlilik / GDPR). Sistem fontları kullanılır.
+   Farsça için Vazirmatn kendi sunucumuzdan gelir (assets/fonts, SIL OFL 1.1)
+   ve yalnızca Farsça sayfada, yalnızca Arap harfleri için indirilir.
    ========================================================================= */
+@font-face {
+  font-family: "Avora Vazirmatn";
+  src: url("../fonts/vazirmatn.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+200C-200F, U+FB50-FDFF, U+FE70-FEFF;
+}
 :root {
   --ink: #171a20;
   --ink-2: #393c41;
@@ -16,6 +26,13 @@
           "Noto Sans", "Noto Sans Arabic", "Vazirmatn", Tahoma, "Noto Sans Devanagari", "Nirmala UI", "PingFang SC", "Microsoft YaHei", sans-serif;
   --header-h: 60px;
 }
+html[lang="fa"] {
+  --font: "Avora Vazirmatn", -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+/* Arap harfleri harf aralığıyla kopar: Farsça ve Arapçada sıfırla */
+html[lang="fa"] :is(h1:not(.wordmark), h2, h3, .eyebrow:not([lang="en"]), .hero-tag),
+html[lang="ar"] :is(h1:not(.wordmark), h2, h3, .eyebrow:not([lang="en"]), .hero-tag) { letter-spacing: 0; }
+html[lang="fa"] .lead, html[lang="fa"] .hero-sub { line-height: 1.85; }
 
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-snap-type: y mandatory; overflow-x: clip; }
