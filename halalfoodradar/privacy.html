@@ -14,23 +14,22 @@
   <header><img class="logo" src="icon.svg" alt=""><a href="./">Halal Food Radar</a></header>
 
   <h1>Privacy Policy</h1>
-  <p class="meta">Effective December 6, 2026</p>
+  <p class="meta">Effective December 9, 2026</p>
 
-  <div class="card"><p><strong>In short:</strong> Halal Food Radar has no accounts, no ads and no tracking. Your history, saved products and settings stay on your phone. Barcodes are looked up in the public Open Food Facts database. When you check a photo, it is sent to our server only to be analyzed, and we do not store it.</p></div>
+  <div class="card"><p><strong>In short:</strong> Halal Food Radar has no accounts and no analytics. The free version shows ads from Google AdMob; Premium has no ads. Your history, saved products and settings stay on your phone. Barcodes are looked up in the public Open Food Facts database. When you check a photo, it is sent to our server only to be analyzed by Anthropic's AI, and we do not store it. To delete your data, see <a href="#delete">section 12</a>.</p></div>
 
-  <p>This policy explains what information the Halal Food Radar app ("Halal Food Radar", "we", "us") handles, why, and the choices you have. It applies to the Halal Food Radar mobile app and this website. Halal Food Radar is made by Avora Apps (see section 14).</p>
+  <p>This policy explains what information the Halal Food Radar app ("Halal Food Radar", "we", "us") handles, why, and the choices you have. It applies to the Halal Food Radar mobile app and this website. Halal Food Radar is made by Avora Apps (see section 16).</p>
 
   <h2>1. Information that stays on your device</h2>
-  <p>The following is stored only on your phone and is never sent to us:</p>
+  <p>The following is stored only on your phone. We don't receive a copy of it:</p>
   <ul>
-    <li>Your scan history and saved products, with their results</li>
+    <li>Your scan history and saved products, with their results and the photos you checked</li>
     <li>Your settings: the school of thought you chose, your allergies, language and appearance</li>
-    <li>A random app identifier created on your device (it is not linked to your name, email, phone number or advertising ID)</li>
   </ul>
-  <p>You can delete your history in <em>History → Clear history</em> and remove saved products one by one. Uninstalling the app deletes everything.</p>
+  <p>The app also creates a random app identifier on your device. It is not linked to your name, email, phone number or advertising ID. It is sent only for the purposes described below: daily photo-check limits (sections 3 and 5), purchases (section 7) and rewarded ads (section 8).</p>
 
   <h2>2. Barcode lookups and product search</h2>
-  <p>When you scan or type a barcode, or search for a product by name, the app sends the barcode or your search words, and your language, directly to <strong>Open Food Facts</strong>, a free public food database run by the non-profit Open Food Facts association in France. The app also checks your saved products there about once a day, so it can tell you if a recipe changed. Open Food Facts receives your IP address as part of the connection. No app identifier or other information about you is sent. See the <a href="https://world.openfoodfacts.org/privacy">Open Food Facts privacy policy</a>.</p>
+  <p>When you scan or type a barcode, or search for a product by name, the app sends the barcode or your search words, and your language, directly to <strong>Open Food Facts</strong>, a free public food database run by the non-profit Open Food Facts association in France. The app also asks Open Food Facts for halal-labelled alternatives in the same product category, and checks your saved products there about once a day, so it can tell you if a recipe changed. Open Food Facts receives your IP address as part of the connection. No app identifier or other information about you is sent. See the <a href="https://world.openfoodfacts.org/privacy">Open Food Facts privacy policy</a>.</p>
 
   <h2>3. Photo checks</h2>
   <p>When you photograph an ingredient list, a halal logo or a meal, the app sends our server:</p>
@@ -41,23 +40,28 @@
     <li>Your app language, so the result comes back in your language</li>
     <li>Your random app identifier, for the daily limits in section 5</li>
   </ul>
-  <p>Our server forwards the photo to our AI provider, <strong>Anthropic</strong>, which reads it and returns the result. We do not store your photos on our servers. Anthropic processes this content to provide the service under its commercial terms, which do not allow it to use our customers' API inputs to train its models. The legal basis is providing the service you request (Art. 6(1)(b) GDPR).</p>
+  <p>Our server runs on <strong>Cloudflare</strong> and forwards the photo to our AI provider, <strong>Anthropic</strong> (Claude API), which reads it and returns the result. We do not store your photos on our servers: each photo is used only to produce your result and is then discarded. Anthropic processes this content to provide the service under its commercial terms, which do not allow it to use our customers' API inputs to train its models. The legal basis is providing the service you request (Art. 6(1)(b) GDPR).</p>
   <p>Before your first photo check, the app shows this and asks for your permission. You can withdraw it at any time in <em>Settings → AI photo checks</em>; the app will then ask again before the next photo. Barcode checks never send anything to our server.</p>
   <p>Please photograph only the product, not people or personal documents.</p>
 
   <h2>4. Religious beliefs</h2>
-  <p>Using a halal checker, or choosing a school of thought, may say something about your religious beliefs. We never ask for your religion and do not record it. Your chosen school stays on your phone and is sent only together with a photo check, as described in section 3. It is not stored by us and is not linked to your name or any account. Where this counts as special category data, the legal basis is your explicit consent (Art. 9(2)(a) GDPR), which you give on the permission screen before your first photo check. You can withdraw it at any time in <em>Settings → AI photo checks</em>, or by choosing "Cautious" in Settings.</p>
+  <p>Using a halal checker, or choosing a school of thought, may say something about your religious beliefs. We never ask for your religion and do not record it. Your chosen school stays on your phone and is sent only together with a photo check, as described in section 3. It is not stored by us, is not linked to your name or any account, and is never shared with advertisers. Where this counts as special category data, the legal basis is your explicit consent (Art. 9(2)(a) GDPR), which you give on the permission screen before your first photo check. You can withdraw it at any time in <em>Settings → AI photo checks</em>, or by choosing "Cautious" in Settings.</p>
 
   <h2>5. Usage limits and abuse prevention</h2>
-  <p>To enforce daily photo-check limits and prevent abuse, our server keeps a counter of how many checks were made today for each app identifier and for each IP address. These counters are deleted automatically after about 26 hours. Our hosting provider, <strong>Cloudflare</strong>, processes your IP address to deliver the service. The legal basis is our legitimate interest in a secure, fairly used service (Art. 6(1)(f) GDPR).</p>
+  <p>To enforce daily photo-check limits and prevent abuse, our server keeps small counters: how many checks were made today for each app identifier and for each IP address, how many extra checks an app identifier earned today by watching a rewarded ad (section 8), and how many reports were sent from an IP address today. These counters contain only the identifier or IP address and a number, and are deleted automatically after about 26 hours. Our hosting provider, <strong>Cloudflare</strong>, processes your IP address to deliver the service. The legal basis is our legitimate interest in a secure, fairly used service (Art. 6(1)(f) GDPR).</p>
 
   <h2>6. Reports of wrong results</h2>
   <p>If you use <em>Report a wrong result</em>, the app sends us the product's barcode and name, the result it showed, the ingredients it flagged, your language and the note you write. We keep reports for up to 180 days to fix mistakes, without your app identifier. Please don't write personal information in the note. The legal basis is our legitimate interest in giving correct results (Art. 6(1)(f) GDPR).</p>
 
   <h2>7. Purchases</h2>
-  <p>Premium is sold and billed by the Apple App Store or Google Play. We never see your payment details. We use <strong>RevenueCat</strong> to manage purchases: it receives your random app identifier and your purchase records from the store so the app and our server can check whether Premium is active. The legal basis is the performance of your purchase contract (Art. 6(1)(b) GDPR).</p>
+  <p>Premium is sold and billed by the <strong>Apple App Store</strong> or <strong>Google Play</strong>. We never see your payment details. We use <strong>RevenueCat</strong> to manage purchases: it receives your random app identifier, your purchase records (receipts) from the store and basic technical information such as your device type and country, so the app and our server can check whether Premium is active. When you make a photo check, our server asks RevenueCat whether your app identifier has Premium. It remembers a "yes" for 10 minutes, and, so that a short RevenueCat outage doesn't lock you out, remembers that an identifier recently had Premium for up to 3 days. The legal basis is the performance of your purchase contract (Art. 6(1)(b) GDPR).</p>
 
-  <h2>8. Camera, photos and links to other apps</h2>
+  <h2>8. Ads</h2>
+  <p>The free version shows a small ad banner on the home screen and on result screens, and at most one full-screen ad every few scans, shown when you close a scan or a result, never in the middle of one. Premium has no ads. The ads come from <strong>Google AdMob</strong> (Google Ireland Limited; Google LLC). To show ads, limit how often you see them, measure them and prevent fraud, the Google Mobile Ads SDK in the app collects information from your device, such as your device's advertising ID (where allowed), your IP address, device and app information, and how you interact with ads. See <a href="https://policies.google.com/technologies/partner-sites">how Google uses information from apps that use its services</a>. We never give Google or other advertisers your scan history, photos, chosen school of thought or allergies. We allow family-safe ads only and block categories such as alcohol, gambling and dating.</p>
+  <p><strong>Rewarded ads.</strong> When you have used your free photo checks for the day, you can choose to watch a short ad to get a few more. For this, the app gives Google your random app identifier. When you have watched the ad, Google sends our server a signed confirmation with that identifier and a transaction number. We check the signature, add the extra checks to that identifier's daily counter (section 5), and keep the transaction number for 48 hours so the same ad can't be counted twice. Watching a rewarded ad is always optional. The legal basis is providing the extra checks you ask for (Art. 6(1)(b) GDPR).</p>
+  <p><strong>Your choices.</strong> Where the law requires it (for example in the EU, EEA, UK and Switzerland), the app shows Google's consent form (Google User Messaging Platform) before any ads load, and personalized ads are shown only if you agree. If you decline personalized ads, Google may show non-personalized ads, which are based on the app and your general location rather than your profile. You can change your choice at any time in <em>Settings → Ad privacy choices</em>. On iPhone, Apple's App Tracking Transparency prompt asks whether the app may use your advertising identifier; if you say no, it is not used and you still see ads, which may be less relevant. You can change this later in <em>iPhone Settings → Privacy &amp; Security → Tracking</em>. On Android you can reset or delete your advertising ID in your phone's settings. The legal basis is your consent (Art. 6(1)(a) GDPR, § 25(1) TDDDG) where consent is required, and otherwise our legitimate interest in funding the free version (Art. 6(1)(f) GDPR).</p>
+
+  <h2>9. Camera, photos and links to other apps</h2>
   <ul>
     <li><strong>Camera and photo library:</strong> used only when you scan or pick a photo. We see only the photos you choose to check.</li>
     <li><strong>Ask the maker:</strong> opens your own email app with a draft. We don't see or send the email.</li>
@@ -65,27 +69,49 @@
     <li><strong>Halal places:</strong> opens your maps app with a search for halal food. We don't receive your location.</li>
   </ul>
 
-  <h2>9. What we don't do</h2>
+  <h2>10. What we don't do</h2>
   <ul>
-    <li>No accounts, no ads, and no analytics, advertising or cross-app tracking</li>
+    <li>No accounts and no analytics</li>
+    <li>No ads in Premium; in the free version, only the Google AdMob ads described in section 8</li>
+    <li>We never share your scan history, photos, school of thought or allergies with advertisers</li>
     <li>We do not sell or rent your information</li>
     <li>We do not use your photos to train AI models</li>
   </ul>
 
-  <h2>10. Service providers</h2>
+  <h2>11. Service providers</h2>
   <ul>
-    <li><strong>Cloudflare:</strong> hosting of our server</li>
-    <li><strong>Anthropic:</strong> AI analysis of photos</li>
+    <li><strong>Cloudflare:</strong> hosting of our server and its short-lived counters</li>
+    <li><strong>Anthropic:</strong> AI analysis of photos (Claude API)</li>
     <li><strong>Open Food Facts:</strong> product database (contacted directly by the app)</li>
+    <li><strong>Google AdMob and Google User Messaging Platform:</strong> ads in the free version and the ad consent form</li>
     <li><strong>RevenueCat:</strong> purchase management</li>
     <li><strong>Apple App Store / Google Play:</strong> app distribution and billing</li>
   </ul>
   <p>Each provider processes data only to provide its service, under its own privacy policy. Some of them are based in the United States; these transfers rely on the EU-U.S. Data Privacy Framework or the European Commission's standard contractual clauses.</p>
 
-  <h2>11. Security</h2>
-  <p>All communication between the app, our server and Open Food Facts uses encrypted HTTPS connections.</p>
+  <h2 id="delete">12. How to delete your data</h2>
+  <p>Halal Food Radar has no accounts, so there is no account to delete. Almost everything lives on your phone, and you can remove it yourself:</p>
+  <ul>
+    <li><strong>History:</strong> in <em>History</em>, tap the trash icon (<em>Clear history</em>). This deletes all scans and their photos; saved products are kept.</li>
+    <li><strong>Saved products:</strong> open a saved product and tap the bookmark again to remove it.</li>
+    <li><strong>Everything on your phone:</strong> uninstall the app. This deletes your history, saved products, photos, settings and the random app identifier. If you install it again, it creates a new identifier that is not linked to the old one. On Android, if Google backup is turned on for your phone, Android may restore the app's data when you reinstall; clear your history first, or turn off backup for the app, if you don't want that.</li>
+    <li><strong>AI photo checks:</strong> withdraw your permission in <em>Settings → AI photo checks</em>.</li>
+    <li><strong>Ads:</strong> change your choice in <em>Settings → Ad privacy choices</em> (where shown), in your iPhone's tracking settings, or by resetting or deleting your Android advertising ID.</li>
+  </ul>
+  <p>What our server keeps deletes itself automatically. You don't need to do anything:</p>
+  <ul>
+    <li>Photos: not stored at all</li>
+    <li>Daily photo-check counters and extra checks earned from ads: about 26 hours</li>
+    <li>Rewarded-ad transaction numbers: 48 hours</li>
+    <li>Premium status: 10 minutes, and a "recently Premium" marker for up to 3 days</li>
+    <li>Wrong-result reports (without any identifier): up to 180 days. To have a report deleted sooner, email us the date and the product.</li>
+  </ul>
+  <p>Purchase records are kept by RevenueCat and by Apple or Google as long as needed to provide and restore your Premium and to meet legal obligations. To ask us to delete the RevenueCat record, email us with the order number from your Apple or Google receipt. Uninstalling the app does not cancel a subscription: cancel it in your App Store or Google Play account settings. Data held by Google for ads is governed by Google's privacy policy.</p>
 
-  <h2>12. Your rights</h2>
+  <h2>13. Security</h2>
+  <p>All communication between the app, our server and Open Food Facts uses encrypted HTTPS connections. Our server accepts reward confirmations only with a valid Google signature.</p>
+
+  <h2>14. Your rights</h2>
   <p>Under the GDPR you have the right to:</p>
   <ul>
     <li><strong>Access</strong> the personal data we hold about you (Art. 15)</li>
@@ -97,12 +123,12 @@
     <li><strong>Withdraw consent</strong> at any time, without affecting earlier processing (Art. 7(3))</li>
     <li><strong>Complain to a supervisory authority</strong> (Art. 77). The authority responsible for us is the Hessian Commissioner for Data Protection and Freedom of Information (Hessischer Beauftragter für Datenschutz und Informationsfreiheit, HBDI), Gustav-Stresemann-Ring 1, 65189 Wiesbaden, Germany. You may also contact the authority where you live.</li>
   </ul>
-  <p>Because we don't keep your photos and your personal data lives on your device, you control most of it directly. To exercise any right, email us. Since we don't link identifiers to people, we may ask for details such as the date of a report to find related records.</p>
+  <p>Because we don't keep your photos and your personal data lives on your device, you control most of it directly (see section 12). To exercise any right, email us. Since we don't link identifiers to people, we may ask for details such as the date of a report or a purchase order number to find related records.</p>
 
-  <h2>13. Children and changes</h2>
+  <h2>15. Children and changes</h2>
   <p>Halal Food Radar is a general-audience app. It is not directed at children under 16, and we do not knowingly process children's data. If we change this policy, we will update the date at the top and, for significant changes, tell you in the app.</p>
 
-  <h2>14. Data controller and contact</h2>
+  <h2>16. Data controller and contact</h2>
   <p>Avora Apps<br>
   Frankfurt am Main, Germany<br>
   Email: <a href="mailto:support@avoraapps.com">support@avoraapps.com</a><br>
