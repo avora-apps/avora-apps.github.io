@@ -52,6 +52,7 @@
       </div>`;
   }
 
+  const mailto = (subject) => `mailto:${esc(SITE.email)}?subject=${encodeURIComponent(subject)}`;
   const platforms = (a) => [a.ios && "iOS", a.android && "Android"].filter(Boolean).join(" · ");
 
   /* ---------- Header / çekmece / dil penceresi (bir kez) ---------- */
@@ -118,7 +119,7 @@
     document.title = t("meta.title");
     $('meta[name="description"]').setAttribute("content", t("meta.description"));
 
-    $(".skip").textContent = t("nav.apps");
+    $(".skip").textContent = t("a11y.skip");
     $("#langCode").textContent = lang.toUpperCase();
     $("#langOpen").setAttribute("aria-label", t("nav.language"));
     $("#langTitle").textContent = t("nav.language");
@@ -165,18 +166,20 @@
 
     const apps = APPS.map((a, i) => {
       const dark = a.mode === "dark";
+      const soon = a.status === "soon";
       return `
       <section class="panel app-panel" data-theme="${a.mode}" id="${a.id}" style="--bg:${a.bg};--a:${a.accent};--a2:${a.accent2 || a.accent}">
         <div class="panel-head reveal">
           <p class="eyebrow">${esc(t(`apps.${a.id}.category`))}</p>
           <h2>${esc(a.name)}</h2>
           <p class="tagline">${esc(t(`apps.${a.id}.tagline`))}</p>
-          <p class="platforms">${platforms(a)}</p>
+          <p class="platforms">${platforms(a)}${soon ? ` · <span class="soon">${esc(t("app.soon"))}</span>` : ""}</p>
         </div>
         <div class="panel-visual reveal">${phone(a)}</div>
         <div class="panel-actions reveal">
           <a class="btn ${dark ? "btn-white" : "btn-dark"}" href="${esc(a.folder)}">${esc(t("app.learn"))}</a>
           <a class="btn ${dark ? "btn-glass-dark" : "btn-glass"}" href="${esc(a.folder)}privacy.html">${esc(t("app.privacy"))}</a>
+          ${soon ? `<a class="notify" href="${mailto(`${a.name}: ${t("app.notifySubject")}`)}">${esc(t("app.notify"))}</a>` : ""}
         </div>
         <span class="panel-index" aria-hidden="true">${String(i + 1).padStart(2, "0")} / ${String(APPS.length).padStart(2, "0")}</span>
       </section>`;
@@ -196,9 +199,19 @@
           <ul class="studio-grid">
             ${[1, 2, 3].map((n) => `<li><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${STUDIO_ICONS[n - 1]}</svg><strong>${esc(t(`studio.s${n}t`))}</strong><span>${esc(t(`studio.s${n}`))}</span></li>`).join("")}
           </ul>
-          <div class="panel-actions static">
-            <a class="btn btn-dark" href="mailto:${esc(SITE.email)}?subject=${encodeURIComponent("Avora Studio · " + t("studio.subject"))}">${esc(t("studio.cta"))}</a>
+          <h3 class="studio-sub">${esc(t("studio.stepsTitle"))}</h3>
+          <ol class="studio-steps">
+            ${[1, 2, 3].map((n) => `<li><span class="step-no">${n}</span><strong>${esc(t(`studio.step${n}t`))}</strong><span>${esc(t(`studio.step${n}`))}</span></li>`).join("")}
+          </ol>
+          <p class="studio-proof">${esc(t("studio.proof"))}</p>
+          <h3 class="studio-sub">${esc(t("studio.faqTitle"))}</h3>
+          <div class="faq">
+            ${[1, 2, 3, 4, 5].map((n) => `<details><summary>${esc(t(`studio.q${n}`))}</summary><p>${esc(t(`studio.a${n}`))}</p></details>`).join("")}
           </div>
+          <div class="panel-actions static">
+            <a class="btn btn-dark" href="${mailto("Avora Studio · " + t("studio.subject"))}">${esc(t("studio.cta"))}</a>
+          </div>
+          <p class="reply-note">${esc(t("contact.reply"))}</p>
         </div>
       </section>`;
 
@@ -214,6 +227,7 @@
             <div><strong>${LANGS.length}</strong><span>${esc(t("about.stat2"))}</span></div>
             <div><strong><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></strong><span>${esc(t("about.stat3"))}</span></div>
           </div>
+          <p class="privacy-line">${esc(t("about.privacy"))}</p>
           <ul class="icon-row" aria-label="${esc(t("nav.apps"))}">
             ${APPS.map((a) => `<li><a href="#${a.id}" title="${esc(a.name)}">${appIcon(a)}</a></li>`).join("")}
           </ul>
@@ -230,6 +244,12 @@
             <a class="btn btn-dark" href="mailto:${esc(SITE.email)}">${esc(t("contact.cta"))}</a>
           </div>
           <a class="mail" href="mailto:${esc(SITE.email)}" dir="ltr">${esc(SITE.email)}</a>
+          <p class="reply-note">${esc(t("contact.reply"))}</p>
+          <p class="topics">${esc(t("contact.topics"))}
+            <a href="${mailto(t("contact.support"))}">${esc(t("contact.support"))}</a>
+            <a href="${mailto("Avora Studio · " + t("contact.business"))}">${esc(t("contact.business"))}</a>
+            <a href="${mailto(t("contact.press"))}">${esc(t("contact.press"))}</a>
+          </p>
         </div>
         <footer class="site-footer">
           <a class="foot-logo" href="#top">${LOGO}<span>© ${SITE.year} ${esc(SITE.name)}</span></a>
