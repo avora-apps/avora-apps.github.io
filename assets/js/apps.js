@@ -10,7 +10,7 @@
 
 const SITE = {
   name: "Avora Apps",
-  email: "emmdnn@gmail.com",
+  email: "support@avoraapps.com",
   impressum: "lighto/impressum.html",  // mevcut ana sayfadaki künye linki
   year: 2026
 };
