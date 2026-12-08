@@ -35,3 +35,9 @@ footer { margin-top: 64px; color: var(--sub); font-size: 14px; display: flex; ga
 footer a { color: var(--sub); }
 footer span { margin-left: auto; }
 .hero p { font-size: 18px; color: var(--sub); max-width: 34em; }
+
+/* Even line endings: justified text with hyphenation */
+p, li { text-wrap: pretty; }
+@media (min-width: 640px) {
+  p, li { text-align: justify; -webkit-hyphens: auto; hyphens: auto; }
+}
