@@ -44,3 +44,6 @@ p, li { text-wrap: pretty; }
 @media (min-width: 640px) {
   p, li { text-align: justify; -webkit-hyphens: auto; hyphens: auto; }
 }
+
+/* Real app icon */
+.logo { border-radius: 22%; display: block; object-fit: cover; background: none; }
