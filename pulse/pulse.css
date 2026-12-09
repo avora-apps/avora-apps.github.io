@@ -72,3 +72,15 @@ a { color: inherit; }
 .foot a:hover { color: var(--ink); }
 
 @media (min-width: 640px) { .body p, .body li { text-align: justify; -webkit-hyphens: auto; hyphens: auto; } }
+
+/* House promo (our own apps, no third-party ads) */
+.promo { margin-top: 28px; }
+.promo a { display: flex; align-items: center; gap: 16px; padding: 16px 18px; border-radius: 14px; text-decoration: none; color: #fff; background: linear-gradient(135deg, #0b0c10, #2a2219); box-shadow: 0 10px 30px -18px rgba(0,0,0,.5); transition: transform .25s ease; }
+.promo a:hover { transform: translateY(-2px); }
+.promo img { width: 56px; height: 56px; border-radius: 22%; flex: none; }
+.promo .ptxt { display: flex; flex-direction: column; min-width: 0; line-height: 1.4; }
+.promo small { color: var(--dawn); font-size: 12px; font-weight: 600; letter-spacing: .02em; }
+.promo strong { font-size: 18px; }
+.promo .ptxt span { color: rgba(255,255,255,.75); font-size: 14px; }
+.promo .pcta { margin-left: auto; flex: none; font-size: 14px; font-weight: 600; color: var(--dawn); }
+@media (max-width: 520px) { .promo .pcta { display: none; } }

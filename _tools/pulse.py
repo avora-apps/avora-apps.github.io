@@ -111,6 +111,30 @@ def media(p, cls):
     return ""
 
 
+# House promo card shown under every story (our own apps only, no third-party ads).
+# A post may set "app": "<id>" to pick the most relevant app; otherwise it rotates by slug.
+APPS = [
+    ("okloop", "OKloop", "Daily check-in", "One tap a day. Someone always knows you're OK."),
+    ("halalfoodradar", "Halal Food Radar", "Halal food scanner", "Is it halal? Know in seconds."),
+    ("lighto", "Lighto", "Phone & photo cleaner", "A lighter iPhone, in minutes."),
+    ("platesure", "PlateSure", "AI calorie tracker", "Know exactly what's on your plate."),
+    ("skinblush", "SkinBlush", "AI skin analysis", "Your skin, understood."),
+    ("pawlyn", "Pawlyn", "Pet health & care", "Your pet's health, all in one place."),
+    ("ovelo", "Ovelo", "Documents & bills", "Your household paperwork, in one private place."),
+    ("tefter", "Tefter", "Credit book", "Your shop's credit book, in your pocket."),
+]
+
+
+def promo(p):
+    ids = [a[0] for a in APPS]
+    i = ids.index(p["app"]) if p.get("app") in ids else sum(map(ord, p["slug"])) % len(APPS)
+    aid, name, cat, tag = APPS[i]
+    return f"""<aside class="promo"><a href="/{aid}/">
+    <img src="/{aid}/icon.png" alt="" width="64" height="64" loading="lazy">
+    <span class="ptxt"><small>From the makers of Pulse</small><strong>{e(name)}</strong><span>{e(cat)} · {e(tag)}</span></span>
+    <span class="pcta">Coming soon →</span></a></aside>"""
+
+
 def article(p, newer, older):
     url = f"{SITE}/pulse/{p['slug']}/"
     ld = {"@context": "https://schema.org", "@type": "NewsArticle", "headline": p["title"], "description": p["dek"],
@@ -134,6 +158,7 @@ def article(p, newer, older):
   <div class="body">{p["body"]}</div>
   <section class="sources"><h2>Sources</h2><ul>{src}</ul>
   <p class="note">Written by Avora Apps from the sources above. Images marked as AI-generated are illustrations, not photos of the events.</p></section>
+  {promo(p)}
   {nav}
 </main>
 """ + foot()

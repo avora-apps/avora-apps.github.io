@@ -7,6 +7,7 @@ Every run: research, write and publish ONE new story. Work on your own; do not a
 - Build/publish tool: `_tools/pulse.py` (read its docstring: it defines the post fields)
 - Stories: `pulse/posts.json` · images: `pulse/img/` · videos: `pulse/video/`
 - The site is GitHub Pages: pushing to `main` publishes it.
+- Optional field "app": id of our most relevant app (okloop, halalfoodradar, lighto, platesure, skinblush, pawlyn, ovelo, tefter) for the promo card; omit if none fits.
 - Only touch files inside `pulse/` (the tool also updates `sitemap.xml`). Never edit other site pages, never change git config or credentials.
 
 ## Steps
