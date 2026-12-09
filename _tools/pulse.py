@@ -14,6 +14,7 @@ Each post:
   video       optional file name inside pulse/video/ (mp4), "" if none
   body        HTML string: <p>, <h2>, <ul>, <blockquote> only. No outside embeds.
   sources     [{"title": ..., "publisher": ..., "url": ...}]  (at least one)
+  time        optional "HH:MM" (UTC) publish time; orders several stories of the same day
 
 Usage:
   python pulse.py build                 # regenerate pages, feed, sitemap
@@ -48,7 +49,7 @@ def load():
         seen.add(p["slug"])
         datetime.strptime(p["date"], "%Y-%m-%d")
         assert "<script" not in p["body"].lower() and "<iframe" not in p["body"].lower(), "no embeds allowed"
-    return sorted(posts, key=lambda p: (p["date"], p["slug"]), reverse=True)
+    return sorted(posts, key=lambda p: (p["date"], p.get("time", "00:00"), p["slug"]), reverse=True)
 
 
 def nice_date(d):
@@ -184,7 +185,7 @@ def index(posts):
 def feed(posts):
     items = "".join(f"""
   <item><title>{e(p["title"])}</title><link>{SITE}/pulse/{p["slug"]}/</link><guid>{SITE}/pulse/{p["slug"]}/</guid>
-    <pubDate>{format_datetime(datetime.strptime(p["date"], "%Y-%m-%d").replace(hour=9, tzinfo=timezone.utc))}</pubDate><category>{e(p["tag"])}</category><description>{e(p["dek"])}</description></item>""" for p in posts[:30])
+    <pubDate>{format_datetime(datetime.strptime(p["date"] + " " + p.get("time", "09:00"), "%Y-%m-%d %H:%M").replace(tzinfo=timezone.utc))}</pubDate><category>{e(p["tag"])}</category><description>{e(p["dek"])}</description></item>""" for p in posts[:30])
     return f"""<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0"><channel>
   <title>Avora News Pulse</title><link>{SITE}/pulse/</link><description>{e(TAGLINE)}</description><language>en</language>{items}
