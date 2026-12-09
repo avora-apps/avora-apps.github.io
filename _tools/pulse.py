@@ -72,7 +72,7 @@ def head(title, desc, url, image=None, extra=""):
 <meta name="description" content="{e(desc)}">
 <link rel="canonical" href="{e(url)}">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="alternate" type="application/rss+xml" title="Avora Pulse" href="/pulse/feed.xml">
+<link rel="alternate" type="application/rss+xml" title="Avora News Pulse" href="/pulse/feed.xml">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Avora Apps">
 <meta property="og:title" content="{e(title)}">
@@ -85,14 +85,14 @@ def head(title, desc, url, image=None, extra=""):
 <body>
 <header class="top"><div class="wrap">
   <a class="brand" href="/" aria-label="Avora Apps">{LOGO}AVORA</a>
-  <a class="section" href="/pulse/">Pulse</a>
+  <a class="section" href="/pulse/">News Pulse</a>
 </div></header>
 """
 
 
 def foot():
     return f"""<footer class="foot"><div class="wrap">
-  <a href="/">Avora Apps</a><a href="/pulse/">Pulse</a><a href="/pulse/feed.xml">RSS</a><a href="/privacy.html">Privacy</a><a href="/impressum.html">Impressum</a><a href="mailto:support@avoraapps.com">Contact</a><span>© {datetime.now().year} Avora Apps</span>
+  <a href="/">Avora Apps</a><a href="/pulse/">News Pulse</a><a href="/pulse/feed.xml">RSS</a><a href="/privacy.html">Privacy</a><a href="/impressum.html">Impressum</a><a href="mailto:support@avoraapps.com">Contact</a><span>© {datetime.now().year} Avora Apps</span>
 </div></footer>
 {CF}
 </body>
@@ -131,7 +131,7 @@ def promo(p):
     aid, name, cat, tag = APPS[i]
     return f"""<aside class="promo"><a href="/{aid}/">
     <img src="/{aid}/icon.png" alt="" width="64" height="64" loading="lazy">
-    <span class="ptxt"><small>From the makers of Pulse</small><strong>{e(name)}</strong><span>{e(cat)} · {e(tag)}</span></span>
+    <span class="ptxt"><small>From the makers of News Pulse</small><strong>{e(name)}</strong><span>{e(cat)} · {e(tag)}</span></span>
     <span class="pcta">Coming soon →</span></a></aside>"""
 
 
@@ -150,8 +150,8 @@ def article(p, newer, older):
         nav = '<nav class="pager">' + \
               (f'<a href="/pulse/{e(older["slug"])}/"><small>Older</small>{e(older["title"])}</a>' if older else "<span></span>") + \
               (f'<a class="next" href="/pulse/{e(newer["slug"])}/"><small>Newer</small>{e(newer["title"])}</a>' if newer else "") + "</nav>"
-    return head(f'{p["title"]} · Avora Pulse', p["dek"], url, p.get("image"), extra) + f"""<main class="wrap article">
-  <p class="kicker"><a href="/pulse/">Pulse</a><span class="tag">{e(p["tag"])}</span><time datetime="{e(p["date"])}">{nice_date(p["date"])}</time><span>{minutes(p)} min read</span></p>
+    return head(f'{p["title"]} · Avora News Pulse', p["dek"], url, p.get("image"), extra) + f"""<main class="wrap article">
+  <p class="kicker"><a href="/pulse/">News Pulse</a><span class="tag">{e(p["tag"])}</span><time datetime="{e(p["date"])}">{nice_date(p["date"])}</time><span>{minutes(p)} min read</span></p>
   <h1>{e(p["title"])}</h1>
   <p class="dek">{e(p["dek"])}</p>
   {media(p, "hero")}
@@ -174,8 +174,8 @@ def card(p, big=False):
 def index(posts):
     url = f"{SITE}/pulse/"
     body = card(posts[0], True) + '<div class="grid">' + "".join(card(p) for p in posts[1:]) + "</div>" if posts else "<p>First story coming soon.</p>"
-    return head("Avora Pulse · AI and tech news", "Daily AI and technology news from Avora Apps: the surprising, the useful and the much-talked-about, explained simply.", url) + f"""<main class="wrap">
-  <section class="intro"><h1>Pulse</h1><p>{TAGLINE} New stories every day, each with its sources.</p></section>
+    return head("News Pulse · AI and tech news by Avora", "Daily AI and technology news from Avora Apps: the surprising, the useful and the much-talked-about, explained simply.", url) + f"""<main class="wrap">
+  <section class="intro"><h1>News Pulse</h1><p>{TAGLINE} New stories every day, each with its sources.</p></section>
   {body}
 </main>
 """ + foot()
@@ -187,7 +187,7 @@ def feed(posts):
     <pubDate>{format_datetime(datetime.strptime(p["date"], "%Y-%m-%d").replace(hour=9, tzinfo=timezone.utc))}</pubDate><category>{e(p["tag"])}</category><description>{e(p["dek"])}</description></item>""" for p in posts[:30])
     return f"""<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0"><channel>
-  <title>Avora Pulse</title><link>{SITE}/pulse/</link><description>{e(TAGLINE)}</description><language>en</language>{items}
+  <title>Avora News Pulse</title><link>{SITE}/pulse/</link><description>{e(TAGLINE)}</description><language>en</language>{items}
 </channel></rss>
 """
 
