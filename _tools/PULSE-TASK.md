@@ -32,9 +32,14 @@ Two stories are published per day (morning and evening run). Every run: research
    `pulse/img/<slug>.webp` (target < 200 KB). Look at it; regenerate once if poor.
    image_alt = short description; image_note = "AI-generated illustration (Higgsfield). Not a photo."
    If Higgsfield is not available or credits are below 20: publish without image ("image": "") and say so in the report.
-6. Video (rare): only if very visual, no story had a video in the last 7 days, and Higgsfield balance > 250.
-   Quote with estimate_video_cost first; skip if > 40 credits. 5 s, 16:9, same style rules. Save `pulse/video/<slug>.mp4`;
-   compress with ffmpeg if available to < 8 MB (H.264, no audio); never commit a file over 15 MB. Keep the webp as poster.
+6. Video (made with Blender + code, no credits; never use Higgsfield for video): only when running on a computer that has
+   Blender and ffmpeg (the owner's PC does; the cloud usually does not, then skip). At most one story per day gets a video,
+   preferably the morning story, and only if no story already got a video today. Pick the preset that fits the topic:
+   `network` (AI, apps, internet, security), `orbit` (space, satellites, telecom), `helix` (science, biotech, health tech).
+   Run `python _tools/pulse_video.py <slug> --preset <preset> --seconds 5 --samples 16` (takes ~10 min; it renders
+   with Blender headless, adds glow in Python and encodes with ffmpeg to `pulse/video/<slug>.mp4`). Then set
+   "video": "<slug>.mp4" and "video_note": "Animation made by Avora with Blender. Abstract illustration, not footage."
+   Keep the Higgsfield webp as "image" (it is the poster and the share image). If the video step fails, skip it; never block publishing.
 7. Add the story object to `pulse/posts.json` (valid UTF-8 JSON). Run `python _tools/pulse.py build`, fix any error,
    read the generated `pulse/<slug>/index.html` once.
 8. Publish: `python _tools/pulse.py publish "Pulse: <short title>"` (commits, pushes to main, waits until live, pings IndexNow).

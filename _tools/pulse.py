@@ -14,6 +14,7 @@ Each post:
   video       optional file name inside pulse/video/ (mp4), "" if none
   body        HTML string: <p>, <h2>, <ul>, <blockquote> only. No outside embeds.
   sources     [{"title": ..., "publisher": ..., "url": ...}]  (at least one)
+  video_note  optional caption for the video (default: image_note)
   time        optional "HH:MM" (UTC) publish time; orders several stories of the same day
 
 Usage:
@@ -104,8 +105,8 @@ def foot():
 def media(p, cls):
     if p.get("video"):
         poster = f' poster="/pulse/img/{e(p["image"])}"' if p.get("image") else ""
-        return (f'<figure class="{cls}"><video src="/pulse/video/{e(p["video"])}"{poster} controls muted playsinline preload="none"></video>'
-                f'<figcaption>{e(p.get("image_note"))}</figcaption></figure>')
+        return (f'<figure class="{cls}"><video src="/pulse/video/{e(p["video"])}"{poster} autoplay loop muted playsinline preload="metadata" aria-label="{e(p.get("image_alt"))}"></video>'
+                f'<figcaption>{e(p.get("video_note") or p.get("image_note"))}</figcaption></figure>')
     if p.get("image"):
         return (f'<figure class="{cls}"><img src="/pulse/img/{e(p["image"])}" alt="{e(p.get("image_alt"))}" width="1280" height="720">'
                 f'<figcaption>{e(p.get("image_note"))}</figcaption></figure>')
