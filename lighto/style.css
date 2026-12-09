@@ -49,3 +49,6 @@ p, li { text-wrap: pretty; }
   p, li { text-align: justify; -webkit-hyphens: auto; hyphens: auto; }
   .hero p, .support { text-align: center; }
 }
+
+/* Real app icon */
+.logo { border-radius: 22%; display: block; object-fit: cover; background: none; }
