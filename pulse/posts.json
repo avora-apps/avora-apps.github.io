@@ -1,5 +1,36 @@
 [
   {
+    "slug": "cma-probes-meta-whatsapp-rival-ai-agents",
+    "date": "2026-12-10",
+    "time": "10:00",
+    "tag": "AI",
+    "title": "UK watchdog investigates Meta for keeping rival AI agents off WhatsApp",
+    "dek": "Britain's competition regulator has opened a probe into whether Meta is blocking competing AI assistants on WhatsApp while promoting its own agent, Muse, and may order Meta to let rivals back in during the case.",
+    "image": "cma-probes-meta-whatsapp-rival-ai-agents.webp",
+    "image_alt": "Glowing AI orbs waiting outside a garden gate shaped like a chat bubble, with a scale of justice above",
+    "image_note": "AI-generated illustration (Higgsfield). Not a photo.",
+    "body": "<p>Britain's competition watchdog has opened a formal investigation into whether Meta is unfairly keeping rival AI assistants off WhatsApp while giving its own assistant a front-row seat. The Competition and Markets Authority (CMA) announced the probe on 9 December 2026, and said it may order Meta to let competitors back in while the case runs.</p>\n<h2>What happened</h2>\n<p>According to the CMA, Meta launched its AI agent, Muse, to UK users on 23 November, with prominent and direct access to millions of WhatsApp users. The regulator says it is concerned that, at the same time, Meta has been preventing third-party AI agents from reaching their users through WhatsApp, including by withdrawing access that some of them previously had.</p>\n<p>The CMA's chief executive, Sarah Cardell, said the authority is \"concerned that Meta may be preventing consumers from accessing competing AI agents\" through the app.</p>\n<p>The case is being run under the Chapter II prohibition of the UK Competition Act 1998, which bans companies with a dominant market position from abusing it. The CMA stresses that opening an investigation does not mean it has found that the law was broken.</p>\n<h2>A possible temporary order</h2>\n<p>The CMA says it is minded to impose interim measures. If it goes ahead, Meta would have to offer rival AI agents the same terms and conditions that applied before, and let them keep operating on WhatsApp until the investigation ends. No decision has been made yet: the regulator says it will first hear from Meta and consider evidence from other parties.</p>\n<h2>Meta's side</h2>\n<p>In a statement reported by Stocktwits and republished by Yahoo Finance, Meta pushed back, arguing that the CMA's reasoning wrongly treats the WhatsApp Business API as a key distribution channel for chatbots. Meta's position is that people find AI tools through app stores, operating systems, devices and websites instead. Meta also said, according to the same report, that Muse does not run on the WhatsApp Business API.</p>\n<h2>Why it matters</h2>\n<p>Messaging apps are becoming one of the main places where people talk to AI assistants. WhatsApp is used by a huge share of people in the UK, so whoever can sit inside it has an easy route to users. Regulators are increasingly asking whether platform owners can favour their own AI products on the services they control.</p>\n<p>The UK is not alone. The CMA itself notes that the European Commission is investigating Meta over similar concerns and has already imposed its own interim measures to keep WhatsApp open to rival AI agents.</p>\n<h2>What we don't know yet</h2>\n<ul>\n<li>Which specific AI agents lost access: neither the CMA nor the reports we read name them.</li>\n<li>Whether the CMA will actually impose the temporary order, and when.</li>\n<li>How long the full investigation will take, and what the outcome will be.</li>\n</ul>",
+    "sources": [
+      {
+        "title": "CMA launches investigation into Meta preventing rival AI agents being used via WhatsApp",
+        "publisher": "GOV.UK (Competition and Markets Authority)",
+        "url": "https://www.gov.uk/government/news/cma-launches-investigation-into-meta-preventing-rival-ai-agents-being-used-via-whatsapp"
+      },
+      {
+        "title": "British CMA investigates Meta for blocking access to rival AI agents",
+        "publisher": "UPI",
+        "url": "https://www.upi.com/Top_News/World-News/2026/12/09/cma-investigates-meta-ai-agents/5441796841613/"
+      },
+      {
+        "title": "UK's Competition Authority Is Investigating Meta For Blocking Rival AI Bots",
+        "publisher": "Yahoo Finance (Stocktwits)",
+        "url": "https://finance.yahoo.com/technology/ai/articles/uk-competition-authority-investigating-meta-173138736.html"
+      }
+    ],
+    "video": "cma-probes-meta-whatsapp-rival-ai-agents.mp4",
+    "video_note": "Animation made by Avora with Blender. Abstract illustration, not footage."
+  },
+  {
     "slug": "microsoft-warns-ai-agents-neuralese",
     "date": "2026-12-09",
     "tag": "AI",

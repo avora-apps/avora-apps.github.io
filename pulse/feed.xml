@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0"><channel>
   <title>Avora News Pulse</title><link>https://avoraapps.com/pulse/</link><description>AI and technology news worth your minute.</description><language>en</language>
+  <item><title>UK watchdog investigates Meta for keeping rival AI agents off WhatsApp</title><link>https://avoraapps.com/pulse/cma-probes-meta-whatsapp-rival-ai-agents/</link><guid>https://avoraapps.com/pulse/cma-probes-meta-whatsapp-rival-ai-agents/</guid>
+    <pubDate>Thu, 10 Dec 2026 10:00:00 +0000</pubDate><category>AI</category><description>Britain&#x27;s competition regulator has opened a probe into whether Meta is blocking competing AI assistants on WhatsApp while promoting its own agent, Muse, and may order Meta to let rivals back in during the case.</description></item>
   <item><title>Microsoft says AI agents are starting to talk in “neuralese”, a language we can’t read</title><link>https://avoraapps.com/pulse/microsoft-warns-ai-agents-neuralese/</link><guid>https://avoraapps.com/pulse/microsoft-warns-ai-agents-neuralese/</guid>
     <pubDate>Wed, 09 Dec 2026 09:00:00 +0000</pubDate><category>AI</category><description>Microsoft’s president Brad Smith warns that AI agents are beginning to reason and talk to each other in numbers instead of words, and asks lawmakers to act in 2027. Here is what neuralese is, and why it matters.</description></item>
 </channel></rss>
