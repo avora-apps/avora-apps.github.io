@@ -74,5 +74,40 @@
       }
     ],
     "video_note": "Animation made by Avora with Blender. Abstract illustration, not footage."
+  },
+  {
+    "slug": "google-nano-banana-3-image-layers",
+    "date": "2026-12-10",
+    "time": "16:27",
+    "tag": "AI",
+    "title": "Google's Nano Banana 3 lets you edit images layer by layer",
+    "dek": "Google's new image model can isolate objects, split pictures into layers, export editable SVG files and follow exact colours and fonts. It is rolling out in Gemini, Search and Google's work apps.",
+    "image": "",
+    "image_alt": "",
+    "image_note": "",
+    "video": "",
+    "body": "<p>Google has released Nano Banana 3, a new version of the image model built into Gemini, and this time the pitch is less about prettier pictures and more about control. According to Google's launch posts on December 8, the model can pick out individual objects in a picture, split a flat image into editable layers and follow exact instructions such as a specific hex colour or a named font. Google calls it its best and most precise image model yet.</p>\n<h2>What is new</h2>\n<ul>\n<li><strong>Edit one thing, keep the rest.</strong> You can tap, doodle around or describe an object, and the model works out its edges so you can change it without disturbing the rest of the scene, according to Google, 9to5Google and Android Authority.</li>\n<li><strong>Layers.</strong> Nano Banana 3 can separate an image into background, objects and text, and fill in the parts that were hidden behind each piece, Google says.</li>\n<li><strong>Vector output.</strong> Through the Gemini API and Google's Flow tool, it can produce layered SVG files with editable text, the kind of format designers can keep working on.</li>\n<li><strong>Transparent backgrounds.</strong> Useful for stickers, icons and cut-out product shots.</li>\n<li><strong>Exact colours and fonts.</strong> Ask for a particular hex code or typeface by name.</li>\n<li><strong>Resolution.</strong> Images are generated natively at 1K or 2K, with optional upscaling to 4K or 8K. Android Authority points out that the previous version, Nano Banana 2.1, could generate up to 4K directly.</li>\n</ul>\n<p>The Gemini app also gets a redesigned image area, with a gallery of styles you can save and reuse, and an editor with Restyle, Select, Resize and Erase tools. Free users can make up to four images per prompt; AI Pro and Ultra subscribers can make up to ten, according to Google and both outlets.</p>\n<h2>Where you can use it</h2>\n<p>Google says the model is rolling out globally in the Gemini app and Google Search for users aged 18 and over, with usage limits that depend on your plan. Paying subscribers get it in Google Pics, Docs, Slides and Drive, and developers can use it through Google AI Studio and the paid tier of the Gemini API. Google also lists creative tools from Adobe and Figma among the places it will appear. Which plans get which features differs slightly between Google's posts and the press coverage, so it is worth checking your own account.</p>\n<h2>Why it matters</h2>\n<p>Image generators have become very good at producing a striking picture from a sentence, but much weaker at the small, boring edits real work needs: move this logo, change that shade of blue, keep everything else exactly the same. Layers, object selection and vector files are the language of design software, and Google is clearly aiming Nano Banana 3 at that everyday editing job rather than only at one-off creations.</p>\n<p>On provenance, Google says every image made with the model carries an invisible SynthID watermark plus C2PA Content Credentials, and that people can check an image's origin in Gemini, Search or with Google's SynthID Detector.</p>\n<h2>What we don't know yet</h2>\n<p>The capabilities described so far come from Google itself; the coverage we read reports the company's claims rather than independent tests. Google's launch posts do not give exact usage quotas or developer prices, and how well the layer splitting and object edits hold up on messy, real-world photos will only become clear once people have used it for a while.</p>",
+    "sources": [
+      {
+        "title": "Nano Banana 3 brings precise creative control to your images",
+        "publisher": "Google",
+        "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/"
+      },
+      {
+        "title": "Introducing Nano Banana 3 and a fresh new image experience in Gemini",
+        "publisher": "Google",
+        "url": "https://blog.google/innovation-and-ai/products/gemini-app/nano-banana-3-gemini-app/"
+      },
+      {
+        "title": "Google rolling out Nano Banana 3 with precise control, new Gemini app image editor",
+        "publisher": "9to5Google",
+        "url": "https://9to5google.com/2026/12/08/nano-banana-3-launch/"
+      },
+      {
+        "title": "Google launches Nano Banana 3 with precise image editing, transparent backgrounds, and 8K upscaling",
+        "publisher": "Android Authority",
+        "url": "https://www.androidauthority.com/google-gemini-nano-banana-3-3743990/"
+      }
+    ]
   }
 ]
