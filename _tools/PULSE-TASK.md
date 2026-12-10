@@ -31,7 +31,14 @@ Two stories are published per day (morning and evening run). Every run: research
    Python Pillow (`pip install pillow` if missing): center-crop to 16:9, resize 1280x720, WEBP quality 80 →
    `pulse/img/<slug>.webp` (target < 200 KB). Look at it; regenerate once if poor.
    image_alt = short description; image_note = "AI-generated illustration (Higgsfield). Not a photo."
-   If Higgsfield is not available or credits are below 20: publish without image ("image": "") and say so in the report.
+   One Higgsfield image costs about 0.75 credits: use Higgsfield while the balance is at least 1 credit.
+   If Higgsfield is not available or the balance is below 1 credit, use a freely licensed web photo instead:
+   `python _tools/pulse_photo.py <slug> "<2-4 search words>" --list`, choose the candidate that best fits the story,
+   then `python _tools/pulse_photo.py <slug> "<same words>" --pick N`. It only uses Wikimedia Commons photos that allow
+   commercial use (CC0, Public Domain, CC BY, CC BY-SA), at least 1600 px wide, and prints image / image_alt / image_note
+   (the credit line, which CC BY requires: keep it). Shorten image_alt to a plain description. Look at the saved image;
+   if it does not fit, try other words. Never take images from news sites, press kits, stock agencies or Google Images.
+   Every story must have an image: publish without one only if both Higgsfield and the web photo fail, and say so in the report.
 6. Video (made with Blender + code, no credits; never use Higgsfield for video): only when running on a computer that has
    Blender and ffmpeg (the owner's PC does; the cloud usually does not, then skip). At most one story per day gets a video,
    preferably the morning story, and only if no story already got a video today. Pick the preset that fits the topic:
