@@ -31,8 +31,9 @@ Two stories are published per day (morning and evening run). Every run: research
    Python Pillow (`pip install pillow` if missing): center-crop to 16:9, resize 1280x720, WEBP quality 80 →
    `pulse/img/<slug>.webp` (target < 200 KB). Look at it; regenerate once if poor.
    image_alt = short description; image_note = "AI-generated illustration (Higgsfield). Not a photo."
-   One Higgsfield image costs about 0.75 credits: use Higgsfield while the balance is at least 1 credit.
-   If Higgsfield is not available or the balance is below 1 credit, use a freely licensed web photo instead:
+   OWNER RULE (10 Dec 2026): Higgsfield is paused until the owner tops up the credits. Check `balance` only; generate
+   with Higgsfield ONLY if the balance is 50 credits or more (that means it was topped up). Never generate below 50.
+   If Higgsfield is not available or the balance is below 50, use a freely licensed web photo instead:
    `python _tools/pulse_photo.py <slug> "<2-4 search words>" --list`, choose the candidate that best fits the story,
    then `python _tools/pulse_photo.py <slug> "<same words>" --pick N`. It only uses Wikimedia Commons photos that allow
    commercial use (CC0, Public Domain, CC BY, CC BY-SA), at least 1600 px wide, and prints image / image_alt / image_note
