@@ -142,7 +142,7 @@
     $$("[data-lang]").forEach((b) => b.classList.toggle("is-active", b.dataset.lang === lang));
 
     $("#navCenter").innerHTML = `
-      <a href="#${APPS[0].id}">${esc(t("nav.apps"))}</a>
+      <a href="#apps">${esc(t("nav.apps"))}</a>
       <a href="#studio">${esc(t("nav.studio"))}</a>
       <a href="/pulse/">News Pulse</a>
       <a href="/pdf-editor/">${esc(t("nav.pdf"))}</a>
@@ -167,41 +167,84 @@
       <button class="drawer-lang" data-open-lang>${GLOBE}<span>${esc(L.label)}</span></button>`;
     $("[data-open-lang]").addEventListener("click", () => { $("#langOpen").click(); });
 
+    // "Big ideas. Beautifully simple." -> second sentence gets the dawn accent.
+    const tagParts = (s) => {
+      const m = String(s).match(/^(.+?[.。।،，])\s*(.+)$/);
+      return m ? `${esc(m[1])} <em>${esc(m[2])}</em>` : esc(s);
+    };
+
     const hero = `
-      <section class="panel hero" data-theme="dark" id="top">
-        <div class="dawn" aria-hidden="true"><div class="sky"></div><div class="sun-glow"></div><div class="sun"></div><div class="horizon"></div><div class="stars"></div></div>
-        <div class="panel-head reveal">
-          <h1 class="wordmark">AVORA</h1>
-          <p class="hero-tag">${esc(t("hero.tagline"))}</p>
-          <p class="hero-sub">${esc(t("hero.sub"))}</p>
+      <section class="hero" data-theme="dark" id="top">
+        <div class="sky" aria-hidden="true"><div class="stars"></div><div class="glow"></div><div class="sun"></div><div class="haze"></div></div>
+        <div class="hero-inner">
+          <p class="kicker reveal">${LOGO}<span>Avora Apps</span></p>
+          <h1 class="hero-title reveal">${tagParts(t("hero.tagline"))}</h1>
+          <p class="hero-sub reveal">${esc(t("hero.sub"))}</p>
+          <div class="actions reveal">
+            <a class="btn btn-sun" href="#apps">${esc(t("hero.cta1"))}</a>
+            <a class="btn btn-ghost" href="#about">${esc(t("hero.cta2"))}</a>
+          </div>
         </div>
-        <div class="panel-actions reveal">
-          <a class="btn btn-white" href="#${APPS[0].id}">${esc(t("hero.cta1"))}</a>
-          <a class="btn btn-glass-dark" href="#about">${esc(t("hero.cta2"))}</a>
-        </div>
-        <a class="scroll-hint" href="#${APPS[0].id}" aria-label="${esc(t("hero.cta1"))}">${CHEVRON}</a>
+        <ul class="orbit" aria-label="${esc(t("nav.apps"))}" style="--n:${APPS.length}">
+          ${APPS.map((a, i) => `<li style="--i:${i}"><a href="#${a.id}" title="${esc(a.name)}">${appIcon(a)}<span class="sr">${esc(a.name)}</span></a></li>`).join("")}
+        </ul>
       </section>`;
 
-    const apps = APPS.map((a, i) => {
-      const dark = a.mode === "dark";
+    const card = (a) => {
       const soon = a.status === "soon";
       return `
-      <section class="panel app-panel" data-theme="${a.mode}" id="${a.id}" style="--bg:${a.bg};--a:${a.accent};--a2:${a.accent2 || a.accent}">
-        <div class="panel-head reveal">
-          <p class="eyebrow">${esc(t(`apps.${a.id}.category`))}</p>
-          <h2>${esc(a.name)}</h2>
-          <p class="tagline">${esc(t(`apps.${a.id}.tagline`))}</p>
-          <p class="platforms">${platforms(a)}${soon ? ` · <span class="soon">${esc(t("app.soon"))}</span>` : ""}</p>
+        <article class="app-card reveal" id="${a.id}" data-mode="${a.mode}" style="--bg:${a.bg};--a:${a.accent};--a2:${a.accent2 || a.accent}">
+          <div class="card-text">
+            <div class="card-id">${appIcon(a)}<div><h3><a href="${esc(a.folder)}">${esc(a.name)}</a></h3><p class="cat">${esc(t(`apps.${a.id}.category`))}</p></div></div>
+            <p class="tagline">${esc(t(`apps.${a.id}.tagline`))}</p>
+            <p class="meta"><span>${platforms(a)}</span>${soon ? `<span class="chip">${esc(t("app.soon"))}</span>` : ""}</p>
+            <p class="card-links">
+              <a class="go" href="${esc(a.folder)}">${esc(t("app.learn"))}<span aria-hidden="true" class="arr">→</span></a>
+              <a href="${esc(a.folder)}privacy.html">${esc(t("app.privacy"))}</a>
+              ${soon ? `<a href="${mailto(`${a.name}: ${t("app.notifySubject")}`)}">${esc(t("app.notify"))}</a>` : ""}
+            </p>
+          </div>
+          <div class="card-visual">${phone(a)}</div>
+        </article>`;
+    };
+
+    const apps = `
+      <section class="section apps" data-theme="dark" id="apps">
+        <div class="wrap">
+          <header class="sec-head reveal">
+            <p class="eyebrow">${esc(t("apps.eyebrow"))}</p>
+            <h2>${esc(t("apps.title"))}</h2>
+            <p class="lead">${esc(t("apps.body"))}</p>
+          </header>
+          <div class="app-grid">${APPS.map(card).join("")}</div>
         </div>
-        <div class="panel-visual reveal">${phone(a)}</div>
-        <div class="panel-actions reveal">
-          <a class="btn ${dark ? "btn-white" : "btn-dark"}" href="${esc(a.folder)}">${esc(t("app.learn"))}</a>
-          <a class="btn ${dark ? "btn-glass-dark" : "btn-glass"}" href="${esc(a.folder)}privacy.html">${esc(t("app.privacy"))}</a>
-          ${soon ? `<a class="notify" href="${mailto(`${a.name}: ${t("app.notifySubject")}`)}">${esc(t("app.notify"))}</a>` : ""}
-        </div>
-        <span class="panel-index" aria-hidden="true">${String(i + 1).padStart(2, "0")} / ${String(APPS.length).padStart(2, "0")}</span>
       </section>`;
-    }).join("");
+
+    const tools = `
+      <section class="section tools" data-theme="dark" id="tools">
+        <div class="wrap">
+          <header class="sec-head reveal">
+            <p class="eyebrow">${esc(t("tools.eyebrow"))}</p>
+            <h2>${esc(t("tools.title"))}</h2>
+          </header>
+          <div class="tool-grid">
+            <div class="tool tool-pulse reveal">
+              <a class="tool-main" href="/pulse/">
+                <span class="tool-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2.5-6 4 13 2.5-7H21"/></svg></span>
+                <strong lang="en">News Pulse</strong><span>${esc(t("tools.pulse"))}</span>
+                <span class="go">${esc(t("tools.open"))}<span aria-hidden="true" class="arr">→</span></span>
+              </a>
+              <ul class="pulse-list" id="pulseList" lang="en" dir="ltr"></ul>
+            </div>
+            <a class="tool reveal" href="/pdf-editor/">
+              <span class="tool-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 17l1-3 5-5 2 2-5 5z"/></svg></span>
+              <strong>${esc(t("nav.pdf"))}</strong><span>${esc(t("tools.pdf"))}</span>
+              <span class="doc-art" aria-hidden="true"><i></i><i></i><i><b></b><b></b><b></b><b class="sig"></b></i></span>
+              <span class="go">${esc(t("tools.open"))}<span aria-hidden="true" class="arr">→</span></span>
+            </a>
+          </div>
+        </div>
+      </section>`;
 
     const STUDIO_ICONS = [
       `<path d="M8 3h8a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M11 18h2"/>`,
@@ -209,81 +252,109 @@
       `<path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="8" cy="8" r="1.5"/>`
     ];
     const studio = `
-      <section class="panel studio" data-theme="light" id="studio">
-        <div class="studio-inner reveal">
-          <p class="eyebrow" lang="en">${esc(t("studio.eyebrow"))}</p>
-          <h2>${esc(t("studio.title"))}</h2>
-          <p class="lead">${esc(t("studio.body"))}</p>
-          <ul class="studio-grid">
-            ${[1, 2, 3].map((n) => `<li><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${STUDIO_ICONS[n - 1]}</svg><strong>${esc(t(`studio.s${n}t`))}</strong><span>${esc(t(`studio.s${n}`))}</span></li>`).join("")}
-          </ul>
-          <h3 class="studio-sub">${esc(t("studio.stepsTitle"))}</h3>
-          <ol class="studio-steps">
-            ${[1, 2, 3].map((n) => `<li><span class="step-no">${n}</span><strong>${esc(t(`studio.step${n}t`))}</strong><span>${esc(t(`studio.step${n}`))}</span></li>`).join("")}
+      <section class="section studio" data-theme="dark" id="studio">
+        <div class="wrap">
+          <div class="studio-top">
+            <header class="sec-head reveal">
+              <p class="eyebrow" lang="en">${esc(t("studio.eyebrow"))}</p>
+              <h2>${esc(t("studio.title"))}</h2>
+              <p class="lead">${esc(t("studio.body"))}</p>
+              <div class="actions">
+                <a class="btn btn-ink" href="${mailto("Avora Studio · " + t("studio.subject"))}">${esc(t("studio.cta"))}</a>
+              </div>
+              <p class="note">${esc(t("contact.reply"))}</p>
+            </header>
+            <ul class="services reveal">
+              ${[1, 2, 3].map((n) => `<li><span class="svc-ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${STUDIO_ICONS[n - 1]}</svg></span><div><strong>${esc(t(`studio.s${n}t`))}</strong><span>${esc(t(`studio.s${n}`))}</span></div></li>`).join("")}
+            </ul>
+          </div>
+          <h3 class="sub reveal">${esc(t("studio.stepsTitle"))}</h3>
+          <ol class="steps reveal">
+            ${[1, 2, 3].map((n) => `<li><span class="step-no">0${n}</span><strong>${esc(t(`studio.step${n}t`))}</strong><span>${esc(t(`studio.step${n}`))}</span></li>`).join("")}
           </ol>
-          <p class="studio-proof">${esc(t("studio.proof"))}</p>
-          <h3 class="studio-sub">${esc(t("studio.faqTitle"))}</h3>
-          <div class="faq">
-            ${[1, 2, 3, 4, 5].map((n) => `<details><summary>${esc(t(`studio.q${n}`))}</summary><p>${esc(t(`studio.a${n}`))}</p></details>`).join("")}
+          <p class="proof reveal">${esc(t("studio.proof"))}</p>
+          <div class="faq-wrap reveal">
+            <h3 class="sub">${esc(t("studio.faqTitle"))}</h3>
+            <div class="faq">
+              ${[1, 2, 3, 4, 5].map((n) => `<details><summary>${esc(t(`studio.q${n}`))}</summary><p>${esc(t(`studio.a${n}`))}</p></details>`).join("")}
+            </div>
           </div>
-          <div class="panel-actions static">
-            <a class="btn btn-dark" href="${mailto("Avora Studio · " + t("studio.subject"))}">${esc(t("studio.cta"))}</a>
-          </div>
-          <p class="reply-note">${esc(t("contact.reply"))}</p>
         </div>
       </section>`;
 
     const about = `
-      <section class="panel about" data-theme="dark" id="about">
-        <div class="about-inner reveal">
+      <section class="section about" data-theme="dark" id="about">
+        <div class="sky" aria-hidden="true"><div class="glow"></div><div class="sun"></div></div>
+        <div class="wrap about-inner reveal">
           <div class="about-mark">${LOGO}</div>
           <p class="eyebrow">${esc(t("about.eyebrow"))}</p>
           <h2>${esc(t("about.title"))}</h2>
           <p class="lead">${esc(t("about.body"))}</p>
-          <div class="about-grid">
+          <div class="stats">
             <div><strong>${APPS.length}</strong><span>${esc(t("about.stat1"))}</span></div>
             <div><strong>${LANGS.length}</strong><span>${esc(t("about.stat2"))}</span></div>
-            <div><strong><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></strong><span>${esc(t("about.stat3"))}</span></div>
+            <div><strong><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></strong><span>${esc(t("about.stat3"))}</span></div>
           </div>
           <p class="privacy-line">${esc(t("about.privacy"))}</p>
-          <ul class="icon-row" aria-label="${esc(t("nav.apps"))}">
-            ${APPS.map((a) => `<li><a href="#${a.id}" title="${esc(a.name)}">${appIcon(a)}</a></li>`).join("")}
-          </ul>
         </div>
       </section>`;
 
     const contact = `
-      <section class="panel contact" data-theme="light" id="contact">
-        <div class="contact-inner reveal">
+      <section class="section contact" data-theme="dark" id="contact">
+        <div class="wrap contact-inner reveal">
           <p class="eyebrow">${esc(t("contact.eyebrow"))}</p>
           <h2>${esc(t("contact.title"))}</h2>
           <p class="lead">${esc(t("contact.body"))}</p>
-          <div class="panel-actions static">
-            <a class="btn btn-dark" href="mailto:${esc(SITE.email)}">${esc(t("contact.cta"))}</a>
-          </div>
           <a class="mail" href="mailto:${esc(SITE.email)}" dir="ltr">${esc(SITE.email)}</a>
-          <p class="reply-note">${esc(t("contact.reply"))}</p>
-          <p class="topics">${esc(t("contact.topics"))}
+          <p class="note">${esc(t("contact.reply"))}</p>
+          <p class="topics"><span>${esc(t("contact.topics"))}</span>
             <a href="${mailto(t("contact.support"))}">${esc(t("contact.support"))}</a>
             <a href="${mailto("Avora Studio · " + t("contact.business"))}">${esc(t("contact.business"))}</a>
             <a href="${mailto(t("contact.press"))}">${esc(t("contact.press"))}</a>
           </p>
         </div>
-        <footer class="site-footer">
+        <footer class="site-footer wrap">
           <a class="foot-logo" href="#top">${LOGO}<span>© ${SITE.year} ${esc(SITE.name)}</span></a>
-          <span class="foot-sep"></span>
-          <a href="/pulse/">News Pulse</a>
-          <a href="/pdf-editor/">${esc(t("nav.pdf"))}</a>
-          <a href="privacy.html">${esc(t("app.privacy"))}</a>
-          <a href="${esc(SITE.impressum)}">${esc(t("footer.impressum"))}</a>
-          <a href="mailto:${esc(SITE.email)}">${esc(t("nav.contact"))}</a>
+          <nav class="foot-links">
+            <a href="/pulse/">News Pulse</a>
+            <a href="/pdf-editor/">${esc(t("nav.pdf"))}</a>
+            <a href="privacy.html">${esc(t("app.privacy"))}</a>
+            <a href="${esc(SITE.impressum)}">${esc(t("footer.impressum"))}</a>
+            <a href="mailto:${esc(SITE.email)}">${esc(t("nav.contact"))}</a>
+          </nav>
           <span class="foot-rights">${esc(t("footer.rights"))}</span>
         </footer>
       </section>`;
 
-    $("#main").innerHTML = hero + apps + studio + about + contact;
+    $("#main").innerHTML = hero + apps + tools + studio + about + contact;
+    fillPulse();
     reveal();
     updateHeader();
+  }
+
+  /* ---------- News Pulse: latest three posts (English only) ---------- */
+  let pulsePosts = null;
+  function fillPulse() {
+    const list = $("#pulseList");
+    if (!list) return;
+    const draw = (posts) => {
+      const fmt = (d) => { try { return new Date(d + "T12:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "short" }); } catch (e) { return d; } };
+      list.innerHTML = posts.slice(0, 3).map((p) => `
+        <li><a href="/pulse/${encodeURIComponent(p.slug)}/">
+          ${p.image ? `<img src="/pulse/img/${encodeURIComponent(p.image)}" alt="" width="96" height="64" loading="lazy" decoding="async">` : ""}
+          <span><small>${esc(p.tag || "News")} · ${esc(fmt(p.date))}</small><b>${esc(p.title)}</b></span>
+        </a></li>`).join("");
+    };
+    if (pulsePosts) return draw(pulsePosts);
+    fetch("/pulse/posts.json", { cache: "no-cache" })
+      .then((r) => (r.ok ? r.json() : []))
+      .then((posts) => {
+        pulsePosts = (Array.isArray(posts) ? posts : [])
+          .filter((p) => p && p.slug && p.title)
+          .sort((a, b) => `${b.date} ${b.time || ""}`.localeCompare(`${a.date} ${a.time || ""}`));
+        if ($("#pulseList")) draw(pulsePosts);
+      })
+      .catch(() => {});
   }
 
   function setLang(l) {

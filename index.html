@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Avora Apps · Big ideas. Beautifully simple</title>
 <meta name="description" content="Avora Apps builds smart, privacy-friendly mobile apps for everyday life, and custom apps and websites for businesses.">
-<meta name="theme-color" content="#0b0c10">
+<meta name="theme-color" content="#07080c">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Avora Apps">
 <meta property="og:title" content="Avora Apps · Big ideas. Beautifully simple">
@@ -40,6 +40,7 @@
 <meta property="og:url" content="https://avoraapps.com/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
@@ -50,7 +51,7 @@
 <header class="site-header" id="siteHeader" data-on="dark">
   <a class="logo" href="#top" aria-label="Avora Apps"><svg class="mark" viewBox="0 0 100 100" fill="none" aria-hidden="true"><path d="M18 82 L50 20 L82 82" stroke="currentColor" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"></path><path class="mark-sun" d="M33 82 A17 17 0 0 1 67 82 Z" fill="currentColor"></path></svg><span>AVORA</span></a>
   <nav class="nav-center" id="navCenter">
-    <a href="#okloop">Apps</a>
+    <a href="#apps">Apps</a>
     <a href="#studio">For business</a>
     <a href="/pulse/">News Pulse</a>
     <a href="/pdf-editor/">Edit PDF</a>
@@ -75,109 +76,284 @@
 </div>
 
 <main id="main">
-  <section class="panel hero" data-theme="dark" id="top">
-    <div class="dawn" aria-hidden="true"><div class="sky"></div><div class="sun-glow"></div><div class="sun"></div><div class="horizon"></div><div class="stars"></div></div>
-    <div class="panel-head reveal">
-      <h1 class="wordmark">AVORA</h1>
-      <p class="hero-tag">Big ideas. Beautifully simple.</p>
-      <p class="hero-sub">From your health to your business, your home to your plate: smart apps that respect your privacy.</p>
-    </div>
-    <div class="panel-actions reveal">
-      <a class="btn btn-white" href="#okloop">Explore apps</a>
-      <a class="btn btn-glass-dark" href="#about">Our story</a>
-    </div>
-  </section>
-
-  <section class="panel app-panel" data-theme="light" id="okloop" style="--bg:#fbf7f2;--a:#2e7d5b;--a2:#2e7d5b">
-    <div class="panel-head reveal"><p class="eyebrow">Daily check-in</p><h2>OKloop</h2><p class="tagline">One tap a day. Someone always knows you're OK.</p><p class="platforms">iOS · Android · <span class="soon">Coming soon</span></p></div>
-    <div class="panel-visual reveal"><img class="app-icon static-icon" src="okloop/icon.png" alt="" width="96" height="96"></div>
-    <div class="panel-actions reveal"><a class="btn btn-dark" href="okloop/">Learn more</a><a class="btn btn-glass" href="okloop/privacy.html">Privacy</a></div>
-  </section>
-
-  <section class="panel app-panel" data-theme="dark" id="halalfoodradar" style="--bg:#07100d;--a:#13805f;--a2:#e8c976">
-    <div class="panel-head reveal"><p class="eyebrow">Halal food scanner</p><h2>Halal Food Radar</h2><p class="tagline">Is it halal? Know in seconds.</p><p class="platforms">iOS · Android · <span class="soon">Coming soon</span></p></div>
-    <div class="panel-visual reveal"><img class="app-icon static-icon" src="halalfoodradar/icon.png" alt="" width="96" height="96"></div>
-    <div class="panel-actions reveal"><a class="btn btn-white" href="halalfoodradar/">Learn more</a><a class="btn btn-glass-dark" href="halalfoodradar/privacy.html">Privacy</a></div>
-  </section>
-
-  <section class="panel app-panel" data-theme="dark" id="lighto" style="--bg:#07080a;--a:#4f8cff;--a2:#4f8cff">
-    <div class="panel-head reveal"><p class="eyebrow">Phone &amp; photo cleaner</p><h2>Lighto</h2><p class="tagline">A lighter iPhone, in minutes.</p><p class="platforms">iOS · <span class="soon">Coming soon</span></p></div>
-    <div class="panel-visual reveal"><img class="app-icon static-icon" src="lighto/icon.png" alt="" width="96" height="96"></div>
-    <div class="panel-actions reveal"><a class="btn btn-white" href="lighto/">Learn more</a><a class="btn btn-glass-dark" href="lighto/privacy.html">Privacy</a></div>
-  </section>
-
-  <section class="panel app-panel" data-theme="dark" id="platesure" style="--bg:#08090b;--a:#ff7a45;--a2:#ff7a45">
-    <div class="panel-head reveal"><p class="eyebrow">AI calorie tracker</p><h2>PlateSure</h2><p class="tagline">Know exactly what's on your plate.</p><p class="platforms">iOS · Android · <span class="soon">Coming soon</span></p></div>
-    <div class="panel-visual reveal"><img class="app-icon static-icon" src="platesure/icon.png" alt="" width="96" height="96"></div>
-    <div class="panel-actions reveal"><a class="btn btn-white" href="platesure/">Learn more</a><a class="btn btn-glass-dark" href="platesure/privacy.html">Privacy</a></div>
-  </section>
-
-  <section class="panel app-panel" data-theme="light" id="skinblush" style="--bg:#fbf3f3;--a:#c4607a;--a2:#c4607a">
-    <div class="panel-head reveal"><p class="eyebrow">AI skin analysis</p><h2>SkinBlush</h2><p class="tagline">Your skin, understood.</p><p class="platforms">iOS · Android · <span class="soon">Coming soon</span></p></div>
-    <div class="panel-visual reveal"><img class="app-icon static-icon" src="skinblush/icon.png" alt="" width="96" height="96"></div>
-    <div class="panel-actions reveal"><a class="btn btn-dark" href="skinblush/">Learn more</a><a class="btn btn-glass" href="skinblush/privacy.html">Privacy</a></div>
-  </section>
-
-  <section class="panel app-panel" data-theme="light" id="pawlyn" style="--bg:#fbf8f3;--a:#2f8f83;--a2:#2f8f83">
-    <div class="panel-head reveal"><p class="eyebrow">Pet health &amp; care</p><h2>Pawlyn</h2><p class="tagline">Your pet's health, all in one place.</p><p class="platforms">iOS · Android · <span class="soon">Coming soon</span></p></div>
-    <div class="panel-visual reveal"><img class="app-icon static-icon" src="pawlyn/icon.png" alt="" width="96" height="96"></div>
-    <div class="panel-actions reveal"><a class="btn btn-dark" href="pawlyn/">Learn more</a><a class="btn btn-glass" href="pawlyn/privacy.html">Privacy</a></div>
-  </section>
-
-  <section class="panel app-panel" data-theme="light" id="ovelo" style="--bg:#f5f3ee;--a:#1f6b56;--a2:#e06b3b">
-    <div class="panel-head reveal"><p class="eyebrow">Documents &amp; bills</p><h2>Ovelo</h2><p class="tagline">Your household paperwork, in one private place.</p><p class="platforms">iOS · Android · <span class="soon">Coming soon</span></p></div>
-    <div class="panel-visual reveal"><img class="app-icon static-icon" src="ovelo/icon.png" alt="" width="96" height="96"></div>
-    <div class="panel-actions reveal"><a class="btn btn-dark" href="ovelo/">Learn more</a><a class="btn btn-glass" href="ovelo/privacy.html">Privacy</a></div>
-  </section>
-
-  <section class="panel app-panel" data-theme="dark" id="tefter" style="--bg:#0b1224;--a:#3b82f6;--a2:#3b82f6">
-    <div class="panel-head reveal"><p class="eyebrow">Credit book</p><h2>Tefter</h2><p class="tagline">Your shop's credit book, in your pocket.</p><p class="platforms">iOS · Android · <span class="soon">Coming soon</span></p></div>
-    <div class="panel-visual reveal"><img class="app-icon static-icon" src="tefter/icon.png" alt="" width="96" height="96"></div>
-    <div class="panel-actions reveal"><a class="btn btn-white" href="tefter/">Learn more</a><a class="btn btn-glass-dark" href="tefter/privacy.html">Privacy</a></div>
-  </section>
-
-  <section class="panel studio" data-theme="light" id="studio">
-    <div class="studio-inner reveal">
-      <p class="eyebrow">Avora Studio</p>
-      <h2>Apps and websites for your business.</h2>
-      <p class="lead">We bring the care behind our own apps to your business: custom mobile apps and websites, designed and built end to end, at fair and transparent prices.</p>
-      <ul class="studio-grid">
-        <li><strong>Mobile apps</strong><span>iOS and Android apps, from the first sketch to the App Store and Google Play.</span></li>
-        <li><strong>Websites</strong><span>Fast, elegant websites that work on every screen and in every language.</span></li>
-        <li><strong>Fair pricing</strong><span>A clear quote, no hidden costs, and support after launch.</span></li>
-      </ul>
-      <div class="panel-actions static"><a class="btn btn-dark" href="mailto:support@avoraapps.com?subject=Avora%20Studio%20%C2%B7%20Project%20request">Request a quote</a></div>
-    </div>
-  </section>
-
-  <section class="panel about" data-theme="dark" id="about">
-    <div class="about-inner reveal">
-      <div class="about-mark"><svg class="mark" viewBox="0 0 100 100" fill="none" aria-hidden="true"><path d="M18 82 L50 20 L82 82" stroke="currentColor" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"></path><path class="mark-sun" d="M33 82 A17 17 0 0 1 67 82 Z" fill="currentColor"></path></svg></div>
-      <p class="eyebrow">About</p>
-      <h2>Avora means a new dawn.</h2>
-      <p class="lead">We build useful, beautifully designed apps that solve real problems in everyday life, respect your privacy and work for people around the world. Quality comes before quantity.</p>
-      <p class="privacy-line">No cookies. No tracking. No ads.</p>
-    </div>
-  </section>
-
-  <section class="panel contact" data-theme="light" id="contact">
-    <div class="contact-inner reveal">
-      <p class="eyebrow">Contact</p>
-      <h2>Say hello.</h2>
-      <p class="lead">Questions, feedback or support for any of our apps. We read every message.</p>
-      <div class="panel-actions static"><a class="btn btn-dark" href="mailto:support@avoraapps.com">Email us</a></div>
-      <a class="mail" href="mailto:support@avoraapps.com" dir="ltr">support@avoraapps.com</a>
-    </div>
-    <footer class="site-footer">
-      <a class="foot-logo" href="#top"><svg class="mark" viewBox="0 0 100 100" fill="none" aria-hidden="true"><path d="M18 82 L50 20 L82 82" stroke="currentColor" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"></path><path class="mark-sun" d="M33 82 A17 17 0 0 1 67 82 Z" fill="currentColor"></path></svg><span>© 2026 Avora Apps</span></a>
-      <span class="foot-sep"></span>
-      <a href="privacy.html">Privacy</a>
-      <a href="impressum.html">Impressum</a>
-      <a href="mailto:support@avoraapps.com">Contact</a>
-      <span class="foot-rights">All rights reserved.</span>
-    </footer>
-  </section>
-</main>
+      <section class="hero" data-theme="dark" id="top">
+        <div class="sky" aria-hidden="true"><div class="stars"></div><div class="glow"></div><div class="sun"></div><div class="haze"></div></div>
+        <div class="hero-inner">
+          <p class="kicker reveal"><svg class="mark" viewBox="0 0 100 100" fill="none" aria-hidden="true"><path d="M18 82 L50 20 L82 82" stroke="currentColor" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"></path><path class="mark-sun" d="M33 82 A17 17 0 0 1 67 82 Z" fill="currentColor"></path></svg><span>Avora Apps</span></p>
+          <h1 class="hero-title reveal">Big ideas. <em>Beautifully simple.</em></h1>
+          <p class="hero-sub reveal">From your health to your business, your home to your plate: smart apps that respect your privacy.</p>
+          <div class="actions reveal">
+            <a class="btn btn-sun" href="#apps">Explore apps</a>
+            <a class="btn btn-ghost" href="#about">Our story</a>
+          </div>
+        </div>
+        <ul class="orbit" aria-label="Apps" style="--n:8">
+          <li style="--i:0"><a href="#okloop" title="OKloop"><img class="app-icon " src="okloop/icon.png" alt="" width="64" height="64" loading="lazy" decoding="async"><span class="sr">OKloop</span></a></li><li style="--i:1"><a href="#halalfoodradar" title="Halal Food Radar"><img class="app-icon " src="halalfoodradar/icon.png" alt="" width="64" height="64" loading="lazy" decoding="async"><span class="sr">Halal Food Radar</span></a></li><li style="--i:2"><a href="#lighto" title="Lighto"><img class="app-icon " src="lighto/icon.png" alt="" width="64" height="64" loading="lazy" decoding="async"><span class="sr">Lighto</span></a></li><li style="--i:3"><a href="#platesure" title="PlateSure"><img class="app-icon " src="platesure/icon.png" alt="" width="64" height="64" loading="lazy" decoding="async"><span class="sr">PlateSure</span></a></li><li style="--i:4"><a href="#skinblush" title="SkinBlush"><img class="app-icon " src="skinblush/icon.png" alt="" width="64" height="64" loading="lazy" decoding="async"><span class="sr">SkinBlush</span></a></li><li style="--i:5"><a href="#pawlyn" title="Pawlyn"><img class="app-icon " src="pawlyn/icon.png" alt="" width="64" height="64" loading="lazy" decoding="async"><span class="sr">Pawlyn</span></a></li><li style="--i:6"><a href="#ovelo" title="Ovelo"><img class="app-icon " src="ovelo/icon.png" alt="" width="64" height="64" loading="lazy" decoding="async"><span class="sr">Ovelo</span></a></li><li style="--i:7"><a href="#tefter" title="Tefter"><img class="app-icon " src="tefter/icon.png" alt="" width="64" height="64" loading="lazy" decoding="async"><span class="sr">Tefter</span></a></li>
+        </ul>
+      </section>
+      <section class="section apps" data-theme="dark" id="apps">
+        <div class="wrap">
+          <header class="sec-head reveal">
+            <p class="eyebrow">Our apps</p>
+            <h2>Made for everyday life.</h2>
+            <p class="lead">Small apps that each do one thing well, private by design.</p>
+          </header>
+          <div class="app-grid">
+        <article class="app-card reveal" id="okloop" data-mode="light" style="--bg:#fbf7f2;--a:#2e7d5b;--a2:#2e7d5b">
+          <div class="card-text">
+            <div class="card-id"><img class="app-icon " src="okloop/icon.png" alt="" width="64" height="64" loading="lazy" decoding="async"><div><h3><a href="okloop/">OKloop</a></h3><p class="cat">Daily check-in</p></div></div>
+            <p class="tagline">One tap a day. Someone always knows you're OK.</p>
+            <p class="meta"><span>iOS · Android</span><span class="chip">Coming soon</span></p>
+            <p class="card-links">
+              <a class="go" href="okloop/">Learn more<span aria-hidden="true" class="arr">→</span></a>
+              <a href="okloop/privacy.html">Privacy</a>
+              <a href="mailto:support@avoraapps.com?subject=OKloop%3A%20Notify%20me%20when%20it%20launches">Notify me at launch</a>
+            </p>
+          </div>
+          <div class="card-visual">
+      <div class="phone has-shot" style="--a:#2e7d5b;--a2:#2e7d5b;--pbg:#fbf7f2" data-mode="light" aria-hidden="true">
+        <div class="phone-screen">
+          <img class="phone-shot" src="assets/img/screens/okloop-en.webp" alt="" width="720" height="1560" loading="lazy" decoding="async">
+          <div class="phone-island"></div></div>
+      </div></div>
+        </article>
+        <article class="app-card reveal" id="halalfoodradar" data-mode="dark" style="--bg:#07100d;--a:#13805f;--a2:#e8c976">
+          <div class="card-text">
+            <div class="card-id"><img class="app-icon " src="halalfoodradar/icon.png" alt="" width="64" height="64" loading="lazy" decoding="async"><div><h3><a href="halalfoodradar/">Halal Food Radar</a></h3><p class="cat">Halal food scanner</p></div></div>
+            <p class="tagline">Is it halal? Know in seconds.</p>
+            <p class="meta"><span>iOS · Android</span><span class="chip">Coming soon</span></p>
+            <p class="card-links">
+              <a class="go" href="halalfoodradar/">Learn more<span aria-hidden="true" class="arr">→</span></a>
+              <a href="halalfoodradar/privacy.html">Privacy</a>
+              <a href="mailto:support@avoraapps.com?subject=Halal%20Food%20Radar%3A%20Notify%20me%20when%20it%20launches">Notify me at launch</a>
+            </p>
+          </div>
+          <div class="card-visual">
+      <div class="phone has-shot" style="--a:#13805f;--a2:#e8c976;--pbg:#07100d" data-mode="dark" aria-hidden="true">
+        <div class="phone-screen">
+          <img class="phone-shot" src="assets/img/screens/halalfoodradar-en.webp" alt="" width="720" height="1560" loading="lazy" decoding="async">
+          <div class="phone-island"></div></div>
+      </div></div>
+        </article>
+        <article class="app-card reveal" id="lighto" data-mode="dark" style="--bg:#07080a;--a:#4f8cff;--a2:#4f8cff">
+          <div class="card-text">
+            <div class="card-id"><img class="app-icon " src="lighto/icon.png" alt="" width="64" height="64" loading="lazy" decoding="async"><div><h3><a href="lighto/">Lighto</a></h3><p class="cat">Phone &amp; photo cleaner</p></div></div>
+            <p class="tagline">A lighter iPhone, in minutes.</p>
+            <p class="meta"><span>iOS</span><span class="chip">Coming soon</span></p>
+            <p class="card-links">
+              <a class="go" href="lighto/">Learn more<span aria-hidden="true" class="arr">→</span></a>
+              <a href="lighto/privacy.html">Privacy</a>
+              <a href="mailto:support@avoraapps.com?subject=Lighto%3A%20Notify%20me%20when%20it%20launches">Notify me at launch</a>
+            </p>
+          </div>
+          <div class="card-visual">
+      <div class="phone has-shot" style="--a:#4f8cff;--a2:#4f8cff;--pbg:#07080a" data-mode="dark" aria-hidden="true">
+        <div class="phone-screen">
+          <img class="phone-shot" src="assets/img/screens/lighto-en.webp" alt="" width="720" height="1560" loading="lazy" decoding="async">
+          <div class="phone-island"></div></div>
+      </div></div>
+        </article>
+        <article class="app-card reveal" id="platesure" data-mode="dark" style="--bg:#08090b;--a:#ff7a45;--a2:#ff7a45">
+          <div class="card-text">
+            <div class="card-id"><img class="app-icon " src="platesure/icon.png" alt="" width="64" height="64" loading="lazy" decoding="async"><div><h3><a href="platesure/">PlateSure</a></h3><p class="cat">AI calorie tracker</p></div></div>
+            <p class="tagline">Know exactly what's on your plate.</p>
+            <p class="meta"><span>iOS · Android</span><span class="chip">Coming soon</span></p>
+            <p class="card-links">
+              <a class="go" href="platesure/">Learn more<span aria-hidden="true" class="arr">→</span></a>
+              <a href="platesure/privacy.html">Privacy</a>
+              <a href="mailto:support@avoraapps.com?subject=PlateSure%3A%20Notify%20me%20when%20it%20launches">Notify me at launch</a>
+            </p>
+          </div>
+          <div class="card-visual">
+      <div class="phone has-shot" style="--a:#ff7a45;--a2:#ff7a45;--pbg:#08090b" data-mode="dark" aria-hidden="true">
+        <div class="phone-screen">
+          <img class="phone-shot" src="assets/img/screens/platesure-en.webp" alt="" width="720" height="1560" loading="lazy" decoding="async">
+          </div>
+      </div></div>
+        </article>
+        <article class="app-card reveal" id="skinblush" data-mode="light" style="--bg:#fbf3f3;--a:#c4607a;--a2:#c4607a">
+          <div class="card-text">
+            <div class="card-id"><img class="app-icon " src="skinblush/icon.png" alt="" width="64" height="64" loading="lazy" decoding="async"><div><h3><a href="skinblush/">SkinBlush</a></h3><p class="cat">AI skin analysis</p></div></div>
+            <p class="tagline">Your skin, understood.</p>
+            <p class="meta"><span>iOS · Android</span><span class="chip">Coming soon</span></p>
+            <p class="card-links">
+              <a class="go" href="skinblush/">Learn more<span aria-hidden="true" class="arr">→</span></a>
+              <a href="skinblush/privacy.html">Privacy</a>
+              <a href="mailto:support@avoraapps.com?subject=SkinBlush%3A%20Notify%20me%20when%20it%20launches">Notify me at launch</a>
+            </p>
+          </div>
+          <div class="card-visual">
+      <div class="phone has-shot" style="--a:#c4607a;--a2:#c4607a;--pbg:#fbf3f3" data-mode="light" aria-hidden="true">
+        <div class="phone-screen">
+          <img class="phone-shot" src="assets/img/screens/skinblush-en.webp" alt="" width="720" height="1560" loading="lazy" decoding="async">
+          <div class="phone-island"></div></div>
+      </div></div>
+        </article>
+        <article class="app-card reveal" id="pawlyn" data-mode="light" style="--bg:#fbf8f3;--a:#2f8f83;--a2:#2f8f83">
+          <div class="card-text">
+            <div class="card-id"><img class="app-icon " src="pawlyn/icon.png" alt="" width="64" height="64" loading="lazy" decoding="async"><div><h3><a href="pawlyn/">Pawlyn</a></h3><p class="cat">Pet health &amp; care</p></div></div>
+            <p class="tagline">Your pet's health, all in one place.</p>
+            <p class="meta"><span>iOS · Android</span><span class="chip">Coming soon</span></p>
+            <p class="card-links">
+              <a class="go" href="pawlyn/">Learn more<span aria-hidden="true" class="arr">→</span></a>
+              <a href="pawlyn/privacy.html">Privacy</a>
+              <a href="mailto:support@avoraapps.com?subject=Pawlyn%3A%20Notify%20me%20when%20it%20launches">Notify me at launch</a>
+            </p>
+          </div>
+          <div class="card-visual">
+      <div class="phone has-shot" style="--a:#2f8f83;--a2:#2f8f83;--pbg:#fbf8f3" data-mode="light" aria-hidden="true">
+        <div class="phone-screen">
+          <img class="phone-shot" src="assets/img/screens/pawlyn-en.webp" alt="" width="720" height="1560" loading="lazy" decoding="async">
+          </div>
+      </div></div>
+        </article>
+        <article class="app-card reveal" id="ovelo" data-mode="light" style="--bg:#f5f3ee;--a:#1f6b56;--a2:#e06b3b">
+          <div class="card-text">
+            <div class="card-id"><img class="app-icon " src="ovelo/icon.png" alt="" width="64" height="64" loading="lazy" decoding="async"><div><h3><a href="ovelo/">Ovelo</a></h3><p class="cat">Documents &amp; bills</p></div></div>
+            <p class="tagline">Your household paperwork, in one private place.</p>
+            <p class="meta"><span>iOS · Android</span><span class="chip">Coming soon</span></p>
+            <p class="card-links">
+              <a class="go" href="ovelo/">Learn more<span aria-hidden="true" class="arr">→</span></a>
+              <a href="ovelo/privacy.html">Privacy</a>
+              <a href="mailto:support@avoraapps.com?subject=Ovelo%3A%20Notify%20me%20when%20it%20launches">Notify me at launch</a>
+            </p>
+          </div>
+          <div class="card-visual">
+      <div class="phone" style="--a:#1f6b56;--a2:#e06b3b;--pbg:#f5f3ee" data-mode="light" aria-hidden="true">
+        <div class="phone-screen">
+          <div class="phone-island"></div>
+          <div class="phone-status"><span>9:41</span><span class="bars"><i></i><i></i><i></i></span></div>
+          <div class="phone-hero"><img class="app-icon lg" src="ovelo/icon.png" alt="" width="64" height="64" loading="lazy" decoding="async"><strong>Ovelo</strong></div>
+          <div class="phone-ui">
+            <span class="ui-card wide"><i></i><i class="s"></i></span>
+            <span class="ui-card"><i></i></span><span class="ui-card accent"><i></i></span>
+            <span class="ui-row"><b></b><i></i></span>
+            <span class="ui-row"><b></b><i class="s"></i></span>
+          </div>
+          <div class="phone-home"></div></div>
+      </div></div>
+        </article>
+        <article class="app-card reveal" id="tefter" data-mode="dark" style="--bg:#0b1224;--a:#3b82f6;--a2:#3b82f6">
+          <div class="card-text">
+            <div class="card-id"><img class="app-icon " src="tefter/icon.png" alt="" width="64" height="64" loading="lazy" decoding="async"><div><h3><a href="tefter/">Tefter</a></h3><p class="cat">Credit book</p></div></div>
+            <p class="tagline">Your shop's credit book, in your pocket.</p>
+            <p class="meta"><span>iOS · Android</span><span class="chip">Coming soon</span></p>
+            <p class="card-links">
+              <a class="go" href="tefter/">Learn more<span aria-hidden="true" class="arr">→</span></a>
+              <a href="tefter/privacy.html">Privacy</a>
+              <a href="mailto:support@avoraapps.com?subject=Tefter%3A%20Notify%20me%20when%20it%20launches">Notify me at launch</a>
+            </p>
+          </div>
+          <div class="card-visual">
+      <div class="phone" style="--a:#3b82f6;--a2:#3b82f6;--pbg:#0b1224" data-mode="dark" aria-hidden="true">
+        <div class="phone-screen">
+          <div class="phone-island"></div>
+          <div class="phone-status"><span>9:41</span><span class="bars"><i></i><i></i><i></i></span></div>
+          <div class="phone-hero"><img class="app-icon lg" src="tefter/icon.png" alt="" width="64" height="64" loading="lazy" decoding="async"><strong>Tefter</strong></div>
+          <div class="phone-ui">
+            <span class="ui-card wide"><i></i><i class="s"></i></span>
+            <span class="ui-card"><i></i></span><span class="ui-card accent"><i></i></span>
+            <span class="ui-row"><b></b><i></i></span>
+            <span class="ui-row"><b></b><i class="s"></i></span>
+          </div>
+          <div class="phone-home"></div></div>
+      </div></div>
+        </article></div>
+        </div>
+      </section>
+      <section class="section tools" data-theme="dark" id="tools">
+        <div class="wrap">
+          <header class="sec-head reveal">
+            <p class="eyebrow">Free on the web</p>
+            <h2>Ready when you are.</h2>
+          </header>
+          <div class="tool-grid">
+            <div class="tool tool-pulse reveal">
+              <a class="tool-main" href="/pulse/">
+                <span class="tool-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2.5-6 4 13 2.5-7H21"></path></svg></span>
+                <strong lang="en">News Pulse</strong><span>Daily AI and tech news, explained simply.</span>
+                <span class="go">Open<span aria-hidden="true" class="arr">→</span></span>
+              </a>
+              <ul class="pulse-list" id="pulseList" lang="en" dir="ltr"></ul>
+            </div>
+            <a class="tool reveal" href="/pdf-editor/">
+              <span class="tool-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path><path d="M14 3v5h5"></path><path d="M9 17l1-3 5-5 2 2-5 5z"></path></svg></span>
+              <strong>Edit PDF</strong><span>Edit PDFs right in your browser. Free, no sign-up.</span>
+              <span class="doc-art" aria-hidden="true"><i></i><i></i><i><b></b><b></b><b></b><b class="sig"></b></i></span>
+              <span class="go">Open<span aria-hidden="true" class="arr">→</span></span>
+            </a>
+          </div>
+        </div>
+      </section>
+      <section class="section studio" data-theme="dark" id="studio">
+        <div class="wrap">
+          <div class="studio-top">
+            <header class="sec-head reveal">
+              <p class="eyebrow" lang="en">Avora Studio</p>
+              <h2>Apps and websites for your business.</h2>
+              <p class="lead">We bring the care behind our own apps to your business: custom mobile apps and websites, designed and built end to end, at fair and transparent prices.</p>
+              <div class="actions">
+                <a class="btn btn-ink" href="mailto:support@avoraapps.com?subject=Avora%20Studio%20%C2%B7%20Project%20request">Request a quote</a>
+              </div>
+              <p class="note">We usually reply within two working days.</p>
+            </header>
+            <ul class="services reveal">
+              <li><span class="svc-ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"></path><path d="M11 18h2"></path></svg></span><div><strong>Mobile apps</strong><span>iOS and Android apps, from the first sketch to the App Store and Google Play.</span></div></li><li><span class="svc-ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"></rect><path d="M3 8h18M8 21h8"></path></svg></span><div><strong>Websites</strong><span>Fast, elegant websites that work on every screen and in every language.</span></div></li><li><span class="svc-ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"></path><circle cx="8" cy="8" r="1.5"></circle></svg></span><div><strong>Fair pricing</strong><span>A clear quote, no hidden costs, and support after launch.</span></div></li>
+            </ul>
+          </div>
+          <h3 class="sub reveal">How we work</h3>
+          <ol class="steps reveal">
+            <li><span class="step-no">01</span><strong>A short call</strong><span>Tell us what you need. We listen, ask the right questions and suggest the simplest solution.</span></li><li><span class="step-no">02</span><strong>A fixed quote</strong><span>You get a clear price and timeline in writing before any work starts.</span></li><li><span class="step-no">03</span><strong>Build and handover</strong><span>We design, build and launch. The code and content are yours.</span></li>
+          </ol>
+          <p class="proof reveal">Our own apps and this website show how we work.</p>
+          <div class="faq-wrap reveal">
+            <h3 class="sub">Questions</h3>
+            <div class="faq">
+              <details><summary>How much does it cost?</summary><p>Every project is different, so you get a fixed quote after a short call. No hourly surprises and no hidden costs.</p></details><details><summary>How long does it take?</summary><p>It depends on the scope. The timeline is agreed in writing in your quote before we start.</p></details><details><summary>Who owns the result?</summary><p>You do. The code, the design and the content belong to you.</p></details><details><summary>Do you offer support after launch?</summary><p>Yes. We can keep your app or website up to date, fix issues and add features, as agreed in your quote.</p></details><details><summary>Can you build in several languages?</summary><p>Yes. Our own apps and this website are multilingual, and we can do the same for you.</p></details>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="section about" data-theme="dark" id="about">
+        <div class="sky" aria-hidden="true"><div class="glow"></div><div class="sun"></div></div>
+        <div class="wrap about-inner reveal">
+          <div class="about-mark"><svg class="mark" viewBox="0 0 100 100" fill="none" aria-hidden="true"><path d="M18 82 L50 20 L82 82" stroke="currentColor" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"></path><path class="mark-sun" d="M33 82 A17 17 0 0 1 67 82 Z" fill="currentColor"></path></svg></div>
+          <p class="eyebrow">About</p>
+          <h2>Avora means a new dawn.</h2>
+          <p class="lead">We build useful, beautifully designed apps that solve real problems in everyday life, respect your privacy and work for people around the world. Quality comes before quantity.</p>
+          <div class="stats">
+            <div><strong>8</strong><span>Apps</span></div>
+            <div><strong>9</strong><span>Languages</span></div>
+            <div><strong><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3z"></path><path d="M9 12l2 2 4-4"></path></svg></strong><span>Privacy first</span></div>
+          </div>
+          <p class="privacy-line">No cookies. No tracking. No ads.</p>
+        </div>
+      </section>
+      <section class="section contact" data-theme="dark" id="contact">
+        <div class="wrap contact-inner reveal">
+          <p class="eyebrow">Contact</p>
+          <h2>Say hello.</h2>
+          <p class="lead">Questions, feedback or support for any of our apps. We read every message.</p>
+          <a class="mail" href="mailto:support@avoraapps.com" dir="ltr">support@avoraapps.com</a>
+          <p class="note">We usually reply within two working days.</p>
+          <p class="topics"><span>Or write to us about:</span>
+            <a href="mailto:support@avoraapps.com?subject=App%20support">App support</a>
+            <a href="mailto:support@avoraapps.com?subject=Avora%20Studio%20%C2%B7%20A%20project">A project</a>
+            <a href="mailto:support@avoraapps.com?subject=Press">Press</a>
+          </p>
+        </div>
+        <footer class="site-footer wrap">
+          <a class="foot-logo" href="#top"><svg class="mark" viewBox="0 0 100 100" fill="none" aria-hidden="true"><path d="M18 82 L50 20 L82 82" stroke="currentColor" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"></path><path class="mark-sun" d="M33 82 A17 17 0 0 1 67 82 Z" fill="currentColor"></path></svg><span>© 2026 Avora Apps</span></a>
+          <nav class="foot-links">
+            <a href="/pulse/">News Pulse</a>
+            <a href="/pdf-editor/">Edit PDF</a>
+            <a href="privacy.html">Privacy</a>
+            <a href="impressum.html">Impressum</a>
+            <a href="mailto:support@avoraapps.com">Contact</a>
+          </nav>
+          <span class="foot-rights">All rights reserved.</span>
+        </footer>
+      </section></main>
 
 <script src="assets/js/i18n.js"></script>
 <script src="assets/js/apps.js"></script>
