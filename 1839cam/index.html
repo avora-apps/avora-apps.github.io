@@ -7,42 +7,211 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>1839 Cam: Every camera since 1839</title>
 <meta name="description" content="A film camera app with 24 vintage cameras, from the first daguerreotype to Y2K digicams. Photos develop like real film and are ready by morning. No ads, no watermark, no account.">
+<meta name="theme-color" content="#120e2c">
+<meta property="og:title" content="1839 Cam: Every camera since 1839">
+<meta property="og:description" content="24 vintage cameras, 1839 to 2010. Shoot tonight, wake up to film.">
+<meta property="og:image" content="https://avoraapps.com/1839cam/img/print/partyFlash.jpg">
 <link rel="icon" href="icon.png">
+<link rel="preload" href="fonts/fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="picker.css">
+<script defer src="cam.js"></script>
 </head>
-<body>
-<main>
+<body class="landing">
+<div class="grain" aria-hidden="true"></div>
+<div class="leak leak-a" aria-hidden="true"></div>
+<div class="leak leak-b" aria-hidden="true"></div>
+
+<nav class="top">
   <a class="avora-home" href="/">&larr; Avora Apps</a>
-  <header><img class="logo" src="icon.png" alt=""><a href="./">1839 Cam</a></header>
+  <a class="brand" href="./"><img src="icon.png" alt="" width="32" height="32">1839 Cam</a>
+  <span class="top-links"><a href="#cameras">Cameras</a><a href="#develop">How it works</a><a href="#pro">Free &amp; Pro</a></span>
+</nav>
 
-  <section class="hero">
-    <img class="hero-icon" src="icon.png" alt="1839 Cam app icon" width="112" height="112">
-    <div>
-      <h1>Shoot tonight.<br>Wake up to <em>film</em>.</h1>
-      <p>1839 Cam brings back every camera since 1839: 24 vintage cameras, from the first daguerreotype to Y2K digicams. Your photos develop on your phone like real film and are ready by morning.</p>
-      <span class="soon">Coming soon to the App Store and Google Play</span>
-    </div>
-  </section>
-
-  <div class="shots" aria-label="App screenshots">
-    <img src="img/screen-01.jpg" alt="Shoot tonight, wake up to film: a phone photo next to the same photo on Sunny 200 film" width="540" height="1173" loading="lazy">
-    <img src="img/screen-02.jpg" alt="Every camera since 1839: portraits from Mirror 1839, Tin 1856 and Round 1888" width="540" height="1173" loading="lazy">
-    <img src="img/screen-03.jpg" alt="24 cameras from 1839 to 2010, six of them free forever" width="540" height="1173" loading="lazy">
-    <img src="img/screen-04.jpg" alt="The flash of 2007: Party Flash and CCD 2003 for the night out" width="540" height="1173" loading="lazy">
-    <img src="img/screen-05.jpg" alt="Instant prints, no film to buy: Print 1979 frames every shot like an instant photo" width="540" height="1173" loading="lazy">
-    <img src="img/screen-06.jpg" alt="No ads, no watermark, no account: your photos develop on your phone and are never uploaded" width="540" height="1173" loading="lazy">
+<header class="hero wrap">
+  <div class="hero-copy">
+    <p class="eyebrow"><span class="stamp">&rsquo;39 &rarr; &rsquo;10</span> Every camera since 1839</p>
+    <h1>Shoot tonight.<br>Wake up to <em>film</em>.</h1>
+    <p class="lede">24 vintage cameras, from the first daguerreotype to Y2K digicams. Your photos develop on your phone like a real roll of film, and they&rsquo;re ready by morning.</p>
+    <ul class="promise"><li>No ads</li><li>No watermark</li><li>No account</li></ul>
+    <p class="soon"><span class="dot" aria-hidden="true"></span>Coming soon to the App Store and Google Play</p>
   </div>
+  <div class="prints" aria-label="Photos taken with 1839 Cam">
+    <figure class="p p1"><img src="img/print/mirror1839.jpg" alt="Portrait taken with Mirror 1839, a daguerreotype in a gilt frame" width="640" height="853" fetchpriority="high"><figcaption>Mirror 1839</figcaption></figure>
+    <figure class="p p2"><img src="img/print/partyFlash.jpg" alt="Friends at a party taken with Party Flash" width="640" height="853" fetchpriority="high"><figcaption>Party Flash</figcaption></figure>
+    <figure class="p p3"><img src="img/print/instantSQ.jpg" alt="A puppy on grass taken with Print 1979, an instant print" width="640" height="743" fetchpriority="high"><figcaption>Print 1979</figcaption></figure>
+  </div>
+</header>
 
-  <ul class="facts">
-    <li><strong>24 cameras</strong><span>From 1839 to 2010: daguerreotype, box cameras, instant prints, VHS, CCD and more.</span></li>
-    <li><strong>Develops like film</strong><span>Shoot tonight, and your roll is ready by morning.</span></li>
-    <li><strong>Private by design</strong><span>Your photos stay on your phone and are never uploaded. No account needed.</span></li>
-    <li><strong>No ads, no watermark</strong><span>6 cameras are free forever. Pro unlocks all 24, by subscription or as a one-time lifetime purchase.</span></li>
+<div class="filmstrip" aria-hidden="true"><div class="run"><span>1839</span><span>1851</span><span>1856</span><span>1888</span><span>1900</span><span>1928</span><span>1950</span><span>1957</span><span>1963</span><span>1966</span><span>1972</span><span>1977</span><span>1979</span><span>1985</span><span>1988</span><span>1990</span><span>1996</span><span>1997</span><span>1999</span><span>2001</span><span>2003</span><span>2005</span><span>2007</span><span>2010</span><span>1839</span><span>1851</span><span>1856</span><span>1888</span><span>1900</span><span>1928</span><span>1950</span><span>1957</span><span>1963</span><span>1966</span><span>1972</span><span>1977</span><span>1979</span><span>1985</span><span>1988</span><span>1990</span><span>1996</span><span>1997</span><span>1999</span><span>2001</span><span>2003</span><span>2005</span><span>2007</span><span>2010</span></div></div>
+
+<section class="compare wrap" aria-labelledby="cmp-h">
+  <div class="sec-head">
+    <p class="eyebrow">Phone vs. film</p>
+    <h2 id="cmp-h">The same moment, <em>on film</em>.</h2>
+    <p>Drag across the photo. On the left, what your phone sees. On the right, the same shot on Sunny 200, the nineties disposable.</p>
+  </div>
+  <div class="ba" data-ba>
+    <img class="ba-after" src="img/after.jpg" alt="Beach portrait on Sunny 200 film, with warm colours and an orange date stamp" width="900" height="1200" decoding="async">
+    <img class="ba-before" src="img/before.jpg" alt="The same beach portrait straight from the phone camera" width="900" height="1200" decoding="async">
+    <span class="ba-tag ba-tag-l">Phone</span><span class="ba-tag ba-tag-r">Sunny 200 &middot; 1996</span>
+    <span class="ba-handle" aria-hidden="true"></span>
+    <input class="ba-range" type="range" min="0" max="100" value="50" aria-label="Compare phone photo and film photo">
+  </div>
+</section>
+
+<section class="cameras" id="cameras" aria-labelledby="cam-h">
+  <div class="wrap"><div class="sec-head">
+    <p class="eyebrow">The collection</p>
+    <h2 id="cam-h"><em>24</em> cameras. 1839&nbsp;&ndash;&nbsp;2010.</h2>
+    <p>Pick a camera to see the same photo through it. Six are free forever, marked <span class="free">Free</span>.</p>
+  </div></div>
+  <div class="picker wrap">
+    <input class="sr" type="radio" name="cam" id="c-mirror1839">
+    <input class="sr" type="radio" name="cam" id="c-plate1851">
+    <input class="sr" type="radio" name="cam" id="c-tin1856">
+    <input class="sr" type="radio" name="cam" id="c-round1888">
+    <input class="sr" type="radio" name="cam" id="c-box1900">
+    <input class="sr" type="radio" name="cam" id="c-fold1928">
+    <input class="sr" type="radio" name="cam" id="c-twin1950">
+    <input class="sr" type="radio" name="cam" id="c-chroma1957">
+    <input class="sr" type="radio" name="cam" id="c-pack1963">
+    <input class="sr" type="radio" name="cam" id="c-mono400">
+    <input class="sr" type="radio" name="cam" id="c-pocket110">
+    <input class="sr" type="radio" name="cam" id="c-golden77">
+    <input class="sr" type="radio" name="cam" id="c-instantSQ">
+    <input class="sr" type="radio" name="cam" id="c-classic35">
+    <input class="sr" type="radio" name="cam" id="c-vhs88">
+    <input class="sr" type="radio" name="cam" id="c-slide100">
+    <input class="sr" type="radio" name="cam" id="c-sunny200" checked>
+    <input class="sr" type="radio" name="cam" id="c-pano1997">
+    <input class="sr" type="radio" name="cam" id="c-cine800">
+    <input class="sr" type="radio" name="cam" id="c-dreamPink">
+    <input class="sr" type="radio" name="cam" id="c-ccd2003">
+    <input class="sr" type="radio" name="cam" id="c-flipVGA">
+    <input class="sr" type="radio" name="cam" id="c-partyFlash">
+    <input class="sr" type="radio" name="cam" id="c-filter2010">
+    <div class="stage" aria-live="polite">
+      <figure class="shot s-mirror1839"><div class="print"><img src="img/cam/mirror1839.jpg" alt="The same beach portrait taken with Mirror 1839" loading="lazy" decoding="async"></div><figcaption><span class="cap-year">1839</span><strong>Mirror 1839</strong><span>Silvery daguerreotype in a gilt frame</span><em class="tag-free">Free forever</em></figcaption></figure>
+      <figure class="shot s-plate1851"><div class="print"><img src="img/cam/plate1851.jpg" alt="The same beach portrait taken with Plate 1851" loading="lazy" decoding="async"></div><figcaption><span class="cap-year">1851</span><strong>Plate 1851</strong><span>Wet collodion plate with poured edges</span><em class="tag-pro">Pro</em></figcaption></figure>
+      <figure class="shot s-tin1856"><div class="print"><img src="img/cam/tin1856.jpg" alt="The same beach portrait taken with Tin 1856" loading="lazy" decoding="async"></div><figcaption><span class="cap-year">1856</span><strong>Tin 1856</strong><span>Warm, dark tintype</span><em class="tag-pro">Pro</em></figcaption></figure>
+      <figure class="shot s-round1888"><div class="print"><img src="img/cam/round1888.jpg" alt="The same beach portrait taken with Round 1888" loading="lazy" decoding="async"></div><figcaption><span class="cap-year">1888</span><strong>Round 1888</strong><span>The first snapshots, printed round</span><em class="tag-pro">Pro</em></figcaption></figure>
+      <figure class="shot s-box1900"><div class="print"><img src="img/cam/box1900.jpg" alt="The same beach portrait taken with Box 1900" loading="lazy" decoding="async"></div><figcaption><span class="cap-year">1900</span><strong>Box 1900</strong><span>Box-camera black and white</span><em class="tag-free">Free forever</em></figcaption></figure>
+      <figure class="shot s-fold1928"><div class="print"><img src="img/cam/fold1928.jpg" alt="The same beach portrait taken with Fold 1928" loading="lazy" decoding="async"></div><figcaption><span class="cap-year">1928</span><strong>Fold 1928</strong><span>Soft sepia from a folding bellows</span><em class="tag-pro">Pro</em></figcaption></figure>
+      <figure class="shot s-twin1950"><div class="print"><img src="img/cam/twin1950.jpg" alt="The same beach portrait taken with Twin 1950" loading="lazy" decoding="async"></div><figcaption><span class="cap-year">1950</span><strong>Twin 1950</strong><span>Crisp twin-lens black and white</span><em class="tag-pro">Pro</em></figcaption></figure>
+      <figure class="shot s-chroma1957"><div class="print"><img src="img/cam/chroma1957.jpg" alt="The same beach portrait taken with Chroma 1957" loading="lazy" decoding="async"></div><figcaption><span class="cap-year">1957</span><strong>Chroma 1957</strong><span>Early colour, rich and warm</span><em class="tag-pro">Pro</em></figcaption></figure>
+      <figure class="shot s-pack1963"><div class="print"><img src="img/cam/pack1963.jpg" alt="The same beach portrait taken with Pack 1963" loading="lazy" decoding="async"></div><figcaption><span class="cap-year">1963</span><strong>Pack 1963</strong><span>Square prints with a white border</span><em class="tag-pro">Pro</em></figcaption></figure>
+      <figure class="shot s-mono400"><div class="print"><img src="img/cam/mono400.jpg" alt="The same beach portrait taken with Mono 400" loading="lazy" decoding="async"></div><figcaption><span class="cap-year">1966</span><strong>Mono 400</strong><span>Gritty black and white, pushed one stop</span><em class="tag-free">Free forever</em></figcaption></figure>
+      <figure class="shot s-pocket110"><div class="print"><img src="img/cam/pocket110.jpg" alt="The same beach portrait taken with Pocket 110" loading="lazy" decoding="async"></div><figcaption><span class="cap-year">1972</span><strong>Pocket 110</strong><span>Tiny negative, big grain</span><em class="tag-pro">Pro</em></figcaption></figure>
+      <figure class="shot s-golden77"><div class="print"><img src="img/cam/golden77.jpg" alt="The same beach portrait taken with Golden 77" loading="lazy" decoding="async"></div><figcaption><span class="cap-year">1977</span><strong>Golden 77</strong><span>Golden-hour seventies print</span><em class="tag-pro">Pro</em></figcaption></figure>
+      <figure class="shot s-instantSQ"><div class="print"><img src="img/cam/instantSQ.jpg" alt="The same beach portrait taken with Print 1979" loading="lazy" decoding="async"></div><figcaption><span class="cap-year">1979</span><strong>Print 1979</strong><span>Instant print, framed and creamy</span><em class="tag-pro">Pro</em></figcaption></figure>
+      <figure class="shot s-classic35"><div class="print"><img src="img/cam/classic35.jpg" alt="The same beach portrait taken with Classic 35" loading="lazy" decoding="async"></div><figcaption><span class="cap-year">1985</span><strong>Classic 35</strong><span>Everyday 35 mm colour negative</span><em class="tag-free">Free forever</em></figcaption></figure>
+      <figure class="shot s-vhs88"><div class="print"><img src="img/cam/vhs88.jpg" alt="The same beach portrait taken with VHS 88" loading="lazy" decoding="async"></div><figcaption><span class="cap-year">1988</span><strong>VHS 88</strong><span>Camcorder blur and tape colour</span><em class="tag-pro">Pro</em></figcaption></figure>
+      <figure class="shot s-slide100"><div class="print"><img src="img/cam/slide100.jpg" alt="The same beach portrait taken with Slide 100" loading="lazy" decoding="async"></div><figcaption><span class="cap-year">1990</span><strong>Slide 100</strong><span>Saturated slide film</span><em class="tag-pro">Pro</em></figcaption></figure>
+      <figure class="shot s-sunny200"><div class="print"><img src="img/cam/sunny200.jpg" alt="The same beach portrait taken with Sunny 200" loading="lazy" decoding="async"></div><figcaption><span class="cap-year">1996</span><strong>Sunny 200</strong><span>The nineties disposable, date stamp included</span><em class="tag-free">Free forever</em></figcaption></figure>
+      <figure class="shot s-pano1997"><div class="print wide"><img src="img/cam/pano1997.jpg" alt="The same beach portrait taken with Pano 1997" loading="lazy" decoding="async"></div><figcaption><span class="cap-year">1997</span><strong>Pano 1997</strong><span>Wide panorama strip</span><em class="tag-pro">Pro</em></figcaption></figure>
+      <figure class="shot s-cine800"><div class="print"><img src="img/cam/cine800.jpg" alt="The same beach portrait taken with Reel 1999" loading="lazy" decoding="async"></div><figcaption><span class="cap-year">1999</span><strong>Reel 1999</strong><span>Cinema stock with a tungsten glow</span><em class="tag-pro">Pro</em></figcaption></figure>
+      <figure class="shot s-dreamPink"><div class="print"><img src="img/cam/dreamPink.jpg" alt="The same beach portrait taken with Dream Pink" loading="lazy" decoding="async"></div><figcaption><span class="cap-year">2001</span><strong>Dream Pink</strong><span>Pastel point-and-shoot</span><em class="tag-pro">Pro</em></figcaption></figure>
+      <figure class="shot s-ccd2003"><div class="print"><img src="img/cam/ccd2003.jpg" alt="The same beach portrait taken with CCD 2003" loading="lazy" decoding="async"></div><figcaption><span class="cap-year">2003</span><strong>CCD 2003</strong><span>The cool, crunchy Y2K digicam</span><em class="tag-free">Free forever</em></figcaption></figure>
+      <figure class="shot s-flipVGA"><div class="print"><img src="img/cam/flipVGA.jpg" alt="The same beach portrait taken with Flip VGA" loading="lazy" decoding="async"></div><figcaption><span class="cap-year">2005</span><strong>Flip VGA</strong><span>Phone camera, 640 by 480</span><em class="tag-pro">Pro</em></figcaption></figure>
+      <figure class="shot s-partyFlash"><div class="print"><img src="img/cam/partyFlash.jpg" alt="The same beach portrait taken with Party Flash" loading="lazy" decoding="async"></div><figcaption><span class="cap-year">2007</span><strong>Party Flash</strong><span>Hard flash for the night out</span><em class="tag-pro">Pro</em></figcaption></figure>
+      <figure class="shot s-filter2010"><div class="print"><img src="img/cam/filter2010.jpg" alt="The same beach portrait taken with Filter 2010" loading="lazy" decoding="async"></div><figcaption><span class="cap-year">2010</span><strong>Filter 2010</strong><span>The first filter-app era</span><em class="tag-pro">Pro</em></figcaption></figure>
+    </div>
+    <ol class="rail">
+      <li><label for="c-mirror1839"><img src="img/icon/mirror1839.png" alt="" width="64" height="64" loading="lazy" decoding="async"><span class="cy">1839</span><span class="cn">Mirror 1839</span><span class=free>Free</span></label></li>
+      <li><label for="c-plate1851"><img src="img/icon/plate1851.png" alt="" width="64" height="64" loading="lazy" decoding="async"><span class="cy">1851</span><span class="cn">Plate 1851</span></label></li>
+      <li><label for="c-tin1856"><img src="img/icon/tin1856.png" alt="" width="64" height="64" loading="lazy" decoding="async"><span class="cy">1856</span><span class="cn">Tin 1856</span></label></li>
+      <li><label for="c-round1888"><img src="img/icon/round1888.png" alt="" width="64" height="64" loading="lazy" decoding="async"><span class="cy">1888</span><span class="cn">Round 1888</span></label></li>
+      <li><label for="c-box1900"><img src="img/icon/box1900.png" alt="" width="64" height="64" loading="lazy" decoding="async"><span class="cy">1900</span><span class="cn">Box 1900</span><span class=free>Free</span></label></li>
+      <li><label for="c-fold1928"><img src="img/icon/fold1928.png" alt="" width="64" height="64" loading="lazy" decoding="async"><span class="cy">1928</span><span class="cn">Fold 1928</span></label></li>
+      <li><label for="c-twin1950"><img src="img/icon/twin1950.png" alt="" width="64" height="64" loading="lazy" decoding="async"><span class="cy">1950</span><span class="cn">Twin 1950</span></label></li>
+      <li><label for="c-chroma1957"><img src="img/icon/chroma1957.png" alt="" width="64" height="64" loading="lazy" decoding="async"><span class="cy">1957</span><span class="cn">Chroma 1957</span></label></li>
+      <li><label for="c-pack1963"><img src="img/icon/pack1963.png" alt="" width="64" height="64" loading="lazy" decoding="async"><span class="cy">1963</span><span class="cn">Pack 1963</span></label></li>
+      <li><label for="c-mono400"><img src="img/icon/mono400.png" alt="" width="64" height="64" loading="lazy" decoding="async"><span class="cy">1966</span><span class="cn">Mono 400</span><span class=free>Free</span></label></li>
+      <li><label for="c-pocket110"><img src="img/icon/pocket110.png" alt="" width="64" height="64" loading="lazy" decoding="async"><span class="cy">1972</span><span class="cn">Pocket 110</span></label></li>
+      <li><label for="c-golden77"><img src="img/icon/golden77.png" alt="" width="64" height="64" loading="lazy" decoding="async"><span class="cy">1977</span><span class="cn">Golden 77</span></label></li>
+      <li><label for="c-instantSQ"><img src="img/icon/instantSQ.png" alt="" width="64" height="64" loading="lazy" decoding="async"><span class="cy">1979</span><span class="cn">Print 1979</span></label></li>
+      <li><label for="c-classic35"><img src="img/icon/classic35.png" alt="" width="64" height="64" loading="lazy" decoding="async"><span class="cy">1985</span><span class="cn">Classic 35</span><span class=free>Free</span></label></li>
+      <li><label for="c-vhs88"><img src="img/icon/vhs88.png" alt="" width="64" height="64" loading="lazy" decoding="async"><span class="cy">1988</span><span class="cn">VHS 88</span></label></li>
+      <li><label for="c-slide100"><img src="img/icon/slide100.png" alt="" width="64" height="64" loading="lazy" decoding="async"><span class="cy">1990</span><span class="cn">Slide 100</span></label></li>
+      <li><label for="c-sunny200"><img src="img/icon/sunny200.png" alt="" width="64" height="64" loading="lazy" decoding="async"><span class="cy">1996</span><span class="cn">Sunny 200</span><span class=free>Free</span></label></li>
+      <li><label for="c-pano1997"><img src="img/icon/pano1997.png" alt="" width="64" height="64" loading="lazy" decoding="async"><span class="cy">1997</span><span class="cn">Pano 1997</span></label></li>
+      <li><label for="c-cine800"><img src="img/icon/cine800.png" alt="" width="64" height="64" loading="lazy" decoding="async"><span class="cy">1999</span><span class="cn">Reel 1999</span></label></li>
+      <li><label for="c-dreamPink"><img src="img/icon/dreamPink.png" alt="" width="64" height="64" loading="lazy" decoding="async"><span class="cy">2001</span><span class="cn">Dream Pink</span></label></li>
+      <li><label for="c-ccd2003"><img src="img/icon/ccd2003.png" alt="" width="64" height="64" loading="lazy" decoding="async"><span class="cy">2003</span><span class="cn">CCD 2003</span><span class=free>Free</span></label></li>
+      <li><label for="c-flipVGA"><img src="img/icon/flipVGA.png" alt="" width="64" height="64" loading="lazy" decoding="async"><span class="cy">2005</span><span class="cn">Flip VGA</span></label></li>
+      <li><label for="c-partyFlash"><img src="img/icon/partyFlash.png" alt="" width="64" height="64" loading="lazy" decoding="async"><span class="cy">2007</span><span class="cn">Party Flash</span></label></li>
+      <li><label for="c-filter2010"><img src="img/icon/filter2010.png" alt="" width="64" height="64" loading="lazy" decoding="async"><span class="cy">2010</span><span class="cn">Filter 2010</span></label></li>
+    </ol>
+  </div>
+</section>
+
+<section class="develop wrap" id="develop" aria-labelledby="dev-h">
+  <div class="dev-art" aria-hidden="true">
+    <figure class="devprint"><img src="img/print/golden77.jpg" alt="" width="640" height="853" decoding="async"><figcaption><span>Shot 11:48 pm</span><span>Ready 7:00 am</span></figcaption></figure>
+  </div>
+  <div class="dev-copy">
+    <p class="eyebrow">The darkroom</p>
+    <h2 id="dev-h">Photos that <em>develop</em>, like real film.</h2>
+    <ol class="steps">
+      <li><strong>Load a roll of 24.</strong><span>Pick a camera and shoot your day. No previews, no retakes, just like the real thing.</span></li>
+      <li><strong>Send it to the lab.</strong><span>Your roll develops overnight, or in an hour. A notification tells you when it&rsquo;s ready.</span></li>
+      <li><strong>Wake up to film.</strong><span>Grain, glow, light leaks and the classic orange date stamp. Save the keepers to your photo library.</span></li>
+    </ol>
+    <p class="note">Can&rsquo;t wait? With Pro, instant mode develops each shot in seconds.</p>
+  </div>
+</section>
+
+<section class="honest wrap" aria-labelledby="hon-h">
+  <div class="sec-head">
+    <p class="eyebrow">Honest by design</p>
+    <h2 id="hon-h">Your photos are <em>yours</em>.</h2>
+  </div>
+  <ul class="cards">
+    <li><span class="ico" aria-hidden="true">&#9679;</span><strong>Never uploaded</strong><span>Every photo is taken, stored and developed on your phone. It never comes to us.</span></li>
+    <li><span class="ico" aria-hidden="true">&#9679;</span><strong>No account</strong><span>Open the app and shoot. No sign-up, no email, no profile.</span></li>
+    <li><span class="ico" aria-hidden="true">&#9679;</span><strong>No ads, no watermark</strong><span>Not on the free cameras either. Ever.</span></li>
+    <li><span class="ico" aria-hidden="true">&#9679;</span><strong>No tracking</strong><span>No advertising, tracking or analytics SDKs. <a href="privacy.html">Read the privacy policy</a>.</span></li>
   </ul>
+</section>
 
-  <p style="margin-top:40px">Support: <a href="mailto:support@avoraapps.com">support@avoraapps.com</a></p>
-  <footer><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><a href="impressum.html">Impressum</a><span>© 2026 Avora Apps</span></footer>
-</main>
+<section class="plans wrap" id="pro" aria-labelledby="pro-h">
+  <div class="sec-head">
+    <p class="eyebrow">Free &amp; Pro</p>
+    <h2 id="pro-h">Start free. <em>Keep</em> shooting.</h2>
+  </div>
+  <div class="plan-grid">
+    <div class="plan">
+      <h3>Free</h3>
+      <p class="plan-sub">Forever, with no time limit</p>
+      <ul>
+        <li>6 cameras: Mirror 1839, Box 1900, Mono 400, Classic 35, Sunny 200 and CCD 2003</li>
+        <li>Overnight developing</li>
+        <li>Front and back camera, flash and photo import</li>
+        <li>The classic orange date stamp</li>
+      </ul>
+    </div>
+    <div class="plan plan-pro">
+      <h3>1839 Cam Pro</h3>
+      <p class="plan-sub">Yearly with a free trial, monthly, weekly, or once for life</p>
+      <ul>
+        <li>All 24 cameras, plus every new one</li>
+        <li>Instant developing, shot by shot</li>
+        <li>Import up to 30 photos at once</li>
+        <li>A custom date stamp with any day and year</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="outro wrap">
+  <img src="icon.png" alt="" width="96" height="96" loading="lazy">
+  <h2>Every camera since <em>1839</em>.</h2>
+  <p class="soon"><span class="dot" aria-hidden="true"></span>Coming soon to the App Store and Google Play</p>
+  <p class="support">Questions? <a href="mailto:support@avoraapps.com">support@avoraapps.com</a></p>
+</section>
+
+<footer class="wrap"><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><a href="impressum.html">Impressum</a><span>&copy; 2026 Avora Apps</span></footer>
 <!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "fb39bd759a8b4c4a8a6300caa0c33e25"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
