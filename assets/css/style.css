@@ -485,7 +485,7 @@ a.tool:hover .doc-art i:nth-child(3) { transform: translateY(-6px); }
   .steps { grid-template-columns: minmax(0, 1fr); gap: 22px; }
 }
 @media (max-width: 560px) {
-  .hero { min-height: 0; padding-top: calc(var(--header-h) + 44px); --R: 150px; --ico: 38px; --spread: 150deg; }
+  .hero { min-height: 0; padding-top: calc(var(--header-h) + 44px); --R: 150px; --ico: 36px; --spread: 160deg; }
   .hero .actions { width: 100%; flex-direction: column; }
   .hero .btn { width: 100%; }
   .orbit { margin-top: 56px; }
