@@ -145,6 +145,7 @@
       <a href="#${APPS[0].id}">${esc(t("nav.apps"))}</a>
       <a href="#studio">${esc(t("nav.studio"))}</a>
       <a href="/pulse/">News Pulse</a>
+      <a href="/pdf-editor/">${esc(t("nav.pdf"))}</a>
       <a href="#about">${esc(t("nav.about"))}</a>
       <a href="#contact">${esc(t("nav.contact"))}</a>`;
 
@@ -157,6 +158,7 @@
       <ul class="drawer-links">
         <li><a href="#studio">${esc(t("nav.studio"))}</a></li>
         <li><a href="/pulse/">News Pulse</a></li>
+        <li><a href="/pdf-editor/">${esc(t("nav.pdf"))}</a></li>
         <li><a href="#about">${esc(t("nav.about"))}</a></li>
         <li><a href="#contact">${esc(t("nav.contact"))}</a></li>
         <li><a href="privacy.html">${esc(t("app.privacy"))}</a></li>
@@ -271,6 +273,7 @@
           <a class="foot-logo" href="#top">${LOGO}<span>© ${SITE.year} ${esc(SITE.name)}</span></a>
           <span class="foot-sep"></span>
           <a href="/pulse/">News Pulse</a>
+          <a href="/pdf-editor/">${esc(t("nav.pdf"))}</a>
           <a href="privacy.html">${esc(t("app.privacy"))}</a>
           <a href="${esc(SITE.impressum)}">${esc(t("footer.impressum"))}</a>
           <a href="mailto:${esc(SITE.email)}">${esc(t("nav.contact"))}</a>

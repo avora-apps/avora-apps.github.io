@@ -31,9 +31,14 @@ _OLD = re.compile(r'<meta http-equiv="Content-Security-Policy"[^>]*>\r?\n?|<meta
 _CHARSET = re.compile(r'<meta charset="?utf-8"?\s*/?>(\r?\n)?', re.I)
 
 
+# Folders holding a ready-made app that must stay byte-for-byte as delivered.
+# (pdf-editor/ runs entirely in the browser and makes no outside requests.)
+SKIP = ("pdf-editor/",)
+
+
 def pages():
     out = subprocess.run(["git", "-C", REPO, "ls-files", "*.html"], capture_output=True, text=True, check=True).stdout
-    return [os.path.join(REPO, p) for p in out.split()]
+    return [os.path.join(REPO, p) for p in out.split() if not p.startswith(SKIP)]
 
 
 def apply(text):

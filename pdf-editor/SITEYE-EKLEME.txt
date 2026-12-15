@@ -1,0 +1,34 @@
+﻿PDF EDİTÖRÜ — WEB SİTESİNE EKLEME
+=================================
+
+Bu klasördeki her şey sabit (statik) dosyadır. Sunucuda PHP, veritabanı vb. gerekmez.
+PDF'ler ziyaretçinin tarayıcısında işlenir; sunucunuza yüklenmez.
+
+1) KLASÖRÜ YÜKLEYİN
+   "pdf-editor-web" klasörünün İÇİNDEKİ tüm dosyaları sitenizde bir klasöre yükleyin,
+   örneğin:  public_html/pdf-editor/
+   Adres şöyle olur:  https://siteniz.com/pdf-editor/
+
+   - cPanel: Dosya Yöneticisi > public_html > "Yeni Klasör" (pdf-editor) > zip'i yükleyip "Ayıkla".
+   - FTP (FileZilla vb.): klasörü public_html içine sürükleyin.
+   - WordPress: aynı şekilde cPanel/FTP ile public_html/pdf-editor klasörüne yükleyin
+     (WordPress'in medya yükleyicisi bu iş için uygun değil).
+
+2) MENÜYE BAĞLANTI EKLEYİN
+   Sitenizin menüsüne "PDF Düzenle" adıyla  /pdf-editor/  bağlantısını ekleyin.
+
+3) (İSTEĞE BAĞLI) BİR SAYFANIN İÇİNE GÖMME
+   Editörü mevcut bir sayfanın içinde göstermek isterseniz o sayfaya şu HTML kodunu ekleyin:
+
+   <iframe src="/pdf-editor/" style="width:100%;height:85vh;border:0" allow="clipboard-write"></iframe>
+
+   Wix / Squarespace gibi dosya yüklenemeyen sitelerde: klasörü ücretsiz bir barındırmaya
+   (Cloudflare Pages, Netlify, GitHub Pages) yükleyin ve yukarıdaki iframe'de o adresi kullanın.
+
+DİL
+   Dil, ziyaretçinin tarayıcı diline göre otomatik seçilir (Türkçe, English, Deutsch,
+   Français, Español). Ziyaretçi sağ üstten değiştirebilir. Belirli bir dille açmak için
+   adrese ?lang=tr / en / de / fr / es ekleyin:  https://siteniz.com/pdf-editor/?lang=en
+
+LİSANSLAR
+   "licenses" klasörünü silmeyin; kullanılan açık kaynak bileşenlerin lisanslarıdır.

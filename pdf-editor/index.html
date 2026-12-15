@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>PDF Editor</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="fonts.css">
+</head>
+<body>
+<header id="top">
+  <div class="brand" data-i18n="brand">PDF Editor</div>
+  <div class="grp">
+    <button id="btnOpen" data-i18n="open" data-i18n-title="openT"></button>
+    <button id="btnSave" class="primary" data-i18n="save" data-i18n-title="saveT" disabled></button>
+    <button id="btnSafe" data-i18n="safe" data-i18n-title="safeT" disabled></button>
+  </div>
+  <div class="grp tools" id="tools">
+    <button data-tool="select" data-i18n="tSelect" data-i18n-title="tSelectT"></button>
+    <button data-tool="edit" data-i18n="tEdit" data-i18n-title="tEditT"></button>
+    <button data-tool="text" data-i18n="tText" data-i18n-title="tTextT"></button>
+    <button data-tool="sign" data-i18n="tSign" data-i18n-title="tSignT"></button>
+    <button data-tool="image" data-i18n="tImage" data-i18n-title="tImageT"></button>
+    <button data-tool="draw" data-i18n="tDraw" data-i18n-title="tDrawT"></button>
+    <button data-tool="highlight" data-i18n="tHl" data-i18n-title="tHlT"></button>
+    <button data-tool="whiteout" data-i18n="tWo" data-i18n-title="tWoT"></button>
+    <button data-tool="rect" data-i18n-title="tRectT">▭</button>
+    <button data-tool="ellipse" data-i18n-title="tEllT">◯</button>
+    <button data-tool="line" data-i18n-title="tLineT">╱</button>
+  </div>
+  <div class="grp">
+    <button id="btnUndo" data-i18n-title="undoT">↶</button>
+    <button id="btnRedo" data-i18n-title="redoT">↷</button>
+    <button id="btnZoomOut" data-i18n-title="zoomOutT">−</button>
+    <span id="zoomLbl">125%</span>
+    <button id="btnZoomIn" data-i18n-title="zoomInT">+</button>
+    <select id="langSel" data-i18n-title="langT"></select>
+  </div>
+</header>
+<div id="props"></div>
+<div id="main">
+  <aside id="side">
+    <div class="sidehead">
+      <span data-i18n="pages"></span>
+      <div>
+        <button id="btnBlank" data-i18n="blank" data-i18n-title="blankT" disabled></button>
+        <button id="btnMerge" data-i18n-title="mergeT" disabled>＋ PDF</button>
+      </div>
+    </div>
+    <div id="thumbs"></div>
+  </aside>
+  <section id="view">
+    <div id="empty">
+      <div class="drop">
+        <div class="big">📄</div>
+        <h2 data-i18n="emptyH"></h2>
+        <p data-i18n="emptyP"></p>
+        <button id="btnOpen2" class="primary" data-i18n="pick"></button>
+        <ul>
+          <li data-i18n="f1"></li>
+          <li data-i18n="f2"></li>
+          <li data-i18n="f3"></li>
+          <li data-i18n="f4"></li>
+        </ul>
+        <p class="note" data-i18n="note"></p>
+      </div>
+    </div>
+    <div id="pages"></div>
+  </section>
+</div>
+<div id="toast"></div>
+
+<div id="sigModal" class="modal hidden">
+  <div class="mbox">
+    <div class="mhead"><b data-i18n="sigTitle"></b><button class="x" data-close>✕</button></div>
+    <div id="sigSaved"></div>
+    <div class="tabs">
+      <button data-tab="draw" class="on" data-i18n="tabDraw"></button>
+      <button data-tab="type" data-i18n="tabType"></button>
+      <button data-tab="upload" data-i18n="tabUpload"></button>
+    </div>
+    <div class="tab" data-tab="draw">
+      <canvas id="sigCanvas" width="1200" height="400"></canvas>
+      <div class="row">
+        <label><span data-i18n="color"></span> <select id="sigColor"><option value="#111111" data-i18n="black"></option><option value="#1a3fb5" data-i18n="blue"></option><option value="#b51a1a" data-i18n="red"></option></select></label>
+        <label><span data-i18n="width"></span> <input id="sigWidth" type="range" min="2" max="12" value="5"></label>
+        <button id="sigClear" data-i18n="clear"></button>
+      </div>
+    </div>
+    <div class="tab hidden" data-tab="type">
+      <input id="sigName" data-i18n-ph="namePh" maxlength="60">
+      <div id="sigFonts"></div>
+      <label><span data-i18n="color"></span> <select id="sigColor2"><option value="#111111" data-i18n="black"></option><option value="#1a3fb5" data-i18n="blue"></option></select></label>
+    </div>
+    <div class="tab hidden" data-tab="upload">
+      <input id="sigFile" type="file" accept="image/*">
+      <label><input id="sigRemoveBg" type="checkbox" checked> <span data-i18n="removeBg"></span></label>
+      <canvas id="sigPreview" width="600" height="200"></canvas>
+    </div>
+    <div class="mfoot">
+      <label><input id="sigRemember" type="checkbox" checked> <span data-i18n="remember"></span></label>
+      <button class="primary" id="sigUse" data-i18n="use"></button>
+    </div>
+  </div>
+</div>
+
+<input id="fileOpen" type="file" accept="application/pdf,.pdf" hidden>
+<input id="fileMerge" type="file" accept="application/pdf,.pdf" multiple hidden>
+<input id="fileImage" type="file" accept="image/*" hidden>
+
+<script src="lib/pdf.min.js"></script>
+<script src="lib/pdf.worker.min.js"></script>
+<script src="lib/pdf-lib.min.js"></script>
+<script src="lib/fontkit.umd.min.js"></script>
+<script src="i18n.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
