@@ -12,7 +12,7 @@ Each post:
   image_alt   description of the image
   image_note  caption, e.g. "AI-generated illustration (Higgsfield)"
   video       optional file name inside pulse/video/ (mp4), "" if none
-  body        HTML string: <p>, <h2>, <ul>, <blockquote> only. No outside embeds.
+  body        HTML string: p h2 h3 strong em b i ul ol li blockquote br, no attributes (build fails otherwise).
   sources     [{"title": ..., "publisher": ..., "url": ...}]  (at least one)
   video_note  optional caption for the video (default: image_note)
   time        optional "HH:MM" (UTC) publish time; orders several stories of the same day
@@ -36,6 +36,31 @@ LOGO = ('<svg viewBox="0 0 100 100" fill="none" aria-hidden="true"><path d="M18 
         'fill="currentColor"/></svg>')
 TAGLINE = "AI and technology news worth your minute."
 e = lambda s: html.escape(str(s or ""), quote=True)
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from security_meta import SECURITY_META  # CSP + referrer policy, shared with the static pages
+
+# Post bodies are raw HTML written from outside news sources, so only plain
+# formatting tags without attributes may pass; anything else stops the build.
+BODY_TAGS = {"p", "h2", "h3", "strong", "em", "b", "i", "ul", "ol", "li", "blockquote", "br"}
+MEDIA_NAME = re.compile(r"[a-z0-9][a-z0-9-]*\.(webp|jpg|jpeg|png|mp4)")
+
+
+def check_body(body, slug):
+    for m in re.finditer(r"<\s*(/?)\s*([^\s>/]*)([^>]*)>", body):
+        tag, rest = m.group(2).lower(), m.group(3).strip().rstrip("/").strip()
+        assert tag in BODY_TAGS, f"post {slug}: tag <{tag}> is not allowed in body"
+        assert not rest, f"post {slug}: attributes are not allowed in body (<{tag} {rest}>)"
+    assert "<!--" not in body and not re.search(r"&#|javascript:", body, re.I), f"post {slug}: suspicious markup in body"
+
+
+def safe_url(u, slug):
+    assert re.fullmatch(r"https?://[^\s\"'<>]+", str(u or "")), f"post {slug}: source url must be http(s): {u!r}"
+    return u
+
+
+def ld_json(obj):
+    # Keep "</script>" and HTML comments in titles from ending the JSON-LD block early.
+    return json.dumps(obj, ensure_ascii=False).replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026")
 
 
 def load():
@@ -49,7 +74,16 @@ def load():
         assert p["slug"] not in seen, "duplicate slug " + p["slug"]
         seen.add(p["slug"])
         datetime.strptime(p["date"], "%Y-%m-%d")
-        assert "<script" not in p["body"].lower() and "<iframe" not in p["body"].lower(), "no embeds allowed"
+        check_body(p["body"], p["slug"])
+        for s in p["sources"]:
+            safe_url(s.get("url"), p["slug"])
+        for k in ("image", "video"):
+            if p.get(k):
+                assert MEDIA_NAME.fullmatch(p[k]), f"post {p['slug']}: bad {k} file name {p[k]!r}"
+        if p.get("updated"):
+            datetime.strptime(p["updated"], "%Y-%m-%d")
+        if p.get("time"):
+            datetime.strptime(p["time"], "%H:%M")
     return sorted(posts, key=lambda p: (p["date"], p.get("time", "00:00"), p["slug"]), reverse=True)
 
 
@@ -69,7 +103,7 @@ def head(title, desc, url, image=None, extra=""):
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+{SECURITY_META}<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
 <link rel="canonical" href="{e(url)}">
@@ -145,8 +179,8 @@ def article(p, newer, older):
           "publisher": {"@type": "Organization", "name": "Avora Apps", "logo": {"@type": "ImageObject", "url": f"{SITE}/assets/img/apple-touch-icon.png"}}}
     if p.get("image"):
         ld["image"] = [f"{SITE}/pulse/img/{p['image']}"]
-    extra = f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n'
-    src = "".join(f'<li><a href="{e(s["url"])}" rel="noopener">{e(s["title"])}</a>{(" · " + e(s["publisher"])) if s.get("publisher") else ""}</li>' for s in p["sources"])
+    extra = f'<script type="application/ld+json">{ld_json(ld)}</script>\n'
+    src = "".join(f'<li><a href="{e(safe_url(s["url"], p["slug"]))}" rel="noopener noreferrer">{e(s["title"])}</a>{(" · " + e(s["publisher"])) if s.get("publisher") else ""}</li>' for s in p["sources"])
     nav = ""
     if newer or older:
         nav = '<nav class="pager">' + \

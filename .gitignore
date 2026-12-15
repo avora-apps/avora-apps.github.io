@@ -1,0 +1,19 @@
+# Local tooling, never publish
+.claude/
+__pycache__/
+*.pyc
+
+# Secrets and local config
+.env
+.env.*
+*.pem
+*.key
+secrets*
+credentials*
+
+# OS / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
