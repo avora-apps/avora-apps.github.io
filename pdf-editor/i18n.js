@@ -5,6 +5,12 @@ const LANGS = [
   { code: 'fr', name: 'Français' }, { code: 'es', name: 'Español' },
 ];
 const DICT = {
+  nApps: ['Uygulamalar', 'Apps', 'Apps', 'Apps', 'Apps'],
+  nBiz: ['İşletmeler', 'For business', 'Für Unternehmen', 'Entreprises', 'Para empresas'],
+  nPdf: ['PDF Düzenle', 'Edit PDF', 'PDF bearbeiten', 'Modifier un PDF', 'Editar PDF'],
+  nAbout: ['Hakkımızda', 'About', 'Über uns', 'À propos', 'Nosotros'],
+  nContact: ['İletişim', 'Contact', 'Kontakt', 'Contact', 'Contacto'],
+  nMenu: ['Menü', 'Menu', 'Menü', 'Menu', 'Menú'],
   brand: ['PDF Editörü', 'PDF Editor', 'PDF-Editor', 'Éditeur PDF', 'Editor PDF'],
   open: ['📂 Aç', '📂 Open', '📂 Öffnen', '📂 Ouvrir', '📂 Abrir'],
   openT: ['PDF aç (Ctrl+O)', 'Open PDF (Ctrl+O)', 'PDF öffnen (Strg+O)', 'Ouvrir un PDF (Ctrl+O)', 'Abrir PDF (Ctrl+O)'],
@@ -206,6 +212,11 @@ function applyI18n() {
   document.querySelectorAll('[data-i18n]').forEach(n => { n.innerHTML = T(n.dataset.i18n); });
   document.querySelectorAll('[data-i18n-title]').forEach(n => { n.title = T(n.dataset.i18nTitle); });
   document.querySelectorAll('[data-i18n-ph]').forEach(n => { n.placeholder = T(n.dataset.i18nPh); });
+  document.querySelectorAll('a[data-site]').forEach(a => {
+    const u = new URL(a.getAttribute('href'), location.origin);
+    u.searchParams.set('lang', LANG);
+    a.setAttribute('href', u.pathname + u.search + u.hash);
+  });
   const sel = document.getElementById('langSel');
   if (sel) sel.value = LANG;
 }
