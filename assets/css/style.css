@@ -300,6 +300,8 @@ h2 em, h1 em { font-style: italic; color: var(--dawn); }
 .card-links { position: relative; z-index: 1; margin-top: auto; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; font-size: 14px; }
 .card-links a:not(.go) { color: var(--muted); transition: color .3s; }
 .card-links a:not(.go):hover { color: var(--ink); }
+.card-links a.store { color: var(--ink); font-weight: 600; padding: 6px 14px; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--a); transition: background .3s; }
+.card-links a.store:hover { background: color-mix(in srgb, var(--a) 22%, transparent); }
 .card-visual { position: relative; display: flex; align-items: flex-end; justify-content: center; min-height: 0; }
 /* Odd number of apps: the first card spans the whole row as the featured app. */
 @media (min-width: 901px) {

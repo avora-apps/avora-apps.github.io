@@ -66,7 +66,7 @@
   }
 
   const mailto = (subject) => `mailto:${esc(SITE.email)}?subject=${encodeURIComponent(subject)}`;
-  const platforms = (a) => [a.ios && "iOS", a.android && "Android"].filter(Boolean).join(" · ");
+  const platforms = (a) => [a.ios === true && "iOS", a.android === true && "Android"].filter(Boolean).join(" · ");
 
   /* ---------- Header / çekmece / dil penceresi (bir kez) ---------- */
   function chrome() {
@@ -197,9 +197,10 @@
           <div class="card-text">
             <div class="card-id">${appIcon(a)}<div><h3><a href="${esc(a.folder)}">${esc(a.name)}</a></h3><p class="cat">${esc(t(`apps.${a.id}.category`))}</p></div></div>
             <p class="tagline">${esc(t(`apps.${a.id}.tagline`))}</p>
-            <p class="meta"><span>${platforms(a)}</span>${soon ? `<span class="chip">${esc(t("app.soon"))}</span>` : ""}</p>
+            <p class="meta"><span>${platforms(a)}</span>${soon ? `<span class="chip">${esc(t("app.soon"))}</span>` : a.android === "soon" ? `<span class="chip">Android: ${esc(t("app.soon"))}</span>` : ""}</p>
             <p class="card-links">
               <a class="go" href="${esc(a.folder)}">${esc(t("app.learn"))}<span aria-hidden="true" class="arr">→</span></a>
+              ${a.appStore ? `<a class="store" href="${esc(a.appStore)}" rel="noopener">${esc(t("app.appStore"))}</a>` : ""}
               <a href="${esc(a.folder)}privacy.html">${esc(t("app.privacy"))}</a>
               ${soon ? `<a href="${mailto(`${a.name}: ${t("app.notifySubject")}`)}">${esc(t("app.notify"))}</a>` : ""}
             </p>
