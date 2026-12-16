@@ -146,6 +146,7 @@
       <a href="#studio">${esc(t("nav.studio"))}</a>
       <a href="/pulse/">News Pulse</a>
       <a href="/pdf-editor/">${esc(t("nav.pdf"))}</a>
+      <a href="/doc-editor/">${esc(t("nav.doc"))}</a>
       <a href="#about">${esc(t("nav.about"))}</a>
       <a href="#contact">${esc(t("nav.contact"))}</a>`;
 
@@ -159,6 +160,7 @@
         <li><a href="#studio">${esc(t("nav.studio"))}</a></li>
         <li><a href="/pulse/">News Pulse</a></li>
         <li><a href="/pdf-editor/">${esc(t("nav.pdf"))}</a></li>
+        <li><a href="/doc-editor/">${esc(t("nav.doc"))}</a></li>
         <li><a href="#about">${esc(t("nav.about"))}</a></li>
         <li><a href="#contact">${esc(t("nav.contact"))}</a></li>
         <li><a href="privacy.html">${esc(t("app.privacy"))}</a></li>
@@ -243,6 +245,12 @@
               <span class="doc-art" aria-hidden="true"><i></i><i></i><i><b></b><b></b><b></b><b class="sig"></b></i></span>
               <span class="go">${esc(t("tools.open"))}<span aria-hidden="true" class="arr">→</span></span>
             </a>
+            <a class="tool reveal" href="/doc-editor/">
+              <span class="tool-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M8.5 12.5l1.2 5 1.8-3.6 1.8 3.6 1.2-5"/></svg></span>
+              <strong>${esc(t("nav.doc"))}</strong><span>${esc(t("tools.doc"))}</span>
+              <span class="doc-art doc-w" aria-hidden="true"><i></i><i></i><i><b></b><b></b><b></b><b></b><b class="cur"></b></i></span>
+              <span class="go">${esc(t("tools.open"))}<span aria-hidden="true" class="arr">→</span></span>
+            </a>
           </div>
         </div>
       </section>`;
@@ -319,6 +327,7 @@
           <nav class="foot-links">
             <a href="/pulse/">News Pulse</a>
             <a href="/pdf-editor/">${esc(t("nav.pdf"))}</a>
+            <a href="/doc-editor/">${esc(t("nav.doc"))}</a>
             <a href="privacy.html">${esc(t("app.privacy"))}</a>
             <a href="${esc(SITE.impressum)}">${esc(t("footer.impressum"))}</a>
             <a href="mailto:${esc(SITE.email)}">${esc(t("nav.contact"))}</a>

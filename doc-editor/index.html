@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; connect-src 'self' https://cloudflareinsights.com; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Document Editor · Avora Apps</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Write and edit documents in your browser. Open and save Word (.docx) files, export to PDF. Free, no sign-up, files stay on your device.">
+<link rel="canonical" href="https://avoraapps.com/doc-editor/">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav id="site" aria-label="Avora Apps">
+  <a class="s-logo" data-site href="/" aria-label="Avora Apps"><svg viewBox="0 0 100 100" fill="none" aria-hidden="true"><path d="M18 82 L50 20 L82 82" stroke="currentColor" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path class="sun" d="M33 82 A17 17 0 0 1 67 82 Z" fill="currentColor"/></svg><span>AVORA</span></a>
+  <div class="s-links">
+    <a data-site href="/#apps" data-i18n="nApps">Apps</a>
+    <a data-site href="/#studio" data-i18n="nBiz">For business</a>
+    <a data-site href="/pulse/">News Pulse</a>
+    <a data-site href="/pdf-editor/" data-i18n="nPdf">Edit PDF</a>
+    <a href="/doc-editor/" aria-current="page" data-i18n="nDoc">Edit document</a>
+    <a data-site href="/#about" data-i18n="nAbout">About</a>
+    <a data-site href="/#contact" data-i18n="nContact">Contact</a>
+  </div>
+  <details class="s-menu">
+    <summary data-i18n="nMenu">Menu</summary>
+    <div class="s-drop">
+      <a data-site href="/#apps" data-i18n="nApps">Apps</a>
+      <a data-site href="/#studio" data-i18n="nBiz">For business</a>
+      <a data-site href="/pulse/">News Pulse</a>
+      <a data-site href="/pdf-editor/" data-i18n="nPdf">Edit PDF</a>
+      <a href="/doc-editor/" aria-current="page" data-i18n="nDoc">Edit document</a>
+      <a data-site href="/#about" data-i18n="nAbout">About</a>
+      <a data-site href="/#contact" data-i18n="nContact">Contact</a>
+    </div>
+  </details>
+</nav>
+
+<header id="top">
+  <div class="tb-file">
+    <span class="brand" data-i18n="brand">Document Editor</span>
+    <input id="docTitle" type="text" maxlength="120" spellcheck="false" data-i18n-ph="untitled" data-i18n-title="titleT" aria-label="File name">
+  </div>
+  <div class="tb-acts">
+    <button id="btnNew" data-i18n="new" data-i18n-title="newT">New</button>
+    <button id="btnOpen" data-i18n="open" data-i18n-title="openT">Open</button>
+    <button id="btnSave" class="primary" data-i18n="save" data-i18n-title="saveT">Save .docx</button>
+    <button id="btnPdf" data-i18n="pdf" data-i18n-title="pdfT">PDF / Print</button>
+    <select id="langSel" data-i18n-title="langT" aria-label="Language"></select>
+  </div>
+  <input id="fileIn" type="file" accept=".docx,.txt,.md,.html,.htm,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain" hidden>
+  <input id="imgIn" type="file" accept="image/png,image/jpeg,image/gif,image/webp" hidden>
+</header>
+
+<div id="fmt" role="toolbar" aria-label="Formatting" data-i18n-aria="fmtA">
+  <div class="grp">
+    <button class="ic" data-cmd="undo" data-i18n-title="undoT"><svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button>
+    <button class="ic" data-cmd="redo" data-i18n-title="redoT"><svg viewBox="0 0 24 24"><path d="m15 14 5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg></button>
+  </div>
+  <div class="grp">
+    <select id="selBlock" data-i18n-title="styleT" aria-label="Style">
+      <option value="p" data-i18n="bNormal">Normal text</option>
+      <option value="h1" data-i18n="bH1">Heading 1</option>
+      <option value="h2" data-i18n="bH2">Heading 2</option>
+      <option value="h3" data-i18n="bH3">Heading 3</option>
+      <option value="blockquote" data-i18n="bQuote">Quote</option>
+    </select>
+    <select id="selFont" data-i18n-title="fontT" aria-label="Font">
+      <option value="Calibri">Calibri</option>
+      <option value="Arial">Arial</option>
+      <option value="Cambria">Cambria</option>
+      <option value="Georgia">Georgia</option>
+      <option value="Times New Roman">Times New Roman</option>
+      <option value="Verdana">Verdana</option>
+      <option value="Courier New">Courier New</option>
+    </select>
+    <select id="selSize" data-i18n-title="sizeT" aria-label="Size">
+      <option>8</option><option>9</option><option>10</option><option selected>11</option><option>12</option><option>14</option><option>16</option><option>18</option><option>20</option><option>24</option><option>28</option><option>36</option><option>48</option><option>72</option>
+    </select>
+  </div>
+  <div class="grp">
+    <button class="ic" data-cmd="bold" data-i18n-title="boldT"><b>B</b></button>
+    <button class="ic" data-cmd="italic" data-i18n-title="italicT"><i style="font-family:Georgia,serif">I</i></button>
+    <button class="ic" data-cmd="underline" data-i18n-title="underT"><u>U</u></button>
+    <button class="ic" data-cmd="strikeThrough" data-i18n-title="strikeT"><s>S</s></button>
+    <label class="ic color" data-i18n-title="colorT"><span class="sw-a">A</span><i id="swFore" style="background:#c62828"></i><input id="inFore" type="color" value="#c62828"></label>
+    <label class="ic color" data-i18n-title="hiliteT"><svg viewBox="0 0 24 24"><path d="m9 11-6 6v3h9l3-3"/><path d="m22 12-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4"/></svg><i id="swHi" style="background:#fff176"></i><input id="inHi" type="color" value="#fff176"></label>
+  </div>
+  <div class="grp">
+    <button class="ic" data-cmd="justifyLeft" data-i18n-title="alLT"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h12M3 18h16"/></svg></button>
+    <button class="ic" data-cmd="justifyCenter" data-i18n-title="alCT"><svg viewBox="0 0 24 24"><path d="M3 6h18M6 12h12M4 18h16"/></svg></button>
+    <button class="ic" data-cmd="justifyRight" data-i18n-title="alRT"><svg viewBox="0 0 24 24"><path d="M3 6h18M9 12h12M5 18h16"/></svg></button>
+    <button class="ic" data-cmd="justifyFull" data-i18n-title="alJT"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  </div>
+  <div class="grp">
+    <button class="ic" data-cmd="insertUnorderedList" data-i18n-title="ulT"><svg viewBox="0 0 24 24"><path d="M9 6h12M9 12h12M9 18h12"/><circle cx="4" cy="6" r="1.2" class="f"/><circle cx="4" cy="12" r="1.2" class="f"/><circle cx="4" cy="18" r="1.2" class="f"/></svg></button>
+    <button class="ic" data-cmd="insertOrderedList" data-i18n-title="olT"><svg viewBox="0 0 24 24"><path d="M10 6h11M10 12h11M10 18h11"/><path d="M4 4.5 5.2 4v4M3.8 14.2c.3-.7 1-1 1.6-.8.9.3.9 1.4.1 2L3.8 17H6"/></svg></button>
+    <button class="ic" data-cmd="outdent" data-i18n-title="outT"><svg viewBox="0 0 24 24"><path d="M21 6H11M21 12H11M21 18H11"/><path d="m7 8-4 4 4 4"/></svg></button>
+    <button class="ic" data-cmd="indent" data-i18n-title="inT"><svg viewBox="0 0 24 24"><path d="M21 6H11M21 12H11M21 18H11"/><path d="m3 8 4 4-4 4"/></svg></button>
+  </div>
+  <div class="grp">
+    <button class="ic" id="btnLink" data-i18n-title="linkT"><svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></button>
+    <button class="ic" id="btnImg" data-i18n-title="imgT"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="m21 16-5-5L5 20"/></svg></button>
+    <button class="ic" id="btnTable" data-i18n-title="tableT"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M9 4v16M15 4v16"/></svg></button>
+    <button class="ic" data-cmd="insertHorizontalRule" data-i18n-title="hrT"><svg viewBox="0 0 24 24"><path d="M3 12h18"/></svg></button>
+    <button class="ic" data-cmd="removeFormat" data-i18n-title="clearT"><svg viewBox="0 0 24 24"><path d="M4 7V5h14v2M9 19h4M11 5l-3 14"/><path d="m15 14 5 5M20 14l-5 5"/></svg></button>
+  </div>
+</div>
+
+<div id="ctx" hidden>
+  <div class="grp" id="ctxTable" hidden>
+    <span class="lbl" data-i18n="table">Table</span>
+    <button data-tbl="rowAbove" data-i18n="rowAbove">+ Row above</button>
+    <button data-tbl="rowBelow" data-i18n="rowBelow">+ Row below</button>
+    <button data-tbl="colLeft" data-i18n="colLeft">+ Column left</button>
+    <button data-tbl="colRight" data-i18n="colRight">+ Column right</button>
+    <button data-tbl="delRow" data-i18n="delRow">Delete row</button>
+    <button data-tbl="delCol" data-i18n="delCol">Delete column</button>
+    <button data-tbl="delTable" class="danger" data-i18n="delTable">Delete table</button>
+  </div>
+  <div class="grp" id="ctxImg" hidden>
+    <span class="lbl" data-i18n="image">Image</span>
+    <button data-iw="25">25%</button>
+    <button data-iw="50">50%</button>
+    <button data-iw="75">75%</button>
+    <button data-iw="100">100%</button>
+    <button data-iw="del" class="danger" data-i18n="delete">Delete</button>
+  </div>
+  <div class="grp" id="ctxLink" hidden>
+    <span class="lbl" data-i18n="link">Link</span>
+    <a id="ctxLinkUrl" target="_blank" rel="noopener noreferrer"></a>
+    <button id="btnLinkEdit" data-i18n="edit">Edit</button>
+    <button id="btnUnlink" data-i18n="unlink">Remove link</button>
+  </div>
+</div>
+
+<main id="view">
+  <article id="doc" contenteditable="true" spellcheck="true" aria-label="Document" data-i18n-aria="docA"><p><br></p></article>
+</main>
+
+<footer id="status">
+  <span id="stCount"></span>
+  <span id="stSave"></span>
+  <span class="st-priv" data-i18n="private">Your files stay on your device.</span>
+</footer>
+
+<div id="drop" hidden><div data-i18n="dropHere">Drop the file to open it</div></div>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+
+<dialog id="dlg">
+  <form method="dialog">
+    <h2 id="dlgTitle"></h2>
+    <div id="dlgBody"></div>
+    <div class="dlg-btns">
+      <button value="cancel" formnovalidate data-i18n="cancel">Cancel</button>
+      <button value="ok" class="primary" id="dlgOk" data-i18n="ok">OK</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="i18n.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
