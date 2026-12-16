@@ -7,7 +7,7 @@ pdfjsLib.GlobalWorkerOptions.workerSrc = 'lib/pdf.worker.min.js';
 const $ = s => document.querySelector(s);
 const DPR = Math.min(window.devicePixelRatio || 1, 2);
 const LH = 1.2;
-const ZOOMS = [0.5, 0.75, 1, 1.25, 1.5, 2, 2.5, 3, 4];
+const ZOOMS = [0.3, 0.4, 0.5, 0.75, 1, 1.25, 1.5, 2, 2.5, 3, 4];
 const FAM = {
   arial: { label: 'Sans (Arial)', css: '"PDFEd Sans", Arial', files: ['sans', 'sans-b', 'sans-i', 'sans-bi'] },
   times: { label: 'Serif (Times)', css: '"PDFEd Serif", "Times New Roman"', files: ['serif', 'serif-b', 'serif-i', 'serif-bi'] },
@@ -140,8 +140,10 @@ async function mergeFiles(files) {
 }
 function fitWidth() {
   if (!S.pages.length) return;
-  const avail = $('#view').clientWidth - 60, w = Math.max(...S.pages.slice(0, 5).map(p => p.w));
-  const z = avail / w; S.zoom = Math.max(0.5, Math.min(1.5, Math.round(z * 4) / 4));
+  const small = innerWidth < 760; // phones: fit the page to the screen, in 5% steps
+  const avail = $('#view').clientWidth - (small ? 20 : 60), w = Math.max(...S.pages.slice(0, 5).map(p => p.w));
+  const z = avail / w;
+  S.zoom = small ? Math.max(0.3, Math.min(1.5, Math.floor(z * 20) / 20)) : Math.max(0.5, Math.min(1.5, Math.round(z * 4) / 4));
 }
 
 /* ---------- sayfa görünümü ---------- */

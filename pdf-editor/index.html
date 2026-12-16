@@ -33,10 +33,20 @@
 </nav>
 <header id="top">
   <div class="brand" data-i18n="brand">PDF Editor</div>
-  <div class="grp">
-    <button id="btnOpen" data-i18n="open" data-i18n-title="openT"></button>
-    <button id="btnSave" class="primary" data-i18n="save" data-i18n-title="saveT" disabled></button>
-    <button id="btnSafe" data-i18n="safe" data-i18n-title="safeT" disabled></button>
+  <div class="tb-main">
+    <div class="grp">
+      <button id="btnOpen" data-i18n="open" data-i18n-title="openT"></button>
+      <button id="btnSave" class="primary" data-i18n="save" data-i18n-title="saveT" disabled></button>
+      <button id="btnSafe" data-i18n="safe" data-i18n-title="safeT" disabled></button>
+    </div>
+    <div class="grp">
+      <button id="btnUndo" data-i18n-title="undoT">↶</button>
+      <button id="btnRedo" data-i18n-title="redoT">↷</button>
+      <button id="btnZoomOut" data-i18n-title="zoomOutT">−</button>
+      <span id="zoomLbl">125%</span>
+      <button id="btnZoomIn" data-i18n-title="zoomInT">+</button>
+      <select id="langSel" data-i18n-title="langT"></select>
+    </div>
   </div>
   <div class="grp tools" id="tools">
     <button data-tool="select" data-i18n="tSelect" data-i18n-title="tSelectT"></button>
@@ -50,14 +60,6 @@
     <button data-tool="rect" data-i18n-title="tRectT">▭</button>
     <button data-tool="ellipse" data-i18n-title="tEllT">◯</button>
     <button data-tool="line" data-i18n-title="tLineT">╱</button>
-  </div>
-  <div class="grp">
-    <button id="btnUndo" data-i18n-title="undoT">↶</button>
-    <button id="btnRedo" data-i18n-title="redoT">↷</button>
-    <button id="btnZoomOut" data-i18n-title="zoomOutT">−</button>
-    <span id="zoomLbl">125%</span>
-    <button id="btnZoomIn" data-i18n-title="zoomInT">+</button>
-    <select id="langSel" data-i18n-title="langT"></select>
   </div>
 </header>
 <div id="props"></div>
