@@ -356,6 +356,12 @@ h2 em, h1 em { font-style: italic; color: var(--dawn); }
 /* ---------- Free tools ---------- */
 .tools { padding-block-start: 0; }
 .tool-grid { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: clamp(14px, 1.8vw, 22px); }
+.tool-strip { margin-top: clamp(22px, 3vw, 34px); display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; }
+.tool-strip h3 { font-family: var(--serif); font-weight: 500; font-size: 20px; margin: 0; }
+.tool-strip ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.tool-strip a { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,.12); color: var(--ink-2); font-size: 14.5px; text-decoration: none; transition: border-color .2s, color .2s; }
+.tool-strip a:hover { border-color: var(--dawn, #f2b45a); color: var(--ink, #fff); }
+.tool-strip a.all { color: var(--dawn, #f2b45a); border-color: rgba(242,180,90,.4); }
 .tool {
   position: relative; display: flex; flex-direction: column; gap: 10px;
   padding: clamp(24px, 2.8vw, 36px); border-radius: var(--radius);

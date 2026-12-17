@@ -125,6 +125,12 @@
   }
 
   /* ---------- İçerik ---------- */
+  function toolStrip() {
+    const N = window.TOOLS_NAV; if (!N) return "";
+    const d = N[lang] || N.en;
+    return `<nav class="tool-strip reveal" aria-label="${esc(d.title)}"><h3>${esc(d.title)}</h3><ul>${d.items.map(([u, n]) => `<li><a href="${esc(u)}">${esc(n)}</a></li>`).join("")}<li><a class="all" href="${esc(d.url)}">${esc(d.all)} <span aria-hidden="true" class="arr">→</span></a></li></ul></nav>`;
+  }
+
   function render() {
     const L = I18N[lang] || I18N.en;
     document.documentElement.lang = lang;
@@ -252,6 +258,7 @@
               <span class="go">${esc(t("tools.open"))}<span aria-hidden="true" class="arr">→</span></span>
             </a>
           </div>
+          ${toolStrip()}
         </div>
       </section>`;
 
@@ -328,6 +335,7 @@
             <a href="/pulse/">News Pulse</a>
             <a href="/pdf-editor/">${esc(t("nav.pdf"))}</a>
             <a href="/doc-editor/">${esc(t("nav.doc"))}</a>
+            ${window.TOOLS_NAV ? `<a href="${esc((window.TOOLS_NAV[lang] || window.TOOLS_NAV.en).url)}">${esc((window.TOOLS_NAV[lang] || window.TOOLS_NAV.en).all)}</a>` : ""}
             <a href="privacy.html">${esc(t("app.privacy"))}</a>
             <a href="${esc(SITE.impressum)}">${esc(t("footer.impressum"))}</a>
             <a href="mailto:${esc(SITE.email)}">${esc(t("nav.contact"))}</a>
