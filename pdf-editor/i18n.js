@@ -236,5 +236,5 @@ function setLang(code) {
     sel.addEventListener('change', () => setLang(sel.value));
   }
   applyI18n();
-  document.title = T('brand');
+  if (LANG !== 'en') document.title = T('brand');
 })();
