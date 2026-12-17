@@ -785,10 +785,142 @@
     update();
   }
 
+  /* ================================================================== */
+  /*  Passport photo maker                                               */
+  /* ================================================================== */
+  // w, h in mm; head = crown-to-chin height as a share of the photo height; top = gap above the crown.
+  const PP = [
+    { id: 'eu', w: 35, h: 45, head: 34 / 45, top: 4 / 45, regions: ['EU', 'GB', 'TR', 'AU', 'RU'] },
+    { id: 'us', w: 50.8, h: 50.8, head: 30 / 50.8, top: 7 / 50.8, inch: '2 × 2 in', regions: ['US'] },
+    { id: 'cn', w: 33, h: 48, head: 30 / 48, top: 4 / 48, regions: ['CN'] },
+    { id: 'ca', w: 50, h: 70, head: 34 / 70, top: 12 / 70, regions: ['CA'] },
+    { id: '30x40', w: 30, h: 40, head: 0.72, top: 0.09 },
+    { id: '40x60', w: 40, h: 60, head: 0.6, top: 0.12 },
+  ];
+  function passportPhoto() {
+    const ui = shell({ accept: 'image/*', multiple: false, onFiles: async ([f]) => {
+      ui.say('');
+      try { img = await loadImage(f); } catch (e) { ui.err(e.userMsg || t('errFailed')); return; }
+      fit(); ui.show(true); draw();
+    } });
+    let img = null, zoom = 1, ox = 0, oy = 0, rot = 0;
+    const regionName = (() => { try { const d = new Intl.DisplayNames([LANG], { type: 'region' }); return (r) => d.of(r) || r; } catch { return (r) => r; } })();
+    const mm = (v) => nf(v, 1);
+    const listFmt = (xs) => xs.join({ ar: '، ', fa: '، ', zh: '、' }[LANG] || ', ');
+    const preset = select(PP.map((p) => [p.id, `${p.inch || `${mm(p.w)} × ${mm(p.h)} mm`}${p.regions ? ' · ' + listFmt(p.regions.map(regionName)) : ''}`]), 'eu');
+    const sheet = select([['10x15', t('ppSheet10x15')], ['a4', t('ppSheetA4')]], '10x15');
+    const zoomIn = h('input', { type: 'range', min: '0', max: '100', step: '1', value: '0', 'aria-label': t('ppZoom') });
+    const rotIn = h('input', { type: 'range', min: '-15', max: '15', step: '0.5', value: '0', 'aria-label': t('ppRotate') });
+    const stage = h('canvas', { class: 'pp-stage', role: 'img', 'aria-label': t('ppHint') });
+    const hint = h('p', { class: 'hint', text: t('ppHint') });
+    const bPhoto = h('button', { type: 'button', class: 'btn primary' }, icon('dl'), t('ppPhotoBtn'));
+    const bSheet = h('button', { type: 'button', class: 'btn ghost' }, icon('dl'), t('ppSheetBtn'));
+    const again = h('button', { type: 'button', class: 'btn ghost', onclick: () => ui.pick(), text: t('startOver') });
+    const note = h('p', { class: 'hint pp-note', text: t('ppCheck') });
+    ui.work.append(h('div', { class: 'pp' },
+      h('div', { class: 'pp-view' }, stage, hint),
+      h('div', { class: 'pp-side' },
+        h('div', { class: 'opts col' }, field(t('ppSize'), preset), field(t('ppZoom'), zoomIn), field(t('ppRotate'), rotIn), field(t('ppSheet'), sheet)),
+        note, actions(again, bSheet, bPhoto))));
+    const P = () => PP.find((p) => p.id === preset.value);
+    // The photo frame is drawn in "frame units": 1 = photo height.
+    const base = () => { const p = P(); return Math.max(p.w / p.h / img.w, 1 / img.h); };  // smallest scale that covers the frame
+    const scale = () => base() * (1 + 3 * zoomIn.value / 100);
+    function fit() { zoomIn.value = '0'; rotIn.value = '0'; rot = 0; ox = 0; oy = 0; clamp(); }
+    function clamp() { // keep the frame covered
+      const p = P(), s = scale(), a = Math.abs(rot) * Math.PI / 180;
+      const iw = img.w * s * Math.cos(a) - img.h * s * Math.sin(a), ih = img.h * s * Math.cos(a) - img.w * s * Math.sin(a);
+      const mx = Math.max(0, (iw - p.w / p.h) / 2), my = Math.max(0, (ih - 1) / 2);
+      ox = Math.min(mx, Math.max(-mx, ox)); oy = Math.min(my, Math.max(-my, oy));
+    }
+    function paint(ctx, W, H) { // W×H pixels = the photo frame
+      const p = P(), s = scale() * H;
+      ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, W, H);
+      ctx.save(); ctx.translate(W / 2 + ox * H, H / 2 + oy * H); ctx.rotate(rot * Math.PI / 180);
+      ctx.imageSmoothingQuality = 'high';
+      ctx.drawImage(img.bmp, -img.w * s / 2, -img.h * s / 2, img.w * s, img.h * s);
+      ctx.restore();
+      return p;
+    }
+    function draw() {
+      if (!img) return;
+      const p = P(), box = Math.min(stage.parentElement.clientWidth || 360, 420);
+      const H = Math.round(Math.min(box * p.h / p.w, 460)), W = Math.round(H * p.w / p.h), d = devicePixelRatio || 1;
+      stage.width = W * d; stage.height = H * d; stage.style.width = W + 'px'; stage.style.height = H + 'px';
+      const ctx = stage.getContext('2d'); ctx.setTransform(d, 0, 0, d, 0, 0);
+      paint(ctx, W, H);
+      // guide: head oval and the crown / chin lines (not part of the photo)
+      const top = p.top * H, head = p.head * H, cx = W / 2, rx = head * 0.37;
+      ctx.save(); ctx.lineWidth = 1.5; ctx.setLineDash([6, 5]); ctx.strokeStyle = 'rgba(242,180,90,.95)';
+      ctx.beginPath(); ctx.ellipse(cx, top + head / 2, rx, head / 2, 0, 0, Math.PI * 2); ctx.stroke();
+      ctx.setLineDash([]); ctx.strokeStyle = 'rgba(242,180,90,.6)';
+      for (const y of [top, top + head]) { ctx.beginPath(); ctx.moveTo(cx - rx * 1.6, y); ctx.lineTo(cx + rx * 1.6, y); ctx.stroke(); }
+      ctx.beginPath(); ctx.moveTo(cx, top + head * 0.1); ctx.lineTo(cx, top + head * 0.9); ctx.globalAlpha = 0.35; ctx.stroke();
+      ctx.restore();
+    }
+    // drag to move, wheel / pinch to zoom
+    const pts = new Map(); let pinch = 0;
+    stage.addEventListener('pointerdown', (e) => { stage.setPointerCapture(e.pointerId); pts.set(e.pointerId, [e.clientX, e.clientY]); e.preventDefault(); });
+    stage.addEventListener('pointermove', (e) => {
+      if (!pts.has(e.pointerId) || !img) return;
+      const [px, py] = pts.get(e.pointerId); pts.set(e.pointerId, [e.clientX, e.clientY]);
+      if (pts.size === 2) {
+        const [a, b] = [...pts.values()]; const dd = Math.hypot(a[0] - b[0], a[1] - b[1]);
+        if (pinch) zoomIn.value = String(Math.min(100, Math.max(0, +zoomIn.value + (dd - pinch) / 3)));
+        pinch = dd;
+      } else { const H = stage.clientHeight; ox += (e.clientX - px) / H; oy += (e.clientY - py) / H; }
+      clamp(); draw();
+    });
+    const up = (e) => { pts.delete(e.pointerId); pinch = 0; };
+    stage.addEventListener('pointerup', up); stage.addEventListener('pointercancel', up);
+    stage.addEventListener('wheel', (e) => { if (!img) return; e.preventDefault(); zoomIn.value = String(Math.min(100, Math.max(0, +zoomIn.value - Math.sign(e.deltaY) * 4))); clamp(); draw(); }, { passive: false });
+    stage.tabIndex = 0;
+    stage.addEventListener('keydown', (e) => {
+      const st = 0.01, k = { ArrowLeft: [-st, 0], ArrowRight: [st, 0], ArrowUp: [0, -st], ArrowDown: [0, st] }[e.key];
+      if (k) { e.preventDefault(); ox += k[0]; oy += k[1]; clamp(); draw(); }
+      else if (e.key === '+' || e.key === '-') { zoomIn.value = String(Math.min(100, Math.max(0, +zoomIn.value + (e.key === '+' ? 4 : -4)))); clamp(); draw(); }
+    });
+    zoomIn.oninput = () => { clamp(); draw(); };
+    rotIn.oninput = () => { rot = +rotIn.value; clamp(); draw(); };
+    preset.onchange = () => { clamp(); draw(); };
+    addEventListener('resize', () => draw());
+    const DPI = 600;
+    function photoCanvas(dpi) {
+      const p = P(), c = document.createElement('canvas');
+      c.width = Math.round(p.w / 25.4 * dpi); c.height = Math.round(p.h / 25.4 * dpi);
+      paint(c.getContext('2d'), c.width, c.height); return c;
+    }
+    const fname = (x) => `${baseName(img.file.name)}-${x}.jpg`;
+    bPhoto.onclick = () => ui.busy(bPhoto, async () => {
+      const p = P(), c = photoCanvas(DPI);
+      download(await canvasBlob(c, 'image/jpeg', 0.95), fname(`${p.w}x${p.h}mm`));
+      ui.say(`${c.width} × ${c.height} px · ${DPI} dpi`, 'good');
+    });
+    bSheet.onclick = () => ui.busy(bSheet, async () => {
+      // 10 × 15 cm prints are 4 × 6 in; photo labs print edge to edge, so the photos sit side by side with thin cut lines.
+      const a4 = sheet.value === 'a4', p = P(), dpi = 300, gap = a4 ? 2 : 0, margin = a4 ? 5 : 0, px = (v) => Math.round(v / 25.4 * dpi);
+      const fitN = (sw, sh) => [Math.max(1, Math.floor((sw - 2 * margin + gap) / (p.w + gap))), Math.max(1, Math.floor((sh - 2 * margin + gap) / (p.h + gap)))];
+      const [A, B] = a4 ? [210, 297] : [101.6, 152.4];
+      const portrait = fitN(A, B), landscape = fitN(B, A);
+      const [SW, SH, cols, rows] = portrait[0] * portrait[1] >= landscape[0] * landscape[1] ? [A, B, ...portrait] : [B, A, ...landscape];
+      const c = document.createElement('canvas'); c.width = px(SW); c.height = px(SH);
+      const ctx = c.getContext('2d'); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, c.width, c.height);
+      const one = photoCanvas(dpi);
+      const x0 = (SW - cols * p.w - (cols - 1) * gap) / 2, y0 = (SH - rows * p.h - (rows - 1) * gap) / 2;
+      ctx.strokeStyle = '#c8c8c8'; ctx.lineWidth = 1;
+      for (let r = 0; r < rows; r++) for (let k = 0; k < cols; k++) {
+        const x = px(x0 + k * (p.w + gap)), y = px(y0 + r * (p.h + gap));
+        ctx.drawImage(one, x, y, one.width, one.height); ctx.strokeRect(x + 0.5, y + 0.5, one.width - 1, one.height - 1);
+      }
+      download(await canvasBlob(c, 'image/jpeg', 0.95), fname(sheet.value === 'a4' ? 'A4' : '10x15cm'));
+      ui.say(t('ppCopies', { n: rows * cols }), 'good');
+    });
+  }
+
   const TOOLS = {
     'merge-pdf': mergePdf, 'split-pdf': splitPdf, 'compress-pdf': compressPdf, 'jpg-to-pdf': jpgToPdf,
     'pdf-to-jpg': pdfToJpg, 'rotate-pdf': () => pageGrid('rotate'), 'delete-pdf-pages': () => pageGrid('delete'),
-    'organize-pdf': () => pageGrid('organize'), 'add-page-numbers': pageNumbers,
+    'organize-pdf': () => pageGrid('organize'), 'add-page-numbers': pageNumbers, 'passport-photo-maker': passportPhoto,
     'qr-code-generator': qrTool, 'word-counter': wordCounter,
     'compress-image': () => imageTool('compress'), 'resize-image': () => imageTool('resize'),
   };
