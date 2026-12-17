@@ -13,7 +13,7 @@ REPO = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)),
 
 CSP = "; ".join([
     "default-src 'self'",
-    "script-src 'self' https://static.cloudflareinsights.com",
+    "script-src 'self' 'wasm-unsafe-eval' https://static.cloudflareinsights.com",  # wasm: AI tools in /tools/ai/
     "connect-src 'self' https://cloudflareinsights.com",
     "img-src 'self' data:",
     "style-src 'self' 'unsafe-inline'",   # pages use style="--accent:..." attributes

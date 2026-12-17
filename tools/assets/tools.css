@@ -236,3 +236,16 @@ footer .copy { margin-inline-start: auto; }
 .pp-side input[type=range] { width: 100%; accent-color: var(--dawn); }
 .pp-note { margin-top: 16px; }
 @media (max-width: 760px) { .pp { grid-template-columns: 1fr; } }
+
+/* ---------- AI tools: remove background, photo enhancer ---------- */
+.ai-stage { display: flex; justify-content: center; }
+.ai-view { display: block; max-width: 100%; border-radius: 10px; box-shadow: 0 18px 50px rgba(0,0,0,.45); transition: opacity .2s; }
+.ai-view.checker { background: repeating-conic-gradient(#d9d9d9 0 25%, #fff 0 50%) 0 0 / 20px 20px; }
+.ai-view.en-view { background: var(--surface-2); touch-action: none; cursor: grab; }
+.ai-view.en-view:active { cursor: grabbing; }
+.dim { opacity: .55; }
+.ai .opts input[type=color] { align-self: end; width: 64px; height: 44px; padding: 4px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); cursor: pointer; }
+.en-labels { display: flex; justify-content: space-between; max-width: 760px; margin: 10px auto 0; font-size: 13px; color: var(--muted); }
+.ai > input[type=range] { display: block; max-width: 760px; margin: 0 auto; }
+.ai > input[type=range][hidden], .en-labels[hidden] { display: none; }
+@media (prefers-reduced-motion: reduce) { .ai-view { transition: none; } }

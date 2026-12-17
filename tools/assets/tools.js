@@ -801,9 +801,10 @@
     const ui = shell({ accept: 'image/*', multiple: false, onFiles: async ([f]) => {
       ui.say('');
       try { img = await loadImage(f); } catch (e) { ui.err(e.userMsg || t('errFailed')); return; }
-      fit(); ui.show(true); draw();
+      img.orig = img.bmp; fit(); ui.show(true); draw();
+      if (whiteBg.checked) applyBg();
     } });
-    let img = null, zoom = 1, ox = 0, oy = 0, rot = 0;
+    let img = null, ox = 0, oy = 0, rot = 0;
     const regionName = (() => { try { const d = new Intl.DisplayNames([LANG], { type: 'region' }); return (r) => d.of(r) || r; } catch { return (r) => r; } })();
     const mm = (v) => nf(v, 1);
     const listFmt = (xs) => xs.join({ ar: '، ', fa: '، ', zh: '、' }[LANG] || ', ');
@@ -817,10 +818,12 @@
     const bSheet = h('button', { type: 'button', class: 'btn ghost' }, icon('dl'), t('ppSheetBtn'));
     const again = h('button', { type: 'button', class: 'btn ghost', onclick: () => ui.pick(), text: t('startOver') });
     const note = h('p', { class: 'hint pp-note', text: t('ppCheck') });
+    const whiteBg = h('input', { type: 'checkbox' });
+    const fWhite = h('label', { class: 'check' }, whiteBg, h('span', { text: t('ppWhiteBg') }));
     ui.work.append(h('div', { class: 'pp' },
       h('div', { class: 'pp-view' }, stage, hint),
       h('div', { class: 'pp-side' },
-        h('div', { class: 'opts col' }, field(t('ppSize'), preset), field(t('ppZoom'), zoomIn), field(t('ppRotate'), rotIn), field(t('ppSheet'), sheet)),
+        h('div', { class: 'opts col' }, field(t('ppSize'), preset), field(t('ppZoom'), zoomIn), field(t('ppRotate'), rotIn), fWhite, field(t('ppSheet'), sheet)),
         note, actions(again, bSheet, bPhoto))));
     const P = () => PP.find((p) => p.id === preset.value);
     // The photo frame is drawn in "frame units": 1 = photo height.
@@ -884,6 +887,16 @@
     rotIn.oninput = () => { rot = +rotIn.value; clamp(); draw(); };
     preset.onchange = () => { clamp(); draw(); };
     addEventListener('resize', () => draw());
+    // white background: the AI cuts the person out; paint() puts every photo on white
+    async function applyBg() {
+      const it = img; whiteBg.disabled = true; stage.classList.add('dim');
+      try {
+        it.cut ||= cutout(it.orig, await matte(it.orig, (m) => { if (it === img) ui.say(m); }));
+        if (it === img && whiteBg.checked) { it.bmp = it.cut; ui.say(''); }
+      } catch (e) { if (it === img) { whiteBg.checked = false; ui.err(e.userMsg || t('aiFailed')); } }
+      whiteBg.disabled = false; stage.classList.remove('dim'); draw();
+    }
+    whiteBg.onchange = () => { if (!img) return; if (whiteBg.checked) applyBg(); else { img.bmp = img.orig; ui.say(''); draw(); } };
     const DPI = 600;
     function photoCanvas(dpi) {
       const p = P(), c = document.createElement('canvas');
@@ -917,7 +930,224 @@
     });
   }
 
+  /* ================================================================== */
+  /*  AI tools: open-source models run on the device (ONNX Runtime Web)  */
+  /* ================================================================== */
+  const AI = '/tools/ai/';
+  // [file, MB, may use WebGPU] — MODNet gives wrong masks on the WebGPU backend, so it always runs on the CPU
+  const MODELS = { matte: ['modnet.onnx', 26, false], sharp: ['esrgan-x4.onnx', 5, true], smooth: ['esrgan-x4-dn.onnx', 5, true] };
+  let ortP = null; const sessions = {};
+  async function hasGpu() {
+    try { return !!(navigator.gpu && await navigator.gpu.requestAdapter()); } catch { return false; }
+  }
+  function ortLoad() { // the WebGPU build is bigger, so only browsers with a usable GPU get it
+    return (ortP ||= (async () => {
+      const gpu = await hasGpu();
+      await loadScript(AI + (gpu ? 'ort.webgpu.min.js' : 'ort.wasm.min.js'));
+      const o = window.ort;
+      o.env.wasm.wasmPaths = AI; o.env.wasm.numThreads = 1; o.env.wasm.proxy = false; o.env.logLevel = 'error';
+      return { ort: o, gpu };
+    })().catch((e) => { ortP = null; throw e; }));
+  }
+  async function fetchModel(file, mb, onp) {
+    const r = await fetch(AI + file);
+    if (!r.ok || !r.body) throw new Error('model ' + r.status);
+    const total = mb * 1048576, rd = r.body.getReader(), parts = []; let got = 0;
+    for (;;) {
+      const { done, value } = await rd.read(); if (done) break;
+      parts.push(value); got += value.length; onp(Math.min(99, Math.round(got / total * 100)));
+    }
+    const buf = new Uint8Array(got); let o = 0;
+    for (const p of parts) { buf.set(p, o); o += p.length; }
+    return buf;
+  }
+  function aiSession(key, say) {
+    return (sessions[key] ||= (async () => {
+      const [file, mb, useGpu] = MODELS[key];
+      say(t('aiLoading', { mb, p: 0 }));
+      const { ort, gpu } = await ortLoad();
+      const bytes = await fetchModel(file, mb, (p) => say(t('aiLoading', { mb, p })));
+      say(t('aiStarting')); await sleep();
+      if (gpu && useGpu) {
+        try { return Object.assign(await ort.InferenceSession.create(bytes, { executionProviders: ['webgpu'], logSeverityLevel: 3 }), { onGpu: true }); }
+        catch (e) { console.warn(e); }
+      }
+      return ort.InferenceSession.create(bytes, { executionProviders: ['wasm'], logSeverityLevel: 3 });
+    })().catch((e) => { delete sessions[key]; console.error(e); throw userError(t('aiFailed')); }));
+  }
+  // MODNet portrait matting: returns a small canvas whose alpha channel is the subject mask
+  async function matte(src, say) {
+    const s = await aiSession('matte', say);
+    say(t('bgWorking')); await sleep();
+    const k = 512 / Math.max(src.width, src.height);
+    const w = Math.max(32, Math.round(src.width * k / 32) * 32), hh = Math.max(32, Math.round(src.height * k / 32) * 32);
+    const c = document.createElement('canvas'); c.width = w; c.height = hh;
+    const x = c.getContext('2d', { willReadFrequently: true }); x.imageSmoothingQuality = 'high'; x.drawImage(src, 0, 0, w, hh);
+    const d = x.getImageData(0, 0, w, hh).data, n = w * hh, f = new Float32Array(3 * n);
+    for (let i = 0; i < n; i++) { f[i] = d[i * 4] / 127.5 - 1; f[n + i] = d[i * 4 + 1] / 127.5 - 1; f[2 * n + i] = d[i * 4 + 2] / 127.5 - 1; }
+    let a;
+    try { a = (await s.run({ input: new window.ort.Tensor('float32', f, [1, 3, hh, w]) })).output.data; }
+    catch (e) { console.error(e); throw userError(t('aiFailed')); }
+    const m = x.createImageData(w, hh);
+    for (let i = 0; i < n; i++) m.data[i * 4 + 3] = Math.round(Math.min(1, Math.max(0, a[i])) * 255);
+    x.clearRect(0, 0, w, hh); x.putImageData(m, 0, 0);
+    return c;
+  }
+  function cutout(src, mask) { // full-size canvas, background transparent
+    const c = document.createElement('canvas'); c.width = src.width; c.height = src.height;
+    const x = c.getContext('2d'); x.drawImage(src, 0, 0);
+    x.globalCompositeOperation = 'destination-in'; x.imageSmoothingQuality = 'high';
+    x.drawImage(mask, 0, 0, c.width, c.height); x.globalCompositeOperation = 'source-over';
+    return c;
+  }
+  // canvas sized to fit the work area; returns its 2d context in CSS pixels
+  function fitCanvas(cv, w, hgt, maxH = 520) {
+    const box = Math.min(cv.parentElement.clientWidth || 600, 760), k = Math.min(1, box / w, maxH / hgt);
+    const W = Math.max(1, Math.round(w * k)), H = Math.max(1, Math.round(hgt * k)), d = devicePixelRatio || 1;
+    cv.width = Math.round(W * d); cv.height = Math.round(H * d); cv.style.width = W + 'px'; cv.style.height = H + 'px';
+    const x = cv.getContext('2d'); x.setTransform(d, 0, 0, d, 0, 0); x.imageSmoothingQuality = 'high';
+    return [x, W, H];
+  }
+
+  function removeBackground() {
+    let img = null, cut = null, job = 0;
+    const ui = shell({ accept: 'image/*', multiple: false, onFiles: async ([f]) => {
+      ui.say('');
+      try { img = await loadImage(f); } catch (e) { ui.err(e.userMsg || t('errFailed')); return; }
+      ui.show(true); cut = null; dl.disabled = true; draw(); process();
+    } });
+    const bgSel = select([['none', t('bgNone')], ['white', t('bgWhite')], ['color', t('bgColor')]], 'none');
+    const color = h('input', { type: 'color', value: '#3b82f6', 'aria-label': t('bgColor'), hidden: true });
+    const view = h('canvas', { class: 'ai-view checker', role: 'img', 'aria-label': document.title.split(' · ')[0] });
+    const dl = h('button', { type: 'button', class: 'btn primary', disabled: true }, icon('dl'), t('aiDownload'));
+    const again = h('button', { type: 'button', class: 'btn ghost', onclick: () => ui.pick(), text: t('startOver') });
+    ui.work.append(h('div', { class: 'ai' }, h('div', { class: 'ai-stage' }, view),
+      h('div', { class: 'opts' }, field(t('bgLabel'), bgSel), color), actions(again, dl)));
+    function compose(x, W, H) {
+      x.clearRect(0, 0, W, H);
+      if (cut && bgSel.value !== 'none') { x.fillStyle = bgSel.value === 'white' ? '#fff' : color.value; x.fillRect(0, 0, W, H); }
+      x.drawImage(cut || img.bmp, 0, 0, W, H);
+    }
+    function draw() {
+      if (!img) return;
+      const [x, W, H] = fitCanvas(view, img.w, img.h); compose(x, W, H);
+      view.classList.toggle('dim', !cut);
+    }
+    async function process() {
+      const my = ++job, it = img;
+      try {
+        const c = cutout(it.bmp, await matte(it.bmp, (m) => { if (my === job) ui.say(m); }));
+        if (my !== job) return;
+        cut = c; dl.disabled = false; ui.say(t('bgDone'), 'good');
+      } catch (e) { if (my === job) ui.err(e.userMsg || t('aiFailed')); }
+      draw();
+    }
+    bgSel.onchange = () => { color.hidden = bgSel.value !== 'color'; draw(); };
+    color.oninput = draw;
+    addEventListener('resize', draw);
+    dl.onclick = () => ui.busy(dl, async () => {
+      const c = document.createElement('canvas'); c.width = img.w; c.height = img.h;
+      compose(c.getContext('2d'), img.w, img.h);
+      const png = bgSel.value === 'none';
+      download(await canvasBlob(c, png ? 'image/png' : 'image/jpeg', 0.95), `${baseName(img.file.name)}-${png ? 'no-bg.png' : 'bg.jpg'}`);
+      ui.say(t('bgDone'), 'good');
+    });
+  }
+
+  function enhancePhoto() {
+    let img = null, before = null, out = null, split = 0.5, cx = 0.5, cy = 0.5;
+    const ui = shell({ accept: 'image/*', multiple: false, onFiles: async ([f]) => {
+      ui.say('');
+      try { img = await loadImage(f); } catch (e) { ui.err(e.userMsg || t('errFailed')); return; }
+      out = null; before = null; dl.disabled = true; ui.show(true); draw();
+    } });
+    const scaleSel = select([['2', '2×'], ['4', '4×']], '2');
+    const modeSel = select([['sharp', t('enSharp')], ['smooth', t('enSmooth')]], 'sharp');
+    const view = h('canvas', { class: 'ai-view en-view', role: 'img', 'aria-label': t('enCompare') });
+    const cmp = h('input', { type: 'range', min: '0', max: '100', step: '1', value: '50', 'aria-label': t('enCompare'), hidden: true });
+    const labels = h('div', { class: 'en-labels', hidden: true }, h('span', { text: t('enBefore') }), h('span', { text: t('enAfter') }));
+    const go = h('button', { type: 'button', class: 'btn primary', text: t('enBtn') });
+    const dl = h('button', { type: 'button', class: 'btn ghost', disabled: true }, icon('dl'), t('aiDownload'));
+    const again = h('button', { type: 'button', class: 'btn ghost', onclick: () => ui.pick(), text: t('startOver') });
+    ui.work.append(h('div', { class: 'ai' }, h('div', { class: 'ai-stage' }, view), labels, cmp,
+      h('div', { class: 'opts' }, field(t('enScale'), scaleSel), field(t('enMode'), modeSel)), actions(again, dl, go)));
+    // Before a result: the whole photo. After: a 1:1 window into the result, "before" (plain enlargement) left of the line.
+    function draw() {
+      if (!img) return;
+      if (!out) { const [x, W, H] = fitCanvas(view, img.w, img.h); x.drawImage(img.bmp, 0, 0, W, H); cmp.hidden = labels.hidden = true; return; }
+      cmp.hidden = labels.hidden = false;
+      const box = Math.min(view.parentElement.clientWidth || 600, 760);
+      const W = Math.min(box, out.width), H = Math.min(480, out.height);
+      const [x] = fitCanvas(view, W, H, 480), s = view.clientWidth / W; // CSS px per output px (1 unless squeezed)
+      const ox = Math.min(Math.max(0, cx * out.width - W / 2), out.width - W), oy = Math.min(Math.max(0, cy * out.height - H / 2), out.height - H);
+      const sx = before.width / out.width, cut = Math.round(view.clientWidth * split);
+      x.save(); x.beginPath(); x.rect(0, 0, cut, view.clientHeight); x.clip();
+      x.imageSmoothingQuality = 'high'; x.drawImage(before, ox * sx, oy * sx, W * sx, H * sx, 0, 0, W * s, H * s); x.restore();
+      x.save(); x.beginPath(); x.rect(cut, 0, view.clientWidth - cut, view.clientHeight); x.clip();
+      x.drawImage(out, ox, oy, W, H, 0, 0, W * s, H * s); x.restore();
+      x.fillStyle = '#f2b45a'; x.fillRect(cut - 1, 0, 2, view.clientHeight);
+    }
+    cmp.oninput = () => { split = cmp.value / 100; draw(); };
+    let drag = null;
+    view.addEventListener('pointerdown', (e) => { if (!out) return; view.setPointerCapture(e.pointerId); drag = [e.clientX, e.clientY]; e.preventDefault(); });
+    view.addEventListener('pointermove', (e) => {
+      if (!drag || !out) return;
+      cx -= (e.clientX - drag[0]) / out.width; cy -= (e.clientY - drag[1]) / out.height;
+      cx = Math.min(1, Math.max(0, cx)); cy = Math.min(1, Math.max(0, cy)); drag = [e.clientX, e.clientY]; draw();
+    });
+    const stop = () => { drag = null; };
+    view.addEventListener('pointerup', stop); view.addEventListener('pointercancel', stop);
+    addEventListener('resize', draw);
+    go.onclick = () => ui.busy(go, async () => {
+      const sess = await aiSession(modeSel.value, (m) => ui.say(m));
+      const { ort } = await ortLoad(), gpu = !!sess.onGpu;
+      // keep the work small enough for the device: about 1 MP with a GPU, less on the CPU; at most 1024 px a side
+      const k = Math.min(1, Math.sqrt((gpu ? 1e6 : 2.6e5) / (img.w * img.h)), 1024 / Math.max(img.w, img.h));
+      const W = Math.max(1, Math.round(img.w * k)), H = Math.max(1, Math.round(img.h * k));
+      const src = bmpCanvas(img.bmp, W, H, true);
+      const sd = src.getContext('2d').getImageData(0, 0, W, H).data;
+      const big = document.createElement('canvas'); big.width = W * 4; big.height = H * 4;
+      const bx = big.getContext('2d');
+      const TS = gpu ? 256 : 128, PAD = 10, tiles = [];
+      for (let y = 0; y < H; y += TS) for (let x = 0; x < W; x += TS) tiles.push([x, y]);
+      const note = k < 1 ? t('enReduced', { w: W, h: H }) + ' ' : '';
+      for (let i = 0; i < tiles.length; i++) {
+        ui.say(note + t('enWorking', { p: Math.round(i / tiles.length * 100) })); await sleep();
+        const [x, y] = tiles[i], cw = Math.min(TS, W - x), ch = Math.min(TS, H - y);
+        const sx = Math.max(0, x - PAD), sy = Math.max(0, y - PAD), tw = Math.min(W, x + cw + PAD) - sx, th = Math.min(H, y + ch + PAD) - sy;
+        const n = tw * th, f = new Float32Array(3 * n);
+        for (let yy = 0; yy < th; yy++) for (let xx = 0; xx < tw; xx++) {
+          const si = ((sy + yy) * W + sx + xx) * 4, di = yy * tw + xx;
+          f[di] = sd[si] / 255; f[n + di] = sd[si + 1] / 255; f[2 * n + di] = sd[si + 2] / 255;
+        }
+        let r;
+        try { r = await sess.run({ input: new ort.Tensor('float32', f, [1, 3, th, tw]) }); }
+        catch (e) { console.error(e); throw userError(t('aiFailed')); }
+        const od = r.output.data, OW = tw * 4, N = OW * th * 4, c4 = cw * 4, r4 = ch * 4, offx = (x - sx) * 4, offy = (y - sy) * 4;
+        const im = bx.createImageData(c4, r4), p = im.data;
+        for (let yy = 0; yy < r4; yy++) for (let xx = 0; xx < c4; xx++) {
+          const si = (offy + yy) * OW + offx + xx, di = (yy * c4 + xx) * 4;
+          p[di] = od[si] * 255; p[di + 1] = od[N + si] * 255; p[di + 2] = od[2 * N + si] * 255; p[di + 3] = 255;
+        }
+        bx.putImageData(im, x * 4, y * 4);
+        if (r.output.dispose) r.output.dispose();
+      }
+      let res = big;
+      if (scaleSel.value === '2') {
+        res = document.createElement('canvas'); res.width = W * 2; res.height = H * 2;
+        const rx = res.getContext('2d'); rx.imageSmoothingQuality = 'high'; rx.drawImage(big, 0, 0, res.width, res.height);
+      }
+      out = res; before = src; cx = cy = 0.5; dl.disabled = false; draw();
+      ui.say(t('enDone', { w: res.width, h: res.height }), 'good');
+    });
+    dl.onclick = () => ui.busy(dl, async () => {
+      download(await canvasBlob(out, 'image/jpeg', 0.95), `${baseName(img.file.name)}-${out.width}x${out.height}.jpg`);
+      ui.say(t('enDone', { w: out.width, h: out.height }), 'good');
+    });
+  }
+
   const TOOLS = {
+    'remove-background': removeBackground, 'enhance-photo': enhancePhoto,
     'merge-pdf': mergePdf, 'split-pdf': splitPdf, 'compress-pdf': compressPdf, 'jpg-to-pdf': jpgToPdf,
     'pdf-to-jpg': pdfToJpg, 'rotate-pdf': () => pageGrid('rotate'), 'delete-pdf-pages': () => pageGrid('delete'),
     'organize-pdf': () => pageGrid('organize'), 'add-page-numbers': pageNumbers, 'passport-photo-maker': passportPhoto,
