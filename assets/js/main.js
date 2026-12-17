@@ -128,7 +128,20 @@
   function toolStrip() {
     const N = window.TOOLS_NAV; if (!N) return "";
     const d = N[lang] || N.en;
-    return `<nav class="tool-strip reveal" aria-label="${esc(d.title)}"><h3>${esc(d.title)}</h3><ul>${d.items.map(([u, n]) => `<li><a href="${esc(u)}">${esc(n)}</a></li>`).join("")}<li><a class="all" href="${esc(d.url)}">${esc(d.all)} <span aria-hidden="true" class="arr">→</span></a></li></ul></nav>`;
+    const feat = new Set((d.feat || []).map((f) => f[0]));
+    return `<nav class="tool-strip reveal" aria-label="${esc(d.title)}"><h3>${esc(d.title)}</h3><ul>${d.items.filter(([u]) => !feat.has(u)).map(([u, n]) => `<li><a href="${esc(u)}">${esc(n)}</a></li>`).join("")}<li><a class="all" href="${esc(d.url)}">${esc(d.all)} <span aria-hidden="true" class="arr">→</span></a></li></ul></nav>`;
+  }
+
+  function featTools() {
+    const N = window.TOOLS_NAV; if (!N) return "";
+    const d = N[lang] || N.en; if (!d.feat || !d.feat.length) return "";
+    return `<div class="tool-grid tool-feat">${d.feat.map(([u, n, s, ic]) => `
+            <a class="tool reveal" href="${esc(u)}">
+              <span class="tool-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${ic}</svg></span>
+              <strong>${esc(n)}</strong><span>${esc(s)}</span>
+              <span class="go">${esc(t("tools.open"))}<span aria-hidden="true" class="arr">→</span></span>
+            </a>`).join("")}
+          </div>`;
   }
 
   function render() {
@@ -258,6 +271,7 @@
               <span class="go">${esc(t("tools.open"))}<span aria-hidden="true" class="arr">→</span></span>
             </a>
           </div>
+          ${featTools()}
           ${toolStrip()}
         </div>
       </section>`;

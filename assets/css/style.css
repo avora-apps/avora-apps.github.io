@@ -356,6 +356,8 @@ h2 em, h1 em { font-style: italic; color: var(--dawn); }
 /* ---------- Free tools ---------- */
 .tools { padding-block-start: 0; }
 .tool-grid { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: clamp(14px, 1.8vw, 22px); }
+.tool-feat { margin-top: clamp(14px, 1.8vw, 22px); grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.tool-feat .tool strong { font-size: clamp(22px, 1.9vw, 26px); }
 .tool-strip { margin-top: clamp(22px, 3vw, 34px); display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; }
 .tool-strip h3 { font-family: var(--serif); font-weight: 500; font-size: 20px; margin: 0; }
 .tool-strip ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
@@ -494,13 +496,15 @@ a.tool:hover .doc-art i:nth-child(3) { transform: translateY(-6px); }
 @media (max-width: 1100px) {
   .tool-grid { grid-template-columns: 1fr 1fr; }
   .tool-pulse { grid-column: 1 / -1; }
+  .tool-feat { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .tool-feat .tool:last-child { grid-column: 1 / -1; }
 }
 @media (max-width: 1180px) {
   .nav-center { display: none; }
   .site-header { grid-template-columns: 1fr auto; }
 }
 @media (max-width: 900px) {
-  .app-grid, .tool-grid, .studio-top { grid-template-columns: minmax(0, 1fr); }
+  .app-grid, .tool-grid, .studio-top, .tool-feat { grid-template-columns: minmax(0, 1fr); }
   .steps { grid-template-columns: minmax(0, 1fr); gap: 22px; }
 }
 @media (max-width: 560px) {
