@@ -1,7 +1,8 @@
 'use strict';
 /* PDF Editörü — tamamen yerel çalışır (pdf.js + pdf-lib + fontkit) */
 const { PDFDocument, rgb, degrees, BlendMode, LineCapStyle,
-        PDFTextField, PDFCheckBox, PDFRadioGroup, PDFDropdown, PDFOptionList } = PDFLib;
+        PDFTextField, PDFCheckBox, PDFRadioGroup, PDFDropdown, PDFOptionList,
+        PDFName, PDFDict, PDFArray, PDFRawStream, decodePDFRawStream } = PDFLib;
 pdfjsLib.GlobalWorkerOptions.workerSrc = 'lib/pdf.worker.min.js';
 
 const $ = s => document.querySelector(s);
@@ -214,18 +215,26 @@ async function loadRuns(p) {
     if (!size || Math.abs(t[1]) > size * 0.01 || Math.abs(t[2]) > size * 0.01 || t[0] <= 0 || t[3] >= 0) continue;
     items.push({ str: it.str, x: t[4], base: t[5], w: it.width * c.vp.scale, size, font: it.fontName });
   }
+  // Bu editörün yedek fontları (Arimo/Tinos/Cousine): daha önce burada düzenlenmiş satırlarda
+  // orijinal fontta olmayan harfler bunlarla yazılır; satırı parçalara bölmemek için birleştir.
+  const fbCache = {};
+  const isFb = f => fbCache[f] ?? (fbCache[f] = (() => {
+    try { return c.page.commonObjs.has(f) && /^(?:[A-Z]{6}\+)?(?:Arimo|Tinos|Cousine)-/.test(c.page.commonObjs.get(f).name || ''); } catch (e) { return false; }
+  })());
   const runs = [];
   for (const it of items) {
     const r = runs[runs.length - 1];
-    if (r && r.font === it.font && Math.abs(r.base - it.base) < it.size * 0.15 && Math.abs(r.size - it.size) < it.size * 0.05) {
-      const gap = it.x - (r.x + r.w);
-      if (gap > -it.size * 0.3 && gap < it.size * 0.9) {
+    if (r && Math.abs(r.base - it.base) < it.size * 0.15 && Math.abs(r.size - it.size) < it.size * 0.05) {
+      const gap = it.x - (r.x + r.w), same = r.font === it.font;
+      if (same ? gap > -it.size * 0.3 && gap < it.size * 0.9 : (r.fb || isFb(it.font)) && Math.abs(gap) < it.size * 0.15) {
         if (gap > it.size * 0.15 && !/\s$/.test(r.str) && !/^\s/.test(it.str)) r.str += ' ';
-        r.str += it.str; r.w = Math.max(r.w, it.x + it.w - r.x); continue;
+        r.str += it.str; r.w = Math.max(r.w, it.x + it.w - r.x);
+        if (r.fb && !isFb(it.font)) { r.font = it.font; r.fb = false; }
+        continue;
       }
     }
     if (!it.str.trim()) continue;
-    runs.push({ ...it });
+    runs.push({ ...it, fb: isFb(it.font) });
   }
   runs.forEach((r, i) => {
     r.id = p.id + '_r' + i;
@@ -288,13 +297,27 @@ function fontInfo(page, fname) {
   FI[key] = info;
   return info;
 }
-function glyphOk(fi, cp) { try { const g = fi.fk.glyphForCodePoint(cp); return !!g && g.id > 0; } catch (e) { return false; } }
+function glyphOk(fi, cp, ch) {
+  try {
+    const g = fi.fk.glyphForCodePoint(cp); if (!g || g.id <= 0) return false;
+    const bb = g.bbox; const ink = !!bb && bb.maxX > bb.minX && bb.maxY > bb.minY;
+    return (ch || String.fromCodePoint(cp)).trim() === '' ? !ink : ink; // boşluk mürekkepsiz, harf mürekkepli olmalı
+  } catch (e) { return false; }
+}
 function mapChar(fi, ch) {
   if (!fi || !fi.usable) return null;
   const fc = fi.map.get(ch);
-  if (fc != null && glyphOk(fi, fc)) return String.fromCodePoint(fc);
-  if (fc == null && glyphOk(fi, ch.codePointAt(0))) return ch;
+  // Belgede kullanılmayan harfler orijinal fontta ya hiç yoktur ya da başka bir harfin yerindedir
+  // (alt küme fontlar): onları yedek fontla yaz, yoksa harf boş ya da yanlış çıkar.
+  if (fc != null && glyphOk(fi, fc, ch)) return String.fromCodePoint(fc);
   return null;
+}
+/* ekranda orijinal fontun özel kodlarıyla gösterilen harfleri gerçek harfe çevir */
+function unPua(o, str) {
+  const fi = o.type === 'edit' && o.fkey && FI[o.fkey];
+  if (!fi || !/[\uE000-\uF8FF]/.test(str)) return str;
+  if (!fi.rev) { fi.rev = new Map(); for (const [u, fc] of fi.map) if (!fi.rev.has(fc)) fi.rev.set(fc, u); }
+  return [...str].map(ch => fi.rev.get(ch.codePointAt(0)) ?? ch).join('');
 }
 /* metni orijinal fontta bulunan / bulunmayan parçalara ayır */
 function segments(o) {
@@ -468,7 +491,7 @@ function wireTxt(span, o) {
     if (S.sel !== o.id) select(o.id, true);
     if (o.type === 'edit' && o.mode === 'orig') { fillTxt(span, o, true); }
   });
-  span.addEventListener('input', () => { o.text = span.innerText.replace(/\n$/, ''); if (o.type === 'edit') buildPropsWarn(o); });
+  span.addEventListener('input', () => { o.text = unPua(o, span.innerText.replace(/\n$/, '')); if (o.type === 'edit') buildPropsWarn(o); });
   span.addEventListener('keydown', e => {
     if (e.key === 'Escape' || (o.type === 'edit' && e.key === 'Enter')) { e.preventDefault(); span.blur(); }
     e.stopPropagation();
@@ -598,6 +621,7 @@ function onDown(e, pid) {
       fkey: fi && fi.usable ? fi.key : null, fname: fi ? fi.name : '', mode: fi && fi.usable ? 'orig' : (fi ? fi.fam : 'arial'),
       fam: fi ? fi.fam : 'arial', bold: fi ? fi.bold : false, italic: fi ? fi.italic : false, color: col.fg, bg: col.bg,
       cover: { x: run.x - pad, y: run.base - run.asc * run.size - pad, w: run.w + 2 * pad, h: (run.asc + run.desc) * run.size + 2 * pad },
+      src: { x: run.x, w: run.w, base: run.base, size: run.size },
     };
     p.objs.push(no); drawObjs(p); select(no.id, true);
     focusTxt(no.id, e.clientX, e.clientY); return;
@@ -636,6 +660,7 @@ function onDown(e, pid) {
 function focusTxt(id, cx, cy) {
   requestAnimationFrame(() => {
     const span = document.querySelector(`.obj[data-id="${id}"] .txt`); if (!span) return;
+    const o = findObj(id); if (o && o.type === 'edit' && o.mode === 'orig') fillTxt(span, o, true);
     span.focus();
     const sel = window.getSelection();
     let range = null;
@@ -920,12 +945,184 @@ async function rasterJpeg(page, rotation) {
   await page.render({ canvasContext: x, viewport: vp }).promise;
   return new Uint8Array(await (await new Promise(r => c.toBlob(r, 'image/jpeg', 0.92))).arrayBuffer());
 }
+/* ---------- kaydederken: düzenlenen satırın eski yazısını sayfa içeriğinden sil ----------
+   Sadece üstünü kapatmak yetmez: eski metin dosyada kalır, aranır/kopyalanır ve dosya
+   yeniden açılıp düzenlenince geri gelir. Yazıyı gösteren komutu, aynı kaydırmayı yapan
+   boş bir TJ ile değiştiririz; satırdaki diğer yazılar yerinden oynamaz. */
+const CS_WS = new Set([0, 9, 10, 12, 13, 32]), CS_DEL = new Set([40, 41, 60, 62, 91, 93, 123, 125, 47, 37]);
+const CS_ESC = { 110: 10, 114: 13, 116: 9, 98: 8, 102: 12 };
+function csTokens(b) {
+  const out = [], n = b.length; let i = 0;
+  while (i < n) {
+    const c = b[i];
+    if (CS_WS.has(c)) { i++; continue; }
+    if (c === 37) { while (i < n && b[i] !== 10 && b[i] !== 13) i++; continue; }
+    const s = i;
+    if (c === 40) {
+      let d = 1; i++; const v = [];
+      while (i < n) {
+        let ch = b[i];
+        if (ch === 92) {
+          ch = b[++i];
+          if (CS_ESC[ch] != null) { v.push(CS_ESC[ch]); i++; }
+          else if (ch >= 48 && ch <= 55) { let x = 0, k = 0; while (k < 3 && b[i] >= 48 && b[i] <= 55) { x = x * 8 + b[i] - 48; i++; k++; } v.push(x & 255); }
+          else if (ch === 13) { i++; if (b[i] === 10) i++; }
+          else if (ch === 10) i++;
+          else { v.push(ch); i++; }
+          continue;
+        }
+        if (ch === 40) d++;
+        else if (ch === 41 && !--d) { i++; break; }
+        v.push(ch); i++;
+      }
+      out.push({ t: 'str', s, e: i, v }); continue;
+    }
+    if (c === 60 && b[i + 1] === 60) { i += 2; out.push({ t: '<<', s, e: i }); continue; }
+    if (c === 62 && b[i + 1] === 62) { i += 2; out.push({ t: '>>', s, e: i }); continue; }
+    if (c === 60) {
+      i++; let h = '';
+      while (i < n && b[i] !== 62) { if (!CS_WS.has(b[i])) h += String.fromCharCode(b[i]); i++; }
+      i++; if (h.length % 2) h += '0';
+      const v = []; for (let k = 0; k < h.length; k += 2) v.push(parseInt(h.substr(k, 2), 16) || 0);
+      out.push({ t: 'str', s, e: i, v }); continue;
+    }
+    if (c === 91 || c === 93 || c === 123 || c === 125) { i++; out.push({ t: String.fromCharCode(c), s, e: i }); continue; }
+    if (c === 47) { i++; while (i < n && !CS_WS.has(b[i]) && !CS_DEL.has(b[i])) i++; out.push({ t: 'name', s, e: i }); continue; }
+    while (i < n && !CS_WS.has(b[i]) && !CS_DEL.has(b[i])) i++;
+    if (i === s) { i++; continue; }
+    const w = String.fromCharCode(...b.subarray(s, i));
+    if (/^[+-]?(\d+\.?\d*|\.\d+)$/.test(w)) { out.push({ t: 'num', s, e: i, v: parseFloat(w) }); continue; }
+    out.push({ t: 'op', s, e: i, v: w });
+    if (w === 'ID') { // satır içi resim verisi: EI'ye kadar atla
+      let j = i + 1;
+      while (j < n - 1 && !(CS_WS.has(b[j - 1]) && b[j] === 69 && b[j + 1] === 73 && (j + 2 >= n || CS_WS.has(b[j + 2])))) j++;
+      i = j;
+    }
+  }
+  return out;
+}
+function csOps(toks) {
+  const ops = []; let args = [], depth = 0, start = -1;
+  for (const tk of toks) {
+    if (start < 0) start = tk.s;
+    if (tk.t === '[' || tk.t === '<<') depth++;
+    else if (tk.t === ']' || tk.t === '>>') depth = Math.max(0, depth - 1);
+    if (tk.t === 'op' && !depth) { ops.push({ op: tk.v, args, s: start, e: tk.e }); args = []; start = -1; }
+    else args.push(tk);
+  }
+  return ops;
+}
+const mMul = (a, b) => [a[0] * b[0] + a[1] * b[2], a[0] * b[1] + a[1] * b[3], a[2] * b[0] + a[3] * b[2], a[2] * b[1] + a[3] * b[3],
+  a[4] * b[0] + a[5] * b[2] + b[4], a[4] * b[1] + a[5] * b[3] + b[5]];
+const mPt = (m, x, y) => [m[0] * x + m[2] * y + m[4], m[1] * x + m[3] * y + m[5]];
+/* yazı tipi genişlikleri: basit fontlar ve Identity-H bileşik fontlar; diğerlerinde null (dokunma) */
+function csFont(doc, fonts, name) {
+  const num = v => (v && typeof v.asNumber === 'function' ? v.asNumber() : null);
+  const f = fonts && fonts.lookupMaybe(PDFName.of(name), PDFDict); if (!f) return null;
+  const sub = String(f.lookup(PDFName.of('Subtype')) || '');
+  if (sub === '/Type0') {
+    if (String(f.lookup(PDFName.of('Encoding')) || '') !== '/Identity-H') return null;
+    const df = f.lookupMaybe(PDFName.of('DescendantFonts'), PDFArray), d = df && df.lookup(0, PDFDict); if (!d) return null;
+    const dw = num(d.lookup(PDFName.of('DW'))) ?? 1000, W = new Map(), arr = d.lookupMaybe(PDFName.of('W'), PDFArray);
+    if (arr) for (let i = 0; i < arr.size();) {
+      const c1 = num(arr.lookup(i)), nx = arr.lookup(i + 1);
+      if (nx instanceof PDFArray) { for (let k = 0; k < nx.size(); k++) W.set(c1 + k, num(nx.lookup(k)) ?? dw); i += 2; }
+      else { const c2 = num(nx), w = num(arr.lookup(i + 2)) ?? dw; if (c1 == null || c2 == null || c2 - c1 > 70000) return null; for (let c = c1; c <= c2; c++) W.set(c, w); i += 3; }
+    }
+    return { two: true, w: c => W.get(c) ?? dw };
+  }
+  if (sub !== '/Type1' && sub !== '/TrueType' && sub !== '/MMType1') return null;
+  const fc = num(f.lookup(PDFName.of('FirstChar'))), ws = f.lookupMaybe(PDFName.of('Widths'), PDFArray);
+  if (fc == null || !ws) return null;
+  const fd = f.lookupMaybe(PDFName.of('FontDescriptor'), PDFDict), mw = (fd && num(fd.lookup(PDFName.of('MissingWidth')))) || 0;
+  const W = []; for (let k = 0; k < ws.size(); k++) W.push(num(ws.lookup(k)));
+  return { two: false, w: c => (c >= fc && c - fc < W.length && W[c - fc] != null ? W[c - fc] : mw) };
+}
+function csDecode(s) {
+  if (s instanceof PDFRawStream) return decodePDFRawStream(s).decode();
+  if (s && typeof s.getUnencodedContents === 'function') return s.getUnencodedContents();
+  throw new Error('stream');
+}
+function stripEdited(doc, pg, vp, edits) {
+  const ctx = doc.context, node = pg.node, C = node.Contents(); if (!C) return 0;
+  const parts = C instanceof PDFArray ? C.asArray().map(r => ctx.lookup(r)) : [C];
+  const bufs = parts.map(csDecode), len = bufs.reduce((a, b) => a + b.length + 1, 0);
+  const b = new Uint8Array(len); let at = 0;
+  for (const u of bufs) { b.set(u, at); at += u.length; b[at++] = 10; }
+  const res = node.Resources(), fonts = res && res.lookupMaybe(PDFName.of('Font'), PDFDict);
+  const fcache = {}, getFont = n => (n in fcache ? fcache[n] : (fcache[n] = (() => { try { return csFont(doc, fonts, n); } catch (e) { return null; } })()));
+  const zones = edits.map(o => {
+    const g = o.src || { x: o.cover.x, w: o.cover.w, base: o.cover.y + o.cover.h * 0.78, size: o.size };
+    return { x0: g.x - g.size * 0.5, x1: g.x + g.w + g.size * 0.5, base: g.base, tol: g.size * 0.35 };
+  });
+  const inZone = (p0, p1) => {
+    const a = vp.convertToViewportPoint(p0[0], p0[1]), c = vp.convertToViewportPoint(p1[0], p1[1]);
+    return zones.some(z => Math.abs(a[1] - z.base) < z.tol && Math.abs(c[1] - z.base) < z.tol
+      && Math.min(a[0], c[0]) >= z.x0 && Math.max(a[0], c[0]) <= z.x1);
+  };
+  const nameOf = t => String.fromCharCode(...b.subarray(t.s + 1, t.e)).replace(/#([0-9a-fA-F]{2})/g, (_, h) => String.fromCharCode(parseInt(h, 16)));
+  const fmt = v => (Math.round(v * 1000) / 1000).toString();
+  const I = [1, 0, 0, 1, 0, 0], stack = [], reps = [];
+  let ctm = I, tm = I, tlm = I, known = true, Tc = 0, Tw = 0, Th = 1, TL = 0, Tfs = 0, rise = 0, font = null;
+  for (const o of csOps(csTokens(b))) {
+    const a = o.args, n = k => (a[k] && a[k].t === 'num' ? a[k].v : 0);
+    switch (o.op) {
+      case 'q': stack.push([ctm, Tc, Tw, Th, TL, Tfs, rise, font]); break;
+      case 'Q': if (stack.length) [ctm, Tc, Tw, Th, TL, Tfs, rise, font] = stack.pop(); break;
+      case 'cm': if (a.length >= 6) ctm = mMul([n(0), n(1), n(2), n(3), n(4), n(5)], ctm); break;
+      case 'BT': tm = tlm = I; known = true; break;
+      case 'Tc': Tc = n(0); break;
+      case 'Tw': Tw = n(0); break;
+      case 'Tz': Th = n(0) / 100; break;
+      case 'TL': TL = n(0); break;
+      case 'Ts': rise = n(0); break;
+      case 'Tf': font = a[0] && a[0].t === 'name' ? getFont(nameOf(a[0])) : null; Tfs = n(1); break;
+      case 'TD': TL = -n(1); // eslint-disable-line no-fallthrough
+      case 'Td': tlm = mMul([1, 0, 0, 1, n(0), n(1)], tlm); tm = tlm; known = true; break;
+      case 'Tm': if (a.length >= 6) { tlm = tm = [n(0), n(1), n(2), n(3), n(4), n(5)]; known = true; } break;
+      case 'T*': tlm = mMul([1, 0, 0, 1, 0, -TL], tlm); tm = tlm; known = true; break;
+      case 'Tj': case 'TJ': case "'": case '"': {
+        let pre = '';
+        if (o.op === '"') { Tw = n(0); Tc = n(1); pre = `${fmt(Tw)} Tw ${fmt(Tc)} Tc `; }
+        if (o.op === "'" || o.op === '"') { tlm = mMul([1, 0, 0, 1, 0, -TL], tlm); tm = tlm; known = true; pre += 'T* '; }
+        const els = o.op === 'TJ' ? a.filter(t => t.t === 'str' || t.t === 'num') : a.filter(t => t.t === 'str').slice(-1);
+        if (!font || !Tfs || !Th) { known = false; break; }
+        let tx = 0;
+        for (const el of els) {
+          if (el.t === 'num') { tx -= el.v / 1000 * Tfs * Th; continue; }
+          const v = el.v, step = font.two ? 2 : 1;
+          for (let k = 0; k + step <= v.length; k += step) {
+            const code = font.two ? (v[k] << 8) | v[k + 1] : v[k];
+            tx += (font.w(code) / 1000 * Tfs + Tc + (!font.two && code === 32 ? Tw : 0)) * Th;
+          }
+        }
+        const M = mMul(tm, ctm);
+        if (known && els.some(el => el.t === 'str' && el.v.length) && inZone(mPt(M, 0, rise), mPt(M, tx, rise)))
+          reps.push({ s: o.s, e: o.e, t: `${pre}[${fmt(-tx * 1000 / (Tfs * Th))}] TJ` });
+        tm = mMul([1, 0, 0, 1, tx, 0], tm);
+        break;
+      }
+    }
+  }
+  if (!reps.length) return 0;
+  const enc = new TextEncoder(), chunks = []; let pos = 0;
+  for (const r of reps) { chunks.push(b.subarray(pos, r.s), enc.encode(r.t)); pos = r.e; }
+  chunks.push(b.subarray(pos));
+  // yeni çizimler eski içeriğin bıraktığı dönüşümden etkilenmesin: q ... Q ile sar
+  chunks.unshift(enc.encode('q\n')); chunks.push(enc.encode('\nQ\n'));
+  const outB = new Uint8Array(chunks.reduce((x, c) => x + c.length, 0)); let o2 = 0;
+  for (const c of chunks) { outB.set(c, o2); o2 += c.length; }
+  node.set(PDFName.of('Contents'), ctx.register(ctx.flateStream(outB)));
+  return reps.length;
+}
+
 async function buildPdf() {
   const src0 = S.sources[0];
   const out = src0.raster ? await PDFDocument.create() : await PDFDocument.load(src0.bytes, { updateMetadata: false });
   out.registerFontkit(fontkit);
   const fonts = {};
-  const stdFont = async (fam, b, i) => { const f = famFile(fam, b, i); return fonts[f] || (fonts[f] = await out.embedFont(await fontBytes(f), { subset: true })); };
+  const stdFont = async (fam, b, i) => { const f = famFile(fam, b, i); return fonts[f] || (fonts[f] = await out.embedFont(await fontBytes(f), { subset: false, features: { locl: false } })); };
+  // subset: fontkit'in alt kümesi bu fontlarda harfleri bozuyor. locl: boşluğu PDF'te genişliği olmayan başka bir glife çeviriyor.
   const origFont = async fi => {
     if (fonts[fi.key]) return fonts[fi.key];
     const f = await out.embedFont(fi.data, { subset: false });
@@ -980,6 +1177,10 @@ async function buildPdf() {
     out.addPage(pg);
     pg.setRotation(degrees((r0 + p.rot) % 360));
     const R = degrees(r0);
+    const edits = p.objs.filter(o => o.type === 'edit');
+    if (edits.length && !p.blank && !S.sources[p.src].raster) {
+      try { stripEdited(out, pg, S.cache[p.id].vp, edits); } catch (e) { console.warn('eski yazı silinemedi', e); }
+    }
     const drawLine = async (o, text, xv, base, fam, bold, italic, useOrig) => {
       const segs = useOrig ? segments({ ...o, text }) : [{ orig: false, s: text }];
       for (const sg of segs) {
