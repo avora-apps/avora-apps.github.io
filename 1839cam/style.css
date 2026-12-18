@@ -83,6 +83,9 @@ main footer span { margin-left: auto; }
 .promise { list-style: none; display: flex; flex-wrap: wrap; gap: 10px; padding: 0; margin: 0 0 28px; }
 .promise li { border: 1px solid var(--line); background: var(--surface); padding: 7px 14px; border-radius: 999px; font-size: 14px; font-weight: 500; }
 .soon { display: inline-flex; align-items: center; gap: 10px; margin: 0; font-size: 15px; font-weight: 600; color: var(--cream); }
+.get { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; margin: 0; }
+.store { display: inline-flex; align-items: center; padding: 12px 22px; border-radius: 999px; background: var(--orange); color: #17123a; font-weight: 700; font-size: 15px; text-decoration: none; box-shadow: 0 10px 30px -10px rgba(255, 122, 46, .8); }
+.store:hover { filter: brightness(1.08); }
 .dot { width: 9px; height: 9px; flex: none; border-radius: 50%; background: var(--orange); box-shadow: 0 0 0 4px rgba(255, 122, 46, .2), 0 0 16px var(--orange); }
 
 .prints { position: relative; height: clamp(380px, 52vw, 560px); }
