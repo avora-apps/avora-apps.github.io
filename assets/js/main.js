@@ -132,6 +132,14 @@
     return `<nav class="tool-strip reveal" aria-label="${esc(d.title)}"><h3>${esc(d.title)}</h3><ul>${d.items.filter(([u]) => !feat.has(u)).map(([u, n]) => `<li><a href="${esc(u)}">${esc(n)}</a></li>`).join("")}<li><a class="all" href="${esc(d.url)}">${esc(d.all)} <span aria-hidden="true" class="arr">→</span></a></li></ul></nav>`;
   }
 
+  // "Free tools" link for the menus, from tools-nav.js
+  function toolsLink(li) {
+    const N = window.TOOLS_NAV; if (!N) return "";
+    const d = N[lang] || N.en; if (!d.nav) return "";
+    const a = `<a href="${esc(d.url)}">${esc(d.nav)}</a>`;
+    return li ? `<li>${a}</li>` : a;
+  }
+
   function featTools() {
     const N = window.TOOLS_NAV; if (!N) return "";
     const d = N[lang] || N.en; if (!d.feat || !d.feat.length) return "";
@@ -166,6 +174,7 @@
       <a href="/pulse/">News Pulse</a>
       <a href="/pdf-editor/">${esc(t("nav.pdf"))}</a>
       <a href="/doc-editor/">${esc(t("nav.doc"))}</a>
+      ${toolsLink()}
       <a href="#about">${esc(t("nav.about"))}</a>
       <a href="#contact">${esc(t("nav.contact"))}</a>`;
 
@@ -180,6 +189,7 @@
         <li><a href="/pulse/">News Pulse</a></li>
         <li><a href="/pdf-editor/">${esc(t("nav.pdf"))}</a></li>
         <li><a href="/doc-editor/">${esc(t("nav.doc"))}</a></li>
+        ${toolsLink(true)}
         <li><a href="#about">${esc(t("nav.about"))}</a></li>
         <li><a href="#contact">${esc(t("nav.contact"))}</a></li>
         <li><a href="privacy.html">${esc(t("app.privacy"))}</a></li>

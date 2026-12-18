@@ -493,13 +493,16 @@ a.tool:hover .doc-art i:nth-child(3) { transform: translateY(-6px); }
 }
 
 /* ---------- Responsive ---------- */
+@media (max-width: 1480px) {
+  .nav-center a { padding-inline: 11px; font-size: 13.5px; }
+}
 @media (max-width: 1100px) {
   .tool-grid { grid-template-columns: 1fr 1fr; }
   .tool-pulse { grid-column: 1 / -1; }
   .tool-feat { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .tool-feat .tool:last-child { grid-column: 1 / -1; }
 }
-@media (max-width: 1180px) {
+@media (max-width: 1320px) {
   .nav-center { display: none; }
   .site-header { grid-template-columns: 1fr auto; }
 }
