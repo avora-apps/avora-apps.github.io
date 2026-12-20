@@ -105,7 +105,9 @@ const I18N = {
     "apps.ovelo.category": "Documents & bills",
     "apps.ovelo.tagline": "Your household paperwork, in one private place.",
     "apps.tefter.category": "Credit book",
-    "apps.tefter.tagline": "Your shop's credit book, in your pocket."
+    "apps.tefter.tagline": "Your shop's credit book, in your pocket.",
+    "apps.examencivique.category": "Civic exam prep",
+    "apps.examencivique.tagline": "All 530 official questions for the French civic exam, explained in your language. No account, no ads."
   },
   tr: {
     label: "Türkçe", dir: "ltr",
@@ -211,7 +213,9 @@ const I18N = {
     "apps.ovelo.category": "Belgeler ve faturalar",
     "apps.ovelo.tagline": "Evinizin tüm evrakı, gizli tek bir yerde.",
     "apps.tefter.category": "Veresiye defteri",
-    "apps.tefter.tagline": "Dükkânınızın veresiye defteri, cebinizde."
+    "apps.tefter.tagline": "Dükkânınızın veresiye defteri, cebinizde.",
+    "apps.examencivique.category": "Vatandaşlık sınavı hazırlığı",
+    "apps.examencivique.tagline": "Fransız vatandaşlık sınavının 530 resmi sorusu, kendi dilinizde açıklamalarla. Hesap yok, reklam yok."
   },
   de: {
     label: "Deutsch", dir: "ltr",
@@ -317,7 +321,9 @@ const I18N = {
     "apps.ovelo.category": "Dokumente & Rechnungen",
     "apps.ovelo.tagline": "Dein Papierkram, an einem privaten Ort.",
     "apps.tefter.category": "Anschreibebuch",
-    "apps.tefter.tagline": "Das Anschreibebuch deines Ladens, in der Tasche."
+    "apps.tefter.tagline": "Das Anschreibebuch deines Ladens, in der Tasche.",
+    "apps.examencivique.category": "Vorbereitung auf den Einbürgerungstest",
+    "apps.examencivique.tagline": "Alle 530 offiziellen Fragen des französischen examen civique, erklärt in deiner Sprache. Ohne Konto, ohne Werbung."
   },
   fa: {
     label: "فارسی", dir: "rtl",
@@ -423,7 +429,9 @@ const I18N = {
     "apps.ovelo.category": "اسناد و قبض‌ها",
     "apps.ovelo.tagline": "همه مدارک خانه، در یک جای امن و خصوصی.",
     "apps.tefter.category": "دفتر نسیه",
-    "apps.tefter.tagline": "دفتر نسیه مغازه، همیشه در جیب شما."
+    "apps.tefter.tagline": "دفتر نسیه مغازه، همیشه در جیب شما.",
+    "apps.examencivique.category": "آمادگی آزمون مدنی",
+    "apps.examencivique.tagline": "همه ۵۳۰ پرسش رسمی آزمون مدنی فرانسه، با توضیح به زبان شما. بدون حساب، بدون تبلیغ."
   },
   ar: {
     label: "العربية", dir: "rtl",
@@ -529,7 +537,9 @@ const I18N = {
     "apps.ovelo.category": "المستندات والفواتير",
     "apps.ovelo.tagline": "أوراق منزلك كلها، في مكان واحد آمن وخاص.",
     "apps.tefter.category": "دفتر الديون",
-    "apps.tefter.tagline": "دفتر ديون متجرك، في جيبك دائمًا."
+    "apps.tefter.tagline": "دفتر ديون متجرك، في جيبك دائمًا.",
+    "apps.examencivique.category": "التحضير للامتحان المدني",
+    "apps.examencivique.tagline": "كل الأسئلة الرسمية الـ530 للامتحان المدني الفرنسي، مشروحة بلغتك. بلا حساب ولا إعلانات."
   },
   zh: {
     label: "中文", dir: "ltr",
@@ -635,7 +645,9 @@ const I18N = {
     "apps.ovelo.category": "文件与账单",
     "apps.ovelo.tagline": "家中文件，私密收纳一处。",
     "apps.tefter.category": "赊账本",
-    "apps.tefter.tagline": "店铺赊账本，装进口袋。"
+    "apps.tefter.tagline": "店铺赊账本，装进口袋。",
+    "apps.examencivique.category": "公民考试备考",
+    "apps.examencivique.tagline": "法国公民考试全部 530 道官方题目，配有你的语言讲解。无需账号，无广告。"
   },
   es: {
     label: "Español", dir: "ltr",
@@ -741,7 +753,9 @@ const I18N = {
     "apps.ovelo.category": "Documentos y facturas",
     "apps.ovelo.tagline": "El papeleo de tu hogar, en un lugar privado.",
     "apps.tefter.category": "Libro de fiados",
-    "apps.tefter.tagline": "El libro de fiados de tu tienda, en tu bolsillo."
+    "apps.tefter.tagline": "El libro de fiados de tu tienda, en tu bolsillo.",
+    "apps.examencivique.category": "Preparación del examen cívico",
+    "apps.examencivique.tagline": "Las 530 preguntas oficiales del examen cívico francés, explicadas en tu idioma. Sin cuenta ni anuncios."
   },
   hi: {
     label: "हिन्दी", dir: "ltr",
@@ -847,7 +861,9 @@ const I18N = {
     "apps.ovelo.category": "दस्तावेज़ और बिल",
     "apps.ovelo.tagline": "घर के सारे कागज़ात, एक निजी जगह पर।",
     "apps.tefter.category": "उधार खाता",
-    "apps.tefter.tagline": "आपकी दुकान का उधार खाता, आपकी जेब में।"
+    "apps.tefter.tagline": "आपकी दुकान का उधार खाता, आपकी जेब में।",
+    "apps.examencivique.category": "नागरिक परीक्षा की तैयारी",
+    "apps.examencivique.tagline": "फ़्रांस की नागरिक परीक्षा के सभी 530 आधिकारिक प्रश्न, आपकी भाषा में समझाए गए। बिना अकाउंट, बिना विज्ञापन।"
   },
   fr: {
     label: "Français", dir: "ltr",
@@ -953,7 +969,9 @@ const I18N = {
     "apps.ovelo.category": "Documents et factures",
     "apps.ovelo.tagline": "Les papiers du foyer, en un seul lieu privé.",
     "apps.tefter.category": "Carnet de crédit",
-    "apps.tefter.tagline": "Le carnet de crédit de votre boutique, dans votre poche."
+    "apps.tefter.tagline": "Le carnet de crédit de votre boutique, dans votre poche.",
+    "apps.examencivique.category": "Préparation à l'examen civique",
+    "apps.examencivique.tagline": "Les 530 questions officielles de l'examen civique, expliquées dans votre langue. Sans compte, sans pub."
   },
   pt: {
     label: "Português", dir: "ltr",
@@ -1059,7 +1077,9 @@ const I18N = {
     "apps.ovelo.category": "Documentos e contas",
     "apps.ovelo.tagline": "A papelada da sua casa, em um só lugar privado.",
     "apps.tefter.category": "Caderno de fiado",
-    "apps.tefter.tagline": "O caderno de fiado da sua loja, no seu bolso."
+    "apps.tefter.tagline": "O caderno de fiado da sua loja, no seu bolso.",
+    "apps.examencivique.category": "Preparação para o exame cívico",
+    "apps.examencivique.tagline": "As 530 perguntas oficiais do exame cívico francês, explicadas no seu idioma. Sem conta, sem anúncios."
   },
   it: {
     label: "Italiano", dir: "ltr",
@@ -1165,7 +1185,9 @@ const I18N = {
     "apps.ovelo.category": "Documenti e bollette",
     "apps.ovelo.tagline": "Le pratiche di casa, in un unico spazio privato.",
     "apps.tefter.category": "Quaderno dei crediti",
-    "apps.tefter.tagline": "Il quaderno dei crediti del tuo negozio, in tasca."
+    "apps.tefter.tagline": "Il quaderno dei crediti del tuo negozio, in tasca.",
+    "apps.examencivique.category": "Preparazione all'esame civico",
+    "apps.examencivique.tagline": "Tutte le 530 domande ufficiali dell'esame civico francese, spiegate nella tua lingua. Niente account, niente pubblicità."
   },
   ru: {
     label: "Русский", dir: "ltr",
@@ -1271,7 +1293,9 @@ const I18N = {
     "apps.ovelo.category": "Документы и счета",
     "apps.ovelo.tagline": "Все домашние бумаги — в одном приватном месте.",
     "apps.tefter.category": "Долговая тетрадь",
-    "apps.tefter.tagline": "Долговая тетрадь вашего магазина — у вас в кармане."
+    "apps.tefter.tagline": "Долговая тетрадь вашего магазина — у вас в кармане.",
+    "apps.examencivique.category": "Подготовка к гражданскому экзамену",
+    "apps.examencivique.tagline": "Все 530 официальных вопросов французского гражданского экзамена с объяснениями на вашем языке. Без аккаунта и рекламы."
   },
   id: {
     label: "Bahasa Indonesia", dir: "ltr",
@@ -1377,6 +1401,8 @@ const I18N = {
     "apps.ovelo.category": "Dokumen & tagihan",
     "apps.ovelo.tagline": "Urusan dokumen rumah tangga Anda, di satu tempat yang privat.",
     "apps.tefter.category": "Buku utang",
-    "apps.tefter.tagline": "Buku utang toko Anda, di saku Anda."
+    "apps.tefter.tagline": "Buku utang toko Anda, di saku Anda.",
+    "apps.examencivique.category": "Persiapan ujian kewarganegaraan",
+    "apps.examencivique.tagline": "Semua 530 pertanyaan resmi ujian kewarganegaraan Prancis, dijelaskan dalam bahasa Anda. Tanpa akun, tanpa iklan."
   }
 };

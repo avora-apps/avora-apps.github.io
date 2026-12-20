@@ -31,5 +31,6 @@ const APPS = [
   { id: "skinblush",      name: "SkinBlush",        folder: "skinblush/",      icon: "skinblush/icon.png",                        mode: "light", bg: "#fbf3f3", accent: "#c4607a", screens: "en tr de fa ar zh es hi fr", status: "soon", ios: true, android: true },
   { id: "pawlyn",         name: "Pawlyn",           folder: "pawlyn/",         icon: "pawlyn/icon.png",         mode: "light", bg: "#fbf8f3", accent: "#2f8f83", screens: "en tr de ar zh es fr", island: false, status: "soon", ios: true, android: true },
   { id: "ovelo",          name: "Ovelo",            folder: "ovelo/",          icon: "ovelo/icon.png",          mode: "light", bg: "#f5f3ee", accent: "#1f6b56", accent2: "#e06b3b", screens: "tr", status: "soon", ios: true, android: true },
-  { id: "tefter",         name: "Tefter",           folder: "tefter/",         icon: "tefter/icon.png",         mode: "dark",  bg: "#0b1224", accent: "#3b82f6", status: "soon", ios: true, android: true }
+  { id: "tefter",         name: "Tefter",           folder: "tefter/",         icon: "tefter/icon.png",         mode: "dark",  bg: "#0b1224", accent: "#3b82f6", status: "soon", ios: true, android: true },
+  { id: "examencivique",  name: "Examen Civique Sans Stress", folder: "examencivique/", icon: "examencivique/icon.png", mode: "light", bg: "#faf6f0", accent: "#1f2b4d", accent2: "#d5655c", status: "soon", ios: true, android: true }
 ];
