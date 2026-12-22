@@ -74,6 +74,7 @@ a:hover > .arr { transform: translateX(4px); }
 .site-header { position: sticky; top: 0; z-index: 40; height: var(--header-h); display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-inline: var(--pad); background: var(--paper); box-shadow: 0 1px 0 transparent; transition: box-shadow .2s; }
 .site-header.is-scrolled { box-shadow: 0 1px 0 var(--line); }
 .logo, .foot-logo { display: inline-flex; align-items: center; gap: 9px; font-weight: 600; }
+.logo, .nav-right, .nav-btn, .mark, .nav-btn svg { flex: none; white-space: nowrap; }
 .logo { font-size: 23px; letter-spacing: -.02em; min-height: 44px; }
 .mark { width: 34px; height: 34px; }
 .mark-sun { fill: var(--sun-low); }
@@ -280,4 +281,5 @@ a:hover > .arr { transform: translateX(4px); }
   .actions .btn { flex: 1 1 auto; padding-inline: 18px; }
   .foot-links { margin-inline-start: 0; }
 }
+@media (max-width: 359px) { .site-header { gap: 8px; } .nav-right { gap: 2px; } .nav-btn { padding-inline: 10px; } .logo { font-size: 20px; } .logo .mark { width: 28px; height: 28px; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
