@@ -1085,7 +1085,7 @@
       x.imageSmoothingQuality = 'high'; x.drawImage(before, ox * sx, oy * sx, W * sx, H * sx, 0, 0, W * s, H * s); x.restore();
       x.save(); x.beginPath(); x.rect(cut, 0, view.clientWidth - cut, view.clientHeight); x.clip();
       x.drawImage(out, ox, oy, W, H, 0, 0, W * s, H * s); x.restore();
-      x.fillStyle = '#f2b45a'; x.fillRect(cut - 1, 0, 2, view.clientHeight);
+      x.fillStyle = '#ff7f4f'; x.fillRect(cut - 1, 0, 2, view.clientHeight);
     }
     cmp.oninput = () => { split = cmp.value / 100; draw(); };
     let drag = null;

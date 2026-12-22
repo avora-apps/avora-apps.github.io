@@ -21,7 +21,7 @@ Usage:
   python pulse.py build                 # regenerate pages, feed, sitemap
   python pulse.py publish "message"     # build + git commit + push + wait live + IndexNow
 """
-import html, json, os, re, subprocess, sys, time, urllib.request
+import hashlib, html, json, os, re, subprocess, sys, time, urllib.request
 from datetime import datetime, timezone
 from email.utils import format_datetime
 
@@ -97,6 +97,12 @@ def minutes(p):
     return max(1, round(words / 220))
 
 
+def css_version():
+    # a new address after every change, so browsers never mix new pages with an old cached stylesheet
+    with open(os.path.join(PULSE, "pulse.css"), "rb") as f:
+        return hashlib.sha256(f.read().replace(b"\r\n", b"\n")).hexdigest()[:8]
+
+
 def head(title, desc, url, image=None, extra=""):
     img = f'{SITE}/pulse/img/{image}' if image else f"{SITE}/assets/img/og.png"
     return f"""<!doctype html>
@@ -116,7 +122,8 @@ def head(title, desc, url, image=None, extra=""):
 <meta property="og:url" content="{e(url)}">
 <meta property="og:image" content="{e(img)}">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="/pulse/pulse.css">
+<meta name="theme-color" content="#ffffff">
+<link rel="stylesheet" href="/pulse/pulse.css?v={css_version()}">
 {extra}</head>
 <body>
 <header class="top"><div class="wrap">
@@ -160,6 +167,8 @@ APPS = [
     ("tefter", "Tefter", "Credit book", "Your shop's credit book, in your pocket."),
 ]
 
+LIVE = {"halalfoodradar"}  # already in a store; everything else says "Coming soon"
+
 
 def promo(p):
     ids = [a[0] for a in APPS]
@@ -168,7 +177,7 @@ def promo(p):
     return f"""<aside class="promo"><a href="/{aid}/">
     <img src="/{aid}/icon.png" alt="" width="64" height="64" loading="lazy">
     <span class="ptxt"><small>From the makers of News Pulse</small><strong>{e(name)}</strong><span>{e(cat)} · {e(tag)}</span></span>
-    <span class="pcta">Coming soon →</span></a></aside>"""
+    <span class="pcta">{"See the app" if aid in LIVE else "Coming soon"} →</span></a></aside>"""
 
 
 def article(p, newer, older):

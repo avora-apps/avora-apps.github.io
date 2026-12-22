@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://static.cloudflareinsights.com; connect-src 'self' https://cloudflareinsights.com; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Edit Excel files online · Avora Apps</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="Open, edit and create Excel (.xlsx) and CSV files in your browser, with formulas, formatting and several sheets. Free, no sign-up, files stay on your device.">
+<link rel="canonical" href="https://avoraapps.com/sheet-editor/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Avora Apps">
+<meta property="og:title" content="Edit Excel files online · Avora Apps">
+<meta property="og:description" content="Open, edit and create Excel (.xlsx) and CSV files in your browser, with formulas, formatting and several sheets. Free, no sign-up, files stay on your device.">
+<meta property="og:url" content="https://avoraapps.com/sheet-editor/">
+<meta property="og:image" content="https://avoraapps.com/assets/img/og/sheet-editor.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Spreadsheet Editor", "url": "https://avoraapps.com/sheet-editor/", "description": "Open, edit and create Excel (.xlsx) and CSV files in your browser, with formulas, formatting and several sheets. Free, no sign-up, files stay on your device.", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Avora Apps", "url": "https://avoraapps.com/"}}</script>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css?v=23e5189e">
+</head>
+<body>
+<nav id="site" aria-label="Avora Apps">
+  <a class="s-logo" data-site href="/" aria-label="Avora Apps"><svg viewBox="0 0 100 100" fill="none" aria-hidden="true"><path d="M18 82 L50 20 L82 82" stroke="currentColor" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path class="sun" d="M33 82 A17 17 0 0 1 67 82 Z" fill="currentColor"/></svg><span>AVORA</span></a>
+  <div class="s-links">
+    <a data-site href="/#apps" data-i18n="nApps">Apps</a>
+    <a data-site href="/#studio" data-i18n="nBiz">For business</a>
+    <a data-site href="/pulse/">News Pulse</a>
+    <a data-site href="/pdf-editor/" data-i18n="nPdf">Edit PDF</a>
+    <a data-site href="/doc-editor/" data-i18n="nDoc">Edit document</a>
+    <a href="/sheet-editor/" aria-current="page" data-i18n="nSheet">Edit Excel</a>
+    <a data-site href="/#about" data-i18n="nAbout">About</a>
+    <a data-site href="/#contact" data-i18n="nContact">Contact</a>
+  </div>
+  <details class="s-menu">
+    <summary data-i18n="nMenu">Menu</summary>
+    <div class="s-drop">
+      <a data-site href="/#apps" data-i18n="nApps">Apps</a>
+      <a data-site href="/#studio" data-i18n="nBiz">For business</a>
+      <a data-site href="/pulse/">News Pulse</a>
+      <a data-site href="/pdf-editor/" data-i18n="nPdf">Edit PDF</a>
+      <a data-site href="/doc-editor/" data-i18n="nDoc">Edit document</a>
+      <a href="/sheet-editor/" aria-current="page" data-i18n="nSheet">Edit Excel</a>
+      <a data-site href="/#about" data-i18n="nAbout">About</a>
+      <a data-site href="/#contact" data-i18n="nContact">Contact</a>
+    </div>
+  </details>
+</nav>
+
+<header id="top">
+  <div class="tb-file">
+    <span class="brand" data-i18n="brand">Spreadsheet Editor</span>
+    <input id="docTitle" type="text" maxlength="120" spellcheck="false" data-i18n-ph="untitled" data-i18n-title="titleT" aria-label="File name">
+  </div>
+  <div class="tb-acts">
+    <button id="btnNew" data-i18n="new" data-i18n-title="newT">New</button>
+    <button id="btnOpen" data-i18n="open" data-i18n-title="openT">Open</button>
+    <button id="btnSave" class="primary" data-i18n="save" data-i18n-title="saveT">Save .xlsx</button>
+    <button id="btnCsv" data-i18n="csv" data-i18n-title="csvT">CSV</button>
+    <button id="btnPdf" data-i18n="pdf" data-i18n-title="pdfT">PDF / Print</button>
+    <select id="langSel" data-i18n-title="langT" aria-label="Language"></select>
+  </div>
+  <input id="fileIn" type="file" accept=".xlsx,.xlsm,.csv,.tsv,.txt,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,text/csv" hidden>
+</header>
+
+<div id="fmt" role="toolbar" aria-label="Formatting" data-i18n-aria="fmtA">
+  <div class="grp"><button class="ic" id="bUndo" data-i18n-title="undoT"><svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button><button class="ic" id="bRedo" data-i18n-title="redoT"><svg viewBox="0 0 24 24"><path d="m15 14 5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg></button></div>
+  <div class="grp">
+    <select id="selFont" data-i18n-title="fontT" aria-label="Font"><option>Calibri</option><option>Arial</option><option>Cambria</option><option>Georgia</option><option>Times New Roman</option><option>Verdana</option><option>Courier New</option></select>
+    <select id="selSize" data-i18n-title="sizeT" aria-label="Size"><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option><option>14</option><option>16</option><option>18</option><option>20</option><option>24</option><option>28</option><option>36</option><option>48</option></select>
+  </div>
+  <div class="grp">
+    <button class="ic" id="bB" data-i18n-title="boldT"><b>B</b></button><button class="ic" id="bI" data-i18n-title="italicT"><i style="font-family:Georgia,serif">I</i></button><button class="ic" id="bU" data-i18n-title="underT"><u>U</u></button><button class="ic" id="bS" data-i18n-title="strikeT"><s>S</s></button>
+    <label class="ic color" data-i18n-title="colorT"><span class="sw-a">A</span><i id="swFore" style="background:#c62828"></i><input id="inFore" type="color" value="#c62828"></label>
+    <label class="ic color" data-i18n-title="fillT"><svg viewBox="0 0 24 24"><path d="m9 11-6 6v3h9l3-3"/><path d="m22 12-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4"/></svg><i id="swFill" style="background:#ffe08a"></i><input id="inFill" type="color" value="#ffe08a"></label>
+    <button class="ic" id="bBorder" data-i18n-title="borderT" data-menu="border" aria-haspopup="menu"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16"/><path d="M12 4v16M4 12h16"/></svg></button>
+  </div>
+  <div class="grp">
+    <button class="ic" id="bL" data-i18n-title="alLT"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h12M3 18h16"/></svg></button><button class="ic" id="bC" data-i18n-title="alCT"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M6 12h12M4 18h16"/></svg></button><button class="ic" id="bR" data-i18n-title="alRT"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M9 12h12M5 18h16"/></svg></button>
+    <button class="ic" id="bWrap" data-i18n-title="wrapT"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h15a3 3 0 0 1 0 6h-5"/><path d="m15 15.5-2.5 2.5 2.5 2.5M3 18h5"/></svg></button><button class="ic" id="bMerge" data-i18n-title="mergeT"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M6.5 12h4M8.5 10l2 2-2 2M17.5 12h-4M15.5 10l-2 2 2 2"/></svg></button>
+  </div>
+  <div class="grp">
+    <select id="selNf" data-i18n-title="nfT" aria-label="Number format"><option value="gen" data-i18n="nf_gen"></option><option value="num" data-i18n="nf_num"></option><option value="cur" data-i18n="nf_cur"></option><option value="pct" data-i18n="nf_pct"></option><option value="date" data-i18n="nf_date"></option><option value="time" data-i18n="nf_time"></option><option value="text" data-i18n="nf_text"></option><option value="other" data-i18n="nf_other" hidden></option></select>
+    <button class="ic" id="bDecL" data-i18n-title="decLT"><span class="dec">,0<small>‹</small></span></button><button class="ic" id="bDecM" data-i18n-title="decMT"><span class="dec">,00<small>›</small></span></button>
+  </div>
+  <div class="grp">
+    <button class="ic" id="bSum" data-i18n-title="sumT" data-menu="sum" aria-haspopup="menu"><span class="sig">Σ</span></button>
+    <button id="bRC" class="tx" data-menu="rc" data-i18n="rc" aria-haspopup="menu">Rows & columns</button>
+    <button id="bData" class="tx" data-menu="data" data-i18n="data" aria-haspopup="menu">Data</button>
+  </div>
+</div>
+
+<div id="bar">
+  <input id="nameBox" type="text" spellcheck="false" autocomplete="off" data-i18n-title="nameT" aria-label="Cell">
+  <span class="fxl" aria-hidden="true">fx</span>
+  <textarea id="fx" rows="1" spellcheck="false" autocomplete="off" autocapitalize="off" data-i18n-title="fxT" aria-label="Formula"></textarea>
+  <button id="fxNo" hidden data-i18n-title="cancel">✕</button><button id="fxOk" class="primary" hidden data-i18n-title="ok">✓</button>
+</div>
+
+<main id="view">
+  <div id="scroll" tabindex="-1"><div id="size"></div><div id="stick"><canvas id="cv"></canvas><textarea id="ed" rows="1" spellcheck="false" autocomplete="off" autocapitalize="off" aria-label="Cell"></textarea></div></div>
+  <div id="find" hidden><input id="fIn" type="text" data-i18n-ph="findPh" data-i18n-title="findPh"><input id="fRep" type="text" data-i18n-ph="repPh" data-i18n-title="repPh"><span id="fN"></span><button id="fPrev" data-i18n-title="prev">↑</button><button id="fNext" data-i18n-title="next">↓</button><button id="fOne" data-i18n="rep1"></button><button id="fAll" data-i18n="repAll"></button><button id="fX" data-i18n-title="close">✕</button></div>
+</main>
+
+<div id="tabs"><button class="ic" id="bAdd" data-i18n-title="addSheet"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><div id="tabList" role="tablist"></div></div>
+<footer id="status">
+  <span id="stCount"></span>
+  <span id="stSave"></span>
+  <span class="st-priv" data-i18n="private">Your files stay on your device.</span>
+</footer>
+
+<div id="menu" role="menu" hidden></div>
+<ul id="hint" hidden></ul>
+<div id="print"></div>
+<div id="drop" hidden><div data-i18n="dropHere">Drop the file to open it</div></div>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+
+<dialog id="dlg">
+  <form method="dialog">
+    <h2 id="dlgTitle"></h2>
+    <div id="dlgBody"></div>
+    <div class="dlg-btns">
+      <button value="cancel" formnovalidate data-i18n="cancel">Cancel</button>
+      <button value="ok" class="primary" id="dlgOk" data-i18n="ok">OK</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="i18n.js?v=a7b74620"></script>
+<script src="calc.js?v=efe4e68d"></script>
+<script src="xlsx.js?v=093bb0c0"></script>
+<script src="app.js?v=32ab9af5"></script>
+</body>
+</html>

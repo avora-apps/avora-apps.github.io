@@ -9,6 +9,7 @@ const DICT = {
   nBiz: ['İşletmeler', 'For business', 'Für Unternehmen', 'Entreprises', 'Para empresas'],
   nPdf: ['PDF Düzenle', 'Edit PDF', 'PDF bearbeiten', 'Modifier un PDF', 'Editar PDF'],
   nDoc: ['Belge Düzenle', 'Edit document', 'Dokument bearbeiten', 'Modifier un document', 'Editar documento'],
+  nSheet: ['Excel Düzenle', 'Edit Excel', 'Excel bearbeiten', 'Modifier un Excel', 'Editar Excel'],
   nAbout: ['Hakkımızda', 'About', 'Über uns', 'À propos', 'Nosotros'],
   nContact: ['İletişim', 'Contact', 'Kontakt', 'Contact', 'Contacto'],
   nMenu: ['Menü', 'Menu', 'Menü', 'Menu', 'Menú'],

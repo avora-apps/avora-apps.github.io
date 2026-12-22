@@ -85,6 +85,7 @@ a:hover > .arr { transform: translateX(4px); }
 .nav-btn { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding-inline: 14px; border-radius: 12px; font-size: 15.5px; font-weight: 600; }
 .nav-btn:hover { background: var(--mist); }
 #menuOpen { display: none; }
+@media (max-width: 1599px) { .nav-wide { display: none; } }
 @media (max-width: 1239px) { .nav-center { display: none; } #menuOpen { display: inline-flex; background: var(--mist); } }
 
 .scrim { position: fixed; inset: 0; z-index: 50; background: rgb(23 18 43 / .45); opacity: 0; visibility: hidden; transition: opacity .25s, visibility .25s; }

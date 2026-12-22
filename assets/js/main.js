@@ -168,6 +168,7 @@
       <a href="/pulse/">News Pulse</a>
       <a href="/pdf-editor/">${esc(t("nav.pdf"))}</a>
       <a href="/doc-editor/">${esc(t("nav.doc"))}</a>
+      <a class="nav-wide" href="/sheet-editor/">${esc(t("nav.sheet"))}</a>
       ${toolsLink()}
       <a href="#about">${esc(t("nav.about"))}</a>
       <a href="#contact">${esc(t("nav.contact"))}</a>`;
@@ -183,6 +184,7 @@
         <li><a href="/pulse/">News Pulse</a></li>
         <li><a href="/pdf-editor/">${esc(t("nav.pdf"))}</a></li>
         <li><a href="/doc-editor/">${esc(t("nav.doc"))}</a></li>
+        <li><a href="/sheet-editor/">${esc(t("nav.sheet"))}</a></li>
         ${toolsLink(true)}
         <li><a href="#about">${esc(t("nav.about"))}</a></li>
         <li><a href="#contact">${esc(t("nav.contact"))}</a></li>
@@ -265,6 +267,7 @@
             <div>
               ${toolRow("/pdf-editor/", t("nav.pdf"), t("tools.pdf"), '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 17l1-3 5-5 2 2-5 5z"/>')}
               ${toolRow("/doc-editor/", t("nav.doc"), t("tools.doc"), '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M8.5 12.5l1.2 5 1.8-3.6 1.8 3.6 1.2-5"/>')}
+              ${toolRow("/sheet-editor/", t("nav.sheet"), t("tools.sheet"), '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9.5h18M3 14.75h18M9 4v16"/>')}
               ${feat.map((f) => toolRow(...f)).join("")}
               ${toolStrip()}
             </div>
@@ -338,6 +341,7 @@
               <a href="/pulse/">News Pulse</a>
               <a href="/pdf-editor/">${esc(t("nav.pdf"))}</a>
               <a href="/doc-editor/">${esc(t("nav.doc"))}</a>
+              <a href="/sheet-editor/">${esc(t("nav.sheet"))}</a>
               ${toolsNav() ? `<a href="${esc(toolsNav().url)}">${esc(toolsNav().all)}</a>` : ""}
               <a href="privacy.html">${esc(t("app.privacy"))}</a>
               <a href="${esc(SITE.impressum)}">${esc(t("footer.impressum"))}</a>
