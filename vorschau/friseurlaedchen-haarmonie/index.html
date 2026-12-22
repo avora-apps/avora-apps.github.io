@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="de" data-lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Friseurlädchen Haarmonie – Friseur in Kalbach</title>
+<link rel="preload" as="image" href="../img/friseur_hero6.jpg">
+<style>
+:root { --bg:#F3EEE7; --bg2:#E6E2DB; --ink:#2B2A28; --muted:color-mix(in srgb, #7A7C77 70%, #2B2A28); --accent:#B08D57; --accent-d:color-mix(in srgb, #B08D57 85%, #000); --dark:#1F1D1B;
+  --serif:"Cormorant Garamond", "Didot", "Bodoni 72", "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif; --sans:"Jost", "Avenir Next", "Avenir", "Segoe UI", "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif; --ease:cubic-bezier(.2,.7,.2,1); --pad:clamp(88px,12vw,168px); --wrap:min(1200px,90vw); }
+*,*::before,*::after { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { margin:0; background:var(--bg); color:var(--ink); font:400 clamp(1rem,.95rem + .25vw,1.125rem)/1.7 var(--sans); -webkit-font-smoothing:antialiased; }
+html[data-lang="de"] .en, html[data-lang="en"] .de { display:none; }
+h1,h2,h3 { font-family:var(--serif); font-weight:300; line-height:1.05; letter-spacing:-.01em; margin:0;  }
+a { color:inherit; }
+img { display:block; max-width:100%; }
+.wrap { width:var(--wrap); margin-inline:auto; }
+section { padding-block:var(--pad); }
+.kicker { display:block; font:500 .72rem/1 var(--sans); letter-spacing:.26em; text-transform:uppercase; color:var(--muted); margin-bottom:1.6rem; }
+.kicker::before { content:""; display:inline-block; width:32px; height:1px; background:var(--accent); vertical-align:middle; margin-right:14px; }
+h2 { font-size:clamp(2.2rem,1.6rem + 3vw,4rem); }
+.demo { position:fixed; inset:0 0 auto; z-index:70; background:#0e0e0e; color:#ddd; font:400 12px/1.4 var(--sans); text-align:center; padding:7px 14px; letter-spacing:.02em; height:31px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.demo b { color:#fff; font-weight:600; }
+.nav { position:fixed; inset:31px 0 auto; z-index:50; display:flex; align-items:center; justify-content:space-between; gap:24px;
+  padding:26px 5vw; color:#fff; transition:background .4s var(--ease), padding .4s var(--ease), color .4s; }
+.nav.solid { background:color-mix(in srgb, var(--bg) 93%, transparent); backdrop-filter:blur(12px); color:var(--ink); padding-block:14px; box-shadow:0 1px 0 rgba(0,0,0,.07); }
+.brand { font:400 1.35rem/1 var(--serif); letter-spacing:.08em; text-transform:uppercase; text-decoration:none; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-width:0; }
+.nav ul { display:flex; gap:36px; list-style:none; margin:0; padding:0; }
+.nav ul a, .lang button { text-decoration:none; font:500 .72rem/1 var(--sans); letter-spacing:.2em; text-transform:uppercase; }
+.nav-r { display:flex; align-items:center; gap:28px; flex:none; }
+.lang { display:flex; gap:2px; border:1px solid currentColor; border-radius:2px; padding:2px; }
+.lang button { background:none; border:0; color:inherit; padding:7px 9px; cursor:pointer; opacity:.55; letter-spacing:.12em; }
+.lang button[aria-pressed="true"] { opacity:1; background:currentColor; }
+.lang button[aria-pressed="true"] span { color:var(--dark); }
+.nav.solid .lang button[aria-pressed="true"] span { color:var(--bg); }
+.btn { display:inline-flex; align-items:center; gap:12px; padding:17px 34px; border:1px solid currentColor; border-radius:2px;
+  font:600 .72rem/1 var(--sans); letter-spacing:.18em; text-transform:uppercase; text-decoration:none; color:inherit;
+  background:transparent; position:relative; overflow:hidden; isolation:isolate; transition:color .45s var(--ease), border-color .45s; }
+.btn::before { content:""; position:absolute; inset:0; background:var(--accent); transform:scaleX(0); transform-origin:right; transition:transform .45s var(--ease); z-index:-1; }
+.btn:hover::before { transform:scaleX(1); transform-origin:left; }
+.btn:hover { color:#fff; border-color:var(--accent); }
+.btn.solid { background:var(--accent-d); border-color:var(--accent-d); color:#fff; }
+.btn.solid::before { background:var(--dark); }
+.btn.sm { padding:12px 20px; }
+.link-line { text-decoration:none; background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat; transition:background-size .4s var(--ease); padding-bottom:3px; }
+.link-line:hover { background-size:100% 1px; }
+.hero { position:relative; min-height:100svh; display:grid; align-items:end; color:#fff; overflow:hidden; padding:0 5vw 12vh; isolation:isolate; }
+.hero > img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:-2; animation:zoom 16s var(--ease) both; }
+.hero::after { content:""; position:absolute; inset:0; z-index:-1;
+  background:linear-gradient(to top, rgba(14,12,10,.82) 0%, rgba(14,12,10,.38) 42%, rgba(14,12,10,.12) 75%, rgba(14,12,10,.35) 100%),
+             linear-gradient(to right, rgba(14,12,10,.45) 0%, transparent 60%); }
+.hero .kicker { color:rgba(255,255,255,.8); }
+.hero h1 { font-size:clamp(2.9rem,1.8rem + 5.5vw,6.6rem); line-height:.95; letter-spacing:-.02em; max-width:13ch; }
+.hero .claim { font:300 clamp(1.2rem,1rem + .8vw,1.7rem)/1.4 var(--serif); font-style:italic; margin:1.4rem 0 .4rem; max-width:32ch; }
+.hero .sub { font-size:.95rem; opacity:.8; margin:0 0 2.6rem; letter-spacing:.02em; }
+.hero .actions { display:flex; gap:28px; align-items:center; flex-wrap:wrap; }
+.hero .actions .link-line { font:500 .72rem/1 var(--sans); letter-spacing:.2em; text-transform:uppercase; }
+.scroll { position:absolute; right:5vw; bottom:12vh; width:1px; height:72px; background:rgba(255,255,255,.35); overflow:hidden; }
+.scroll::after { content:""; position:absolute; left:0; top:-40%; width:1px; height:40%; background:#fff; animation:drip 2.4s var(--ease) infinite; }
+@keyframes zoom { from { transform:scale(1.08); } to { transform:scale(1); } }
+@keyframes drip { to { top:100%; } }
+.trust { display:flex; flex-wrap:wrap; justify-content:center; gap:10px 22px; padding:30px 5vw; border-bottom:1px solid rgba(0,0,0,.08);
+  font:500 .72rem/1.4 var(--sans); letter-spacing:.22em; text-transform:uppercase; color:var(--muted); }
+.trust i { font-style:normal; color:var(--accent); }
+.intro .grid { display:grid; grid-template-columns:1.05fr .95fr; gap:clamp(40px,7vw,110px); align-items:center; }
+.intro blockquote { margin:0; font:300 clamp(1.6rem,1.2rem + 1.6vw,2.6rem)/1.3 var(--serif); }
+.intro .pic { position:relative; aspect-ratio:4/5; overflow:hidden; margin:0; }
+.intro .pic img { width:100%; height:100%; object-fit:cover; }
+.intro .pic figcaption, .gallery figcaption { position:absolute; left:14px; bottom:14px; font:500 10px/1 var(--sans); letter-spacing:.18em; text-transform:uppercase; color:#fff; background:rgba(0,0,0,.35); padding:6px 9px; }
+.pillars { display:grid; grid-template-columns:repeat(3,1fr); gap:28px; margin-top:56px; border-top:1px solid rgba(0,0,0,.1); padding-top:30px; }
+.pillar b { display:block; font:400 1.3rem/1.2 var(--serif); margin-bottom:6px; }
+.pillar span { color:var(--muted); font-size:.9rem; }
+.services { background:var(--bg2); }
+.services .head { display:flex; justify-content:space-between; align-items:end; gap:32px; flex-wrap:wrap; margin-bottom:72px; }
+.services .head p { max-width:42ch; color:var(--muted); margin:0; }
+.menus { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr)); gap:64px 96px; }
+.menu h3 { font-size:clamp(1.5rem,1.2rem + 1vw,2rem); margin-bottom:22px; }
+.menu ul { list-style:none; margin:0; padding:0; }
+.menu li { display:flex; align-items:baseline; gap:16px; padding:20px 0; border-bottom:1px solid rgba(0,0,0,.09); }
+.menu li::after { content:""; order:1; flex:1; border-bottom:1px dotted rgba(0,0,0,.25); transform:translateY(-5px); }
+.mn { order:0; } .mn small { display:block; font-size:.82rem; color:var(--muted); margin-top:3px; }
+.mp { order:2; font:italic 400 1.05rem/1 var(--serif); color:var(--accent-d); white-space:nowrap; }
+.note { margin-top:48px; font-size:.82rem; color:var(--muted); letter-spacing:.03em; }
+.center { text-align:center; margin-top:56px; }
+.gallery { display:grid; grid-template-columns:repeat(12,1fr); grid-auto-rows:clamp(110px,13vw,190px); gap:clamp(8px,1.4vw,18px); margin-top:64px; }
+.gallery figure { margin:0; overflow:hidden; position:relative; }
+.gallery img { width:100%; height:100%; object-fit:cover; transition:transform 1.4s var(--ease); }
+.gallery figure:hover img { transform:scale(1.045); }
+.gallery figure:nth-child(1) { grid-column:1/6; grid-row:span 4; }
+.gallery figure:nth-child(2) { grid-column:6/10; grid-row:span 2; }
+.gallery figure:nth-child(3) { grid-column:10/13; grid-row:span 4; }
+.gallery figure:nth-child(4) { grid-column:6/10; grid-row:span 2; }
+.band { position:relative; color:#fff; text-align:center; isolation:isolate; overflow:hidden; }
+.band > img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:-2; }
+.band::after { content:""; position:absolute; inset:0; background:color-mix(in srgb, var(--dark) 80%, transparent); z-index:-1; }
+.band .kicker { color:rgba(255,255,255,.7); } .band .kicker::before { display:none; }
+.band p { opacity:.8; margin:1.2rem auto 2.6rem; max-width:44ch; }
+.band .actions { display:flex; gap:16px; justify-content:center; flex-wrap:wrap; }
+.visit .grid { display:grid; grid-template-columns:1fr 1fr; gap:clamp(40px,7vw,110px); margin-top:56px; }
+.visit h3 { font:500 .72rem/1 var(--sans); letter-spacing:.22em; text-transform:uppercase; color:var(--muted); margin-bottom:22px; }
+.visit .big { font:300 clamp(1.4rem,1.1rem + 1vw,2rem)/1.35 var(--serif); margin:0 0 18px; }
+.hours { width:100%; max-width:440px; border-collapse:collapse; }
+.hours td { padding:12px 0; border-bottom:1px solid rgba(0,0,0,.09); }
+.hours td + td { text-align:right; font-variant-numeric:tabular-nums; }
+.ph { color:var(--muted); font-style:italic; }
+footer { background:var(--dark); color:rgba(255,255,255,.65); padding:56px 5vw; font-size:.85rem; display:flex; justify-content:space-between; gap:20px; flex-wrap:wrap; }
+footer .brand { color:#fff; font-size:1.1rem; }
+footer a { text-decoration:none; margin-left:24px; }
+.reveal { opacity:0; transform:translateY(24px); transition:opacity .9s var(--ease), transform .9s var(--ease); }
+.reveal.in { opacity:1; transform:none; }
+.reveal[data-d="1"] { transition-delay:.12s; } .reveal[data-d="2"] { transition-delay:.24s; } .reveal[data-d="3"] { transition-delay:.36s; }
+.book-bar { display:none; }
+@media (prefers-reduced-motion:reduce) { *{ animation:none!important; transition:none!important; } .reveal{ opacity:1; transform:none; } }
+@media (max-width:860px) {
+  .nav ul, .nav-r .btn { display:none; }
+  .nav { padding:18px 5vw; } .demo .wide { display:none; }
+  .intro .grid, .visit .grid { grid-template-columns:1fr; }
+  .pillars { grid-template-columns:1fr; gap:18px; }
+  .gallery { grid-template-columns:1fr 1fr; grid-auto-rows:44vw; }
+  .gallery figure { grid-column:auto!important; grid-row:auto!important; }
+  .gallery figure:first-child { grid-column:1/-1!important; grid-row:span 2!important; }
+  .menu li::after { display:none; } .menu li { justify-content:space-between; }
+  .scroll { display:none; }
+  .hero > img { object-position:80% 50%; }
+  .hero h1 { font-size:min(2.9rem,10.5vw); }
+  .trust i { display:none; }
+  .gallery figure:nth-child(4) { grid-column:1/-1!important; }
+  .book-bar { position:fixed; inset:auto 0 0; z-index:60; display:grid; grid-template-columns:1fr 1fr; background:var(--dark); padding-bottom:env(safe-area-inset-bottom); }
+  .book-bar a { padding:19px 10px; text-align:center; color:#fff; text-decoration:none; font:600 .72rem/1 var(--sans); letter-spacing:.18em; text-transform:uppercase; }
+  .book-bar a + a { background:var(--accent-d); }
+  footer { padding-bottom:110px; }
+}
+</style>
+<noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
+</head>
+<body>
+<div class="demo"><span class="de"><b>Unverbindlicher Entwurf</b> von Avora Apps<span class='wide'> für Friseurlädchen Haarmonie – keine offizielle Website des Salons</span></span><span class="en"><b>Non-binding draft</b> by Avora Apps<span class='wide'> for Friseurlädchen Haarmonie – not the salon's official website</span></span></div>
+
+<header class="nav" id="nav">
+  <a class="brand" href="#top">Friseurlädchen Haarmonie</a>
+  <div class="nav-r">
+    <ul>
+      <li><a href="#leistungen"><span class="de">Leistungen</span><span class="en">Services</span></a></li>
+      <li><a href="#arbeiten"><span class="de">Einblicke</span><span class="en">Gallery</span></a></li>
+      <li><a href="#besuch"><span class="de">Besuch</span><span class="en">Visit</span></a></li>
+    </ul>
+    <div class="lang" role="group" aria-label="Sprache / Language">
+      <button type="button" data-set="de" aria-pressed="true"><span>DE</span></button>
+      <button type="button" data-set="en" aria-pressed="false"><span>EN</span></button>
+    </div>
+    <a class="btn sm" href="termin.html"><span class="de">Termin buchen</span><span class="en">Book appointment</span></a>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <img src="../img/friseur_hero6.jpg" alt="" fetchpriority="high">
+  <div>
+    <span class="kicker"><span class="de">Friseur</span><span class="en">Hair Salon</span> · Kalbach</span>
+    <h1>Friseurlädchen Haarmonie</h1>
+    <p class="claim"><span class="de">Schön ist, was zu Ihnen passt.</span><span class="en">Beautiful is what suits you.</span></p>
+    <p class="sub">Kalbacher Hauptstraße 53, 60437 Frankfurt am Main</p>
+    <div class="actions">
+      <a class="btn solid" href="termin.html"><span class="de">Termin buchen</span><span class="en">Book appointment</span></a>
+      <a class="link-line" href="#leistungen" style="color:#fff"><span class="de">Leistungen entdecken →</span><span class="en">Discover services →</span></a>
+    </div>
+  </div>
+  <div class="scroll"></div>
+</section>
+
+<div class="trust"><span><span class="de">Friseur</span><span class="en">Hair Salon</span></span><i>·</i><span>Kalbacher Hauptstraße 53</span><i>·</i><span>Kalbach</span></div>
+
+<section class="intro"><div class="wrap grid">
+  <div>
+    <span class="kicker reveal">01 — <span class="de">Philosophie</span><span class="en">Philosophy</span></span>
+    <blockquote class="reveal" data-d="1"><span class="de">„Jedes Haar ist anders. Deshalb hören wir zuerst zu, schauen genau hin – und greifen dann zur Schere.“</span><span class="en">“Every head of hair is different. So we listen first, look closely – and only then pick up the scissors.”</span></blockquote>
+    <div class="pillars"><div class="pillar reveal" data-d="1"><b><span class="de">Beratung</span><span class="en">Consultation</span></b><span><span class="de">Vor jedem Schnitt</span><span class="en">Before every cut</span></span></div><div class="pillar reveal" data-d="2"><b><span class="de">Handwerk</span><span class="en">Craft</span></b><span><span class="de">Präzise &amp; ruhig</span><span class="en">Precise &amp; calm</span></span></div><div class="pillar reveal" data-d="3"><b><span class="de">Pflege</span><span class="en">Care</span></b><span><span class="de">Für Haar &amp; Kopfhaut</span><span class="en">For hair &amp; scalp</span></span></div></div>
+    <p class="note"><span class="de">Beispieltext – wir passen ihn an Ihren Betrieb an.</span><span class="en">Sample text – we will tailor it to your business.</span></p>
+  </div>
+  <figure class="pic reveal" data-d="2"><img src="../img/friseur_model1.jpg" alt="" loading="lazy"><figcaption><span class="de">Beispielbild</span><span class="en">Sample image</span></figcaption></figure>
+</div></section>
+
+<section class="services" id="leistungen"><div class="wrap">
+  <div class="head">
+    <div><span class="kicker reveal">02 — <span class="de">Leistungen</span><span class="en">Services</span></span><h2 class="reveal" data-d="1"><span class="de">Was wir für Sie tun</span><span class="en">What we do for you</span></h2></div>
+    <p class="reveal" data-d="2"><span class="de">Ein Überblick über unser Angebot. Gerne beraten wir Sie persönlich.</span><span class="en">An overview of what we offer. We are happy to advise you in person.</span></p>
+  </div>
+  <div class="menus"><div class="menu reveal"><h3><span class="de">Schnitt &amp; Styling</span><span class="en">Cut &amp; Styling</span></h3><ul><li><span class="mn"><span class="de">Damenhaarschnitt</span><span class="en">Women&#x27;s cut</span><small><span class="de">Waschen, Schneiden, Föhnen</span><span class="en">Wash, cut &amp; blow-dry</span></small></span><span class="mp"><span class="de">auf Anfrage</span><span class="en">on request</span></span></li><li><span class="mn"><span class="de">Herrenhaarschnitt</span><span class="en">Men&#x27;s cut</span><small><span class="de">Klassisch oder modern</span><span class="en">Classic or modern</span></small></span><span class="mp"><span class="de">auf Anfrage</span><span class="en">on request</span></span></li><li><span class="mn"><span class="de">Hochsteckfrisur</span><span class="en">Updo</span><small><span class="de">Hochzeit &amp; besondere Anlässe</span><span class="en">Weddings &amp; special occasions</span></small></span><span class="mp"><span class="de">auf Anfrage</span><span class="en">on request</span></span></li></ul></div><div class="menu reveal"><h3><span class="de">Farbe &amp; Pflege</span><span class="en">Colour &amp; Care</span></h3><ul><li><span class="mn"><span class="de">Coloration</span><span class="en">Colour</span><small><span class="de">Ansatz oder komplett</span><span class="en">Roots or full colour</span></small></span><span class="mp"><span class="de">auf Anfrage</span><span class="en">on request</span></span></li><li><span class="mn"><span class="de">Balayage &amp; Strähnen</span><span class="en">Balayage &amp; highlights</span><small><span class="de">Weiche, natürliche Verläufe</span><span class="en">Soft, natural blends</span></small></span><span class="mp"><span class="de">auf Anfrage</span><span class="en">on request</span></span></li><li><span class="mn"><span class="de">Pflegeritual</span><span class="en">Care ritual</span><small><span class="de">Intensivpflege für Haar &amp; Kopfhaut</span><span class="en">Deep care for hair &amp; scalp</span></small></span><span class="mp"><span class="de">auf Anfrage</span><span class="en">on request</span></span></li></ul></div></div>
+  <p class="note"><span class="de">Beispielinhalte – Leistungen und Preise tragen wir gemeinsam mit Ihnen ein.</span><span class="en">Sample content – services and prices will be filled in together with you.</span></p>
+  <div class="center"><a class="btn" href="termin.html"><span class="de">Termin buchen</span><span class="en">Book appointment</span></a></div>
+</div></section>
+
+<section class="works" id="arbeiten"><div class="wrap">
+  <span class="kicker reveal">03 — <span class="de">Einblicke</span><span class="en">Impressions</span></span>
+  <h2 class="reveal" data-d="1"><span class="de">Atmosphäre &amp; Handwerk</span><span class="en">Atmosphere &amp; craft</span></h2>
+  <div class="gallery"><figure class="reveal" data-d="0"><img src="../img/friseur_model3.jpg" alt="" loading="lazy"><figcaption><span class="de">Beispielbild</span><span class="en">Sample image</span></figcaption></figure><figure class="reveal" data-d="1"><img src="../img/friseur_hero5.jpg" alt="" loading="lazy"><figcaption><span class="de">Beispielbild</span><span class="en">Sample image</span></figcaption></figure><figure class="reveal" data-d="2"><img src="../img/friseur_model6.jpg" alt="" loading="lazy"><figcaption><span class="de">Beispielbild</span><span class="en">Sample image</span></figcaption></figure><figure class="reveal" data-d="0"><img src="../img/friseur_g2.jpg" alt="" loading="lazy"><figcaption><span class="de">Beispielbild</span><span class="en">Sample image</span></figcaption></figure></div>
+</div></section>
+
+<section class="band">
+  <img src="../img/friseur_hero.jpg" alt="" loading="lazy">
+  <div class="wrap">
+    <span class="kicker">04 — <span class="de">Termin</span><span class="en">Appointment</span></span>
+    <h2><span class="de">Ihr Termin wartet.</span><span class="en">Your appointment awaits.</span></h2>
+    <p><span class="de">Rufen Sie uns an oder kommen Sie vorbei – wir nehmen uns Zeit für Sie.</span><span class="en">Give us a call or drop by – we will take our time for you.</span></p>
+    <div class="actions">
+      <a class="btn solid" href="tel:+496950689911"><span class="de">Jetzt anrufen</span><span class="en">Call now</span></a>
+      <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Friseurl%C3%A4dchen%20Haarmonie%20Kalbacher%20Hauptstra%C3%9Fe%2053%2C%2060437%20Frankfurt%20am%20Main" target="_blank" rel="noopener"><span class="de">Route planen</span><span class="en">Get directions</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="visit" id="besuch"><div class="wrap">
+  <span class="kicker reveal">05 — <span class="de">Besuch</span><span class="en">Visit</span></span>
+  <h2 class="reveal" data-d="1"><span class="de">Wir freuen uns auf Sie.</span><span class="en">We look forward to seeing you.</span></h2>
+  <div class="grid">
+    <div class="reveal">
+      <h3><span class="de">Adresse &amp; Kontakt</span><span class="en">Address &amp; contact</span></h3>
+      <p class="big">Friseurlädchen Haarmonie<br>Kalbacher Hauptstraße 53<br>60437 Frankfurt am Main</p>
+      <p class="big"><a class="link-line" href="tel:+496950689911">069 50689911</a></p>
+      <a class="link-line" href="https://www.google.com/maps/search/?api=1&query=Friseurl%C3%A4dchen%20Haarmonie%20Kalbacher%20Hauptstra%C3%9Fe%2053%2C%2060437%20Frankfurt%20am%20Main" target="_blank" rel="noopener"><span class="de">In Google Maps öffnen →</span><span class="en">Open in Google Maps →</span></a>
+    </div>
+    <div class="reveal" data-d="1">
+      <h3><span class="de">Öffnungszeiten</span><span class="en">Opening hours</span></h3>
+      <table class="hours de"><tr><td class="ph" colspan="2">Ihre Öffnungszeiten tragen wir hier ein.</td></tr></table>
+      <table class="hours en"><tr><td class="ph" colspan="2">Your opening hours will appear here.</td></tr></table>
+    </div>
+  </div>
+</div></section>
+
+<style>.extra{background:#0e0e0e;color:#fff;padding:44px 5vw}.extra>div{max-width:1180px;margin:auto;display:flex;gap:26px 48px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.extra p{margin:0;max-width:44em;color:#cfcfcf;font-size:1rem;line-height:1.6}.extra strong{display:block;color:#fff;font-size:1.35rem;line-height:1.3;margin-bottom:6px;font-weight:600}
+.extra a{display:inline-block;background:#fff;color:#111;font-weight:600;font-size:1rem;line-height:1;padding:18px 26px;border-radius:6px;text-decoration:none}</style><aside class="extra"><div><p><strong><span class="de">Extra von Avora Apps: Online-Terminanfrage</span><span class="en">Extra by Avora Apps: online booking requests</span></strong><span class="de">Ihre Kundschaft wählt Leistung, Tag und Uhrzeit – Sie bekommen die Anfrage aufs Handy. Einmalig 99 €, optional.</span><span class="en">Your clients pick a service, day and time – you get the request on your phone. One-off €99, optional.</span> <span class="de">Ohne dieses Extra ruft die Kundschaft über den Knopf direkt bei Ihnen an.</span><span class="en">Without this extra, the button lets clients call you directly.</span></p><a href="termin.html"><span class="de">Beispiel ausprobieren</span><span class="en">Try the example</span></a></div></aside><script>if(!matchMedia('(pointer:coarse)').matches)document.querySelectorAll('a[href^="tel:"]').forEach(function(a){
+a.addEventListener('click',function(e){e.preventDefault();a.textContent='Tel. '+a.getAttribute('href').slice(4).replace(/^\+49/,'0')})})</script>
+<footer>
+  <span class="brand">Friseurlädchen Haarmonie</span>
+  <span><span class="de">Unverbindlicher Entwurf von Avora Apps</span><span class="en">Non-binding draft by Avora Apps</span><a href="https://avoraapps.com/impressum.html">Impressum</a><a href="https://avoraapps.com/privacy.html"><span class="de">Datenschutz</span><span class="en">Privacy</span></a></span>
+</footer>
+<nav class="book-bar">
+  <a href="termin.html"><span class="de">Termin buchen</span><span class="en">Book appointment</span></a>
+  <a href="https://www.google.com/maps/search/?api=1&query=Friseurl%C3%A4dchen%20Haarmonie%20Kalbacher%20Hauptstra%C3%9Fe%2053%2C%2060437%20Frankfurt%20am%20Main" target="_blank" rel="noopener"><span class="de">Route</span><span class="en">Directions</span></a>
+</nav>
+<script>
+(function(){
+  var nav=document.getElementById('nav');
+  function s(){nav.classList.toggle('solid',scrollY>60)} s(); addEventListener('scroll',s,{passive:true});
+  var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{rootMargin:'0px 0px -8% 0px',threshold:.12});
+  document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+  function setLang(l){document.documentElement.dataset.lang=l;document.documentElement.lang=l;
+    document.querySelectorAll('.lang button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.set===l)});
+    try{localStorage.setItem('lang',l)}catch(e){}}
+  document.querySelectorAll('.lang button').forEach(function(b){b.onclick=function(){setLang(b.dataset.set)}});
+  var saved=null;try{saved=localStorage.getItem('lang')}catch(e){}
+  if(saved)setLang(saved);
+})();
+</script>
+</body>
+</html>

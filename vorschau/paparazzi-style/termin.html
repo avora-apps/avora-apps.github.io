@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="de" data-lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow"><title>Beispiel: Online-Terminanfrage – Paparazzi Style</title><style>
+:root{--bg:#F2F3F7;--card:#fff;--ink:#222A40;--muted:color-mix(in srgb,#667089 75%,#222A40);--acc:color-mix(in srgb,#4F64A3 88%,#000);--btnink:#fff;--dark:#222A40;--r:18px;--line:color-mix(in srgb,#222A40 20%,transparent)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:400 1.05rem/1.6 "Avenir Next","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+html[data-lang=de] .en,html[data-lang=en] .de{display:none}[hidden]{display:none!important}
+.demo{background:#0e0e0e;color:#ddd;font-size:.82rem;line-height:1.4;text-align:center;padding:9px 16px}.demo b{color:#fff}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;max-width:760px;margin:auto;padding:18px 20px 0}header>a{color:inherit;text-underline-offset:4px}
+.lang button{background:none;border:0;border-bottom:2px solid transparent;color:inherit;font-family:inherit;font-weight:600;font-size:.85rem;line-height:1;padding:11px 9px;cursor:pointer;opacity:.6}.lang button[aria-pressed=true]{opacity:1;border-color:var(--acc)}
+main{max-width:760px;margin:auto;padding:26px 20px 70px}h1,h2{font-family:"Hoefler Text","Baskerville","Baskerville Old Face",Garamond,Georgia,"Noto Serif",serif;font-weight:400;line-height:1.12;margin:0;letter-spacing:-.02em;overflow-wrap:break-word}h1{font-size:clamp(2rem,1.5rem + 2.4vw,3.1rem)}h2{font-size:1.45rem;margin-bottom:16px}
+.lead{color:var(--muted);margin:10px 0 28px}
+.step{background:var(--card);border-radius:calc(var(--r)*1.4);padding:26px 22px;margin-bottom:16px}
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}.days{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}.times{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px}
+.o{font:inherit;color:inherit;background:none;border:1px solid var(--line);border-radius:var(--r);padding:13px 14px;text-align:left;cursor:pointer;min-height:48px}.days .o,.times .o{text-align:center;padding:10px 4px;line-height:1.3}.days small{display:block;font-size:.78rem}
+.o:hover:not(:disabled){border-color:var(--ink)}.o[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--btnink)}.o:disabled{opacity:.35;cursor:not-allowed;text-decoration:line-through}
+.hint{color:var(--muted);font-size:.9rem;margin:14px 0 0}.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}.fields div{border:1px dashed var(--line);border-radius:var(--r);padding:10px 14px}.fields small{display:block;color:var(--muted)}
+.go{width:100%;font-family:inherit;font-weight:600;font-size:1.1rem;line-height:1.1;background:var(--acc);color:var(--btnink);border:0;border-radius:var(--r);padding:20px;cursor:pointer;margin-top:18px}.go:disabled{opacity:.45;cursor:not-allowed}
+#done{outline:none}button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.res{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:24px 0}.res h2{font-size:1.15rem}.res .step{margin:0}
+.msg{background:#e2f7cb;color:#122;border-radius:4px 14px 14px 14px;padding:14px 16px;font-size:.98rem;line-height:1.55;white-space:pre-line}.chat{background:#e9e2d8!important;color:#222}
+.offer{background:#0e0e0e;color:#fff;border-radius:calc(var(--r)*1.4);padding:30px 24px}.offer p{color:#d2d2d2;margin:10px 0 0}.offer ul{padding-left:20px;color:#d2d2d2;margin:14px 0 22px}.offer a{display:inline-block;background:#fff;color:#111;font-weight:600;text-decoration:none;padding:17px 24px;border-radius:6px;line-height:1.1}
+.again{background:none;border:0;color:inherit;font:inherit;text-decoration:underline;text-underline-offset:4px;cursor:pointer;padding:14px 0}
+footer{max-width:760px;margin:auto;padding:0 20px 40px;font-size:.88rem;color:var(--muted)}footer a{color:inherit;margin-left:14px}
+@media(max-width:600px){.res,.fields{grid-template-columns:1fr}.days{grid-template-columns:repeat(4,1fr)}.opts{grid-template-columns:1fr}.step{padding:22px 16px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+<div class="demo"><span class="de"><b>Beispiel zum Ausprobieren</b> von Avora Apps – es wird nichts gesendet oder gespeichert.</span><span class="en"><b>Example to try out</b> by Avora Apps – nothing is sent or stored.</span></div>
+<header><a href="./"><span class="de">Zurück zum Entwurf</span><span class="en">Back to the draft</span></a><div class="lang" role="group" aria-label="Sprache / Language"><button data-set="de" aria-pressed="true">DE</button><button data-set="en" aria-pressed="false">EN</button></div></header>
+<main>
+<div id="form"><h1><span class="de">Termin anfragen</span><span class="en">Request an appointment</span></h1><p class="lead">Paparazzi Style</p>
+<section class="step"><h2><span class="de">Was darf es sein?</span><span class="en">What would you like?</span></h2><div class="opts" id="sv"></div></section>
+<section class="step"><h2><span class="de">Welcher Tag passt?</span><span class="en">Which day suits you?</span></h2><div class="days" id="dy"></div></section>
+<section class="step"><h2><span class="de">Welche Uhrzeit?</span><span class="en">What time?</span></h2><div class="times" id="tm"></div><p class="hint" id="tmh"><span class="de">Bitte zuerst einen Tag wählen.</span><span class="en">Please choose a day first.</span></p></section>
+<section class="step"><h2><span class="de">Kontaktdaten</span><span class="en">Contact details</span></h2><div class="fields"><div><small>Name</small>Maria Beispiel</div><div><small><span class="de">Telefon</span><span class="en">Phone</span></small>0170 0000000</div></div><p class="hint"><span class="de">Im Beispiel schon ausgefüllt – echte Daten sind nicht nötig.</span><span class="en">Already filled in for this example. No real data needed.</span></p>
+<button class="go" id="go" disabled><span class="de">Termin anfragen</span><span class="en">Request appointment</span></button></section></div>
+<div id="done" hidden tabindex="-1"><h1><span class="de">So einfach geht das.</span><span class="en">It is that easy.</span></h1><p class="lead"><span class="de">Aus ein paar Klicks wird eine fertige Anfrage – auch nachts und am Wochenende.</span><span class="en">A few taps become a complete request – even at night and on weekends.</span></p>
+<div class="res"><section class="step"><h2><span class="de">Das sieht Ihre Kundschaft</span><span class="en">What your client sees</span></h2><p id="cu" style="margin:0"></p></section><section class="step chat"><h2 style="color:#222"><span class="de">Das kommt bei Ihnen an</span><span class="en">What you receive</span></h2><div class="msg" id="ow"></div></section></div>
+<section class="offer"><h2><span class="de">Online-Terminanfrage: einmalig 99 €</span><span class="en">Online booking requests: one-off €99</span></h2><ul>
+<li><span class="de">Sie bestätigen jeden Termin selbst – nichts wird automatisch vergeben.</span><span class="en">You confirm every appointment yourself – nothing is booked automatically.</span></li>
+<li><span class="de">Weniger Anrufe, während Sie gerade arbeiten.</span><span class="en">Fewer phone calls while you are working.</span></li>
+<li><span class="de">Mit Ihren Leistungen und Öffnungszeiten eingerichtet.</span><span class="en">Set up with your services and opening hours.</span></li>
+<li><span class="de">Kein Abo. Optional zur neuen Website.</span><span class="en">No subscription. Optional with your new website.</span></li></ul>
+<a href="https://wa.me/4917641612233" target="_blank" rel="noopener"><span class="de">Per WhatsApp fragen</span><span class="en">Ask on WhatsApp</span></a></section>
+<button class="again" id="ag"><span class="de">Noch einmal ausprobieren</span><span class="en">Try again</span></button></div>
+</main><footer><span class="de">Unverbindlicher Entwurf von Avora Apps</span><span class="en">Non-binding draft by Avora Apps</span><a href="https://avoraapps.com/impressum.html">Impressum</a><a href="https://avoraapps.com/privacy.html"><span class="de">Datenschutz</span><span class="en">Privacy</span></a></footer>
+<script>(function(){var D={"name": "Paparazzi Style", "who": "Maria", "services": [{"de": "Damenhaarschnitt", "en": "Women's cut"}, {"de": "Herrenhaarschnitt", "en": "Men's cut"}, {"de": "Hochsteckfrisur", "en": "Updo"}, {"de": "Coloration", "en": "Colour"}, {"de": "Balayage & Strähnen", "en": "Balayage & highlights"}, {"de": "Pflegeritual", "en": "Care ritual"}], "hours": {"Tu": [["11:00", "22:00"]], "We": [["11:00", "22:00"]], "Th": [["11:00", "22:00"]], "Fr": [["11:00", "22:00"]], "Sa": [["09:00", "14:00"]]}},S={},$=function(i){return document.getElementById(i)},W=['Su','Mo','Tu','We','Th','Fr','Sa'],lang='de';
+function mins(t){t=t.split(':');return t[0]*60+ +t[1]}
+function opt(p,h,on,off,fn){var b=document.createElement('button');b.type='button';b.className='o';b.innerHTML=h;b.disabled=off;b.setAttribute('aria-pressed',on);b.onclick=fn;p.appendChild(b)}
+function loc(){return lang=='de'?'de-DE':'en-GB'}
+function slots(d){var o=[];if(['1.1','1.5','3.10','25.12','26.12'].indexOf(d.getDate()+'.'+(d.getMonth()+1))>=0)return o;(D.hours[W[d.getDay()]]||[]).forEach(function(r){for(var m=mins(r[0]);m+30<=mins(r[1]);m+=30)o.push(('0'+Math.floor(m/60)).slice(-2)+':'+('0'+m%60).slice(-2))});return o}
+function draw(){var f=document.activeElement,fi=f&&f.className=='o'?[f.parentNode.id,[].indexOf.call(f.parentNode.children,f)]:null;
+$('sv').innerHTML=$('dy').innerHTML=$('tm').innerHTML='';
+D.services.forEach(function(s,i){var t=document.createElement('i');t.textContent=s[lang];opt($('sv'),t.innerHTML,S.s===i,false,function(){S.s=i;draw()})});
+for(var i=1;i<=14;i++)(function(i){var d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+i);
+opt($('dy'),'<small>'+d.toLocaleDateString(loc(),{weekday:'short'})+'</small>'+d.toLocaleDateString(loc(),{day:'numeric',month:'numeric'}),S.i===i,!slots(d).length,function(){S.i=i;S.d=d;S.t=null;draw()})})(i);
+if(S.d)slots(S.d).forEach(function(t,k){opt($('tm'),t,S.t===t,(k*7+S.i*3)%5==0,function(){S.t=t;draw()})});$('tmh').hidden=!!S.d;
+$('go').disabled=!(S.s>=0&&S.d&&S.t);if(fi){var n=$(fi[0]).children[fi[1]];n&&n.focus({preventScroll:true})}
+if(S.s>=0&&S.t){var day=S.d.toLocaleDateString(loc(),{weekday:'long',day:'numeric',month:'long'}),s=D.services[S.s][lang];
+$('cu').textContent=lang=='de'?'Danke, '+D.who+'! Ihre Anfrage ist bei '+D.name+' eingegangen: '+s+' am '+day+' um '+S.t+' Uhr. Sie bekommen eine Bestätigung, sobald der Termin geprüft ist.':'Thank you, '+D.who+'! '+D.name+' has received your request: '+s+' on '+day+' at '+S.t+'. You will get a confirmation once the appointment has been checked.';
+$('ow').textContent=lang=='de'?'Neue Terminanfrage\n'+s+'\n'+day+', '+S.t+' Uhr\n'+D.who+' Beispiel, 0170 0000000\n\nBitte bestätigen oder eine andere Zeit vorschlagen.':'New appointment request\n'+s+'\n'+day+', '+S.t+'\n'+D.who+' Beispiel, 0170 0000000\n\nPlease confirm or suggest another time.'}}
+function setLang(l){lang=l;document.documentElement.dataset.lang=l;document.documentElement.lang=l;document.querySelectorAll('.lang button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.set===l)});try{localStorage.setItem('lang',l)}catch(e){}draw()}
+document.querySelectorAll('.lang button').forEach(function(b){b.onclick=function(){setLang(b.dataset.set)}});
+function show(d){$('form').hidden=d;$('done').hidden=!d;scrollTo(0,0);if(d)$('done').focus({preventScroll:true})}
+$('go').onclick=function(){show(true)};$('ag').onclick=function(){S={};draw();show(false)};
+var sv=null;try{sv=localStorage.getItem('lang')}catch(e){}setLang(sv=='en'?'en':'de')})();</script></body></html>
