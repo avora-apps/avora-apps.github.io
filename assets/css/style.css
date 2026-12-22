@@ -250,6 +250,28 @@ a:hover > .arr { transform: translateX(4px); }
 .about-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 32px clamp(32px, 6vw, 110px); align-items: end; }
 .about h2 { font-size: clamp(42px, 7.6vw, 116px); }
 .about .lead b { display: block; margin-top: 16px; font-weight: 600; color: var(--ink); }
+.story { position: relative; margin: clamp(40px, 5vw, 72px) 0 0; border-radius: var(--round); overflow: hidden; isolation: isolate; }
+.story video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; background: #0b1c2c; cursor: pointer; }
+.story[data-state="again"] video { background: none; filter: brightness(1.02); } /* son kare sayfayla aynı beyaz */
+.story figcaption { position: absolute; inset: auto 0 0; padding: 90px 76px clamp(20px, 3vw, 44px); text-align: center; color: #fff; font-size: clamp(18px, 2.1vw, 32px); font-weight: 500; line-height: 1.3; letter-spacing: -.01em; text-wrap: balance;
+  background: linear-gradient(transparent, rgba(6, 18, 30, .72)); opacity: 0; transition: opacity .45s; pointer-events: none; }
+.story.has-line figcaption { opacity: 1; }
+.story-btn { position: absolute; z-index: 1; inset-block-end: clamp(12px, 1.6vw, 22px); inset-inline-end: clamp(12px, 1.6vw, 22px); display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: rgba(23, 18, 43, .62); color: #fff; transition: opacity .3s, background .2s; }
+.story-sound { position: absolute; z-index: 1; inset-block-start: clamp(12px, 1.6vw, 22px); inset-inline-end: clamp(12px, 1.6vw, 22px); display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 18px 8px 14px; border-radius: 99px; background: var(--sun); color: var(--ink); font-size: 16px; font-weight: 600; transition: background .2s, color .2s, opacity .3s; }
+.story-sound svg { width: 22px; height: 22px; flex: none; }
+.story.is-loud .story-sound { background: rgba(23, 18, 43, .62); color: #fff; }
+.story.is-loud .story-sound span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.story.is-loud .story-sound { padding: 0; width: 48px; height: 48px; justify-content: center; }
+.story-btn:hover { background: var(--ink); }
+.story-btn svg { width: 22px; height: 22px; }
+.story[data-state="play"] .story-btn { background: var(--sun); color: var(--ink); }
+@media (hover: hover) { .story[data-state="pause"]:not(:hover) .story-btn:not(:focus-visible), .story.is-loud[data-state="pause"]:not(:hover) .story-sound:not(:focus-visible) { opacity: 0; } }
+@media (max-width: 639px) { /* telefonda yazı videonun altında */
+  .story { overflow: visible; }
+  .story video { aspect-ratio: 4 / 3; border-radius: var(--round); }
+  .story figcaption { position: static; height: 84px; padding: 14px 4px 0; background: none; color: var(--ink); font-size: 18px; }
+  .story-btn { inset-block-end: 96px; }
+}
 .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px clamp(24px, 3.4vw, 56px); margin-top: clamp(48px, 6vw, 88px); }
 .stats div { border-top: 2px solid var(--ink); padding-top: 16px; font-size: 18px; font-weight: 500; }
 .stats strong { display: flex; align-items: center; height: 1.15em; font-size: clamp(52px, 7vw, 104px); font-weight: 600; letter-spacing: -.05em; line-height: 1; }

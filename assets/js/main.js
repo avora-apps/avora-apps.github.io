@@ -314,6 +314,12 @@
             <h2>${esc(t("about.title"))}</h2>
             <p class="lead">${esc(t("about.body"))} <b>${esc(t("about.privacy"))}</b></p>
           </div>
+          <figure class="story" id="story">
+            <video muted playsinline preload="none" width="1920" height="1080" poster="/assets/video/story-poster.jpg" src="/assets/video/story.mp4" aria-label="${esc([1, 2, 3, 4, 5, 6, 7, 8].map((n) => t(`story.c${n}`)).join(" "))}"></video>
+            <figcaption aria-hidden="true"></figcaption>
+            <button type="button" class="story-sound"></button>
+            <button type="button" class="story-btn" aria-label="${esc(t("story.play"))}"></button>
+          </figure>
           <div class="stats">
             <div><strong>${APPS.length}</strong><span>${esc(t("about.stat1"))}</span></div>
             <div><strong>${LANGS.length}</strong><span>${esc(t("about.stat2"))}</span></div>
@@ -353,7 +359,52 @@
 
     $("#main").innerHTML = hero + apps + tools + studio + about + contact;
     fillPulse();
+    story();
     updateHeader();
+  }
+
+  /* ---------- Hikâyemiz filmi: görününce oynar, yazılar ziyaretçinin dilinde ---------- */
+  let storyWatch = null;
+  function story() {
+    const box = $("#story"), video = box.querySelector("video"), cap = box.querySelector("figcaption"), btn = box.querySelector(".story-btn"), snd = box.querySelector(".story-sound");
+    const lines = [[0.7, 3.4], [5.4, 9.5], [13, 16.1], [18.6, 22], [23.1, 26.3], [27.2, 30.7], [32.2, 35.4], [37.3, 40.8]]; // saniye
+    const icons = { play: '<path d="M8 5.5v13l11-6.5z" fill="currentColor"/>', pause: '<path d="M8 5v14M16 5v14"/>', again: '<path d="M4.5 12a7.5 7.5 0 1 0 2.4-5.5M4.5 4.5V9H9"/>' };
+    let stopped = matchMedia("(prefers-reduced-motion: reduce)").matches; // kendiliğinden başlamasın
+    const face = () => {
+      const k = video.ended ? "again" : video.paused ? "play" : "pause";
+      box.dataset.state = k;
+      btn.innerHTML = svg(icons[k], 2.2);
+      btn.setAttribute("aria-label", t(k === "pause" ? "story.pause" : "story.play"));
+    };
+    const play = () => { const p = video.play(); if (p) p.catch(face); };
+    const toggle = () => { if (video.paused || video.ended) { stopped = false; play(); } else { stopped = true; video.pause(); } };
+    ["play", "pause", "ended"].forEach((e) => video.addEventListener(e, face));
+    video.addEventListener("timeupdate", () => {
+      const i = lines.findIndex(([a, b]) => video.currentTime >= a && video.currentTime < b);
+      if (i >= 0) cap.textContent = t(`story.c${i + 1}`);
+      box.classList.toggle("has-line", i >= 0);
+    });
+    // Tarayıcılar sesli filmi kendiliğinden başlatmaz: sessiz başlar, ilk "Sesi aç" filmi baştan sesli oynatır
+    let heard = false;
+    const sound = () => {
+      snd.innerHTML = `${svg(video.muted ? '<path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM16 9.5l5 5M21 9.5l-5 5"/>' : '<path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/>', 2)}<span>${esc(t(video.muted ? "story.soundOn" : "story.soundOff"))}</span>`;
+      box.classList.toggle("is-loud", !video.muted);
+    };
+    snd.addEventListener("click", () => {
+      video.muted = !video.muted;
+      if (!video.muted) { if (!heard) video.currentTime = 0; heard = true; stopped = false; play(); }
+      sound();
+    });
+    sound();
+    btn.addEventListener("click", toggle);
+    video.addEventListener("click", toggle);
+    face();
+    if (storyWatch) storyWatch.disconnect();
+    if (!("IntersectionObserver" in window)) return;
+    storyWatch = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) { if (!stopped && !video.ended) play(); } else if (!video.paused) video.pause();
+    }, { threshold: 0.45 });
+    storyWatch.observe(video);
   }
 
   /* ---------- News Pulse: latest three posts (English only) ---------- */
