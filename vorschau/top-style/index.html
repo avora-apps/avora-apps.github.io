@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Top Style – Friseur in Eschersheim</title>
-<link rel="preload" as="image" href="../img/friseur_hero4.jpg">
+<title>Top Style – Barbershop in Eschersheim</title>
+<link rel="preload" as="image" href="../img/herren_hero3.jpg">
 <style>
-:root { --bg:#F3EEE7; --bg2:#E6E2DB; --ink:#2B2A28; --muted:color-mix(in srgb, #7A7C77 70%, #2B2A28); --accent:#B08D57; --accent-d:color-mix(in srgb, #B08D57 85%, #000); --dark:#1F1D1B;
-  --serif:"Cormorant Garamond", "Didot", "Bodoni 72", "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif; --sans:"Jost", "Avenir Next", "Avenir", "Segoe UI", "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif; --ease:cubic-bezier(.2,.7,.2,1); --pad:clamp(88px,12vw,168px); --wrap:min(1200px,90vw); }
+:root { --bg:#F4F1EC; --bg2:#E7E2DA; --ink:#1A1A1A; --muted:color-mix(in srgb, #6B6F76 70%, #1A1A1A); --accent:#A67C52; --accent-d:color-mix(in srgb, #A67C52 85%, #000); --dark:#0D1E33;
+  --serif:"Bahnschrift", "DIN Alternate", "Avenir Next Condensed", "Franklin Gothic Medium", "Arial Narrow", system-ui, sans-serif; --sans:"Inter", "Helvetica Neue", "Segoe UI", Roboto, Arial, system-ui, sans-serif; --ease:cubic-bezier(.2,.7,.2,1); --pad:clamp(88px,12vw,168px); --wrap:min(1200px,90vw); }
 *,*::before,*::after { box-sizing:border-box; }
 html { scroll-behavior:smooth; }
 body { margin:0; background:var(--bg); color:var(--ink); font:400 clamp(1rem,.95rem + .25vw,1.125rem)/1.7 var(--sans); -webkit-font-smoothing:antialiased; }
 html[data-lang="de"] .en, html[data-lang="en"] .de { display:none; }
-h1,h2,h3 { font-family:var(--serif); font-weight:300; line-height:1.05; letter-spacing:-.01em; margin:0;  }
+h1,h2,h3 { font-family:var(--serif); font-weight:300; line-height:1.05; letter-spacing:-.01em; margin:0; text-transform:uppercase; letter-spacing:.04em; }
 a { color:inherit; }
 img { display:block; max-width:100%; }
 .wrap { width:var(--wrap); margin-inline:auto; }
@@ -47,7 +47,7 @@ h2 { font-size:clamp(2.2rem,1.6rem + 3vw,4rem); }
 .link-line { text-decoration:none; background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat; transition:background-size .4s var(--ease); padding-bottom:3px; }
 .link-line:hover { background-size:100% 1px; }
 .hero { position:relative; min-height:100svh; display:grid; align-items:end; color:#fff; overflow:hidden; padding:0 5vw 12vh; isolation:isolate; }
-.hero > img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:-2; animation:zoom 16s var(--ease) both; }
+.hero > img,.hero > picture > img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:-2; animation:zoom 16s var(--ease) both; }
 .hero::after { content:""; position:absolute; inset:0; z-index:-1;
   background:linear-gradient(to top, rgba(14,12,10,.82) 0%, rgba(14,12,10,.38) 42%, rgba(14,12,10,.12) 75%, rgba(14,12,10,.35) 100%),
              linear-gradient(to right, rgba(14,12,10,.45) 0%, transparent 60%); }
@@ -114,8 +114,8 @@ footer a { text-decoration:none; margin-left:24px; }
   .gallery figure { grid-column:auto!important; grid-row:auto!important; aspect-ratio:1; }
   .gallery figure:first-child { grid-column:1/-1!important; }
   .scroll { display:none; }
-  .hero > img { object-position:72% 50%; }
-  .hero h1 { font-size:min(2.9rem,29.3vw); }
+  .hero > img, .hero > picture > img { object-position:62% 50%; }
+  .hero h1 { font-size:min(2.9rem,24.4vw); }
   .trust i { display:none; }
   .gallery figure:nth-child(4) { grid-column:1/-1!important; aspect-ratio:4/3; }
   .book-bar { position:fixed; inset:auto 0 0; z-index:60; display:grid; grid-template-columns:1fr 1fr; background:var(--dark); padding-bottom:env(safe-area-inset-bottom); }
@@ -188,35 +188,35 @@ figure>.zb{position:absolute;inset:0;z-index:2;width:100%;height:100%;padding:0;
       <button type="button" data-set="de" aria-pressed="true"><span>DE</span></button>
       <button type="button" data-set="en" aria-pressed="false"><span>EN</span></button>
     </div>
-    <a class="btn sm" href="termin.html"><span class="de">Termin buchen</span><span class="en">Book appointment</span></a>
+    <a class="btn sm" href="termin.html"><span class="de">Platz reservieren</span><span class="en">Reserve a chair</span></a>
   </div>
 </header>
 
 <section class="hero" id="top">
-  <img src="../img/friseur_hero4.jpg" alt="" fetchpriority="high">
+  <img src="../img/herren_hero3.jpg" alt="" fetchpriority="high">
   <div>
-    <span class="kicker"><span class="de">Friseur</span><span class="en">Hair Salon</span> · Eschersheim</span>
+    <span class="kicker"><span class="de">Barbershop</span><span class="en">Barbershop</span> · Eschersheim</span>
     <h1 data-w>Top Style</h1>
-    <p class="claim"><span class="de">Gutes Haar. Gutes Gefühl.</span><span class="en">Good hair. Good feeling.</span></p>
+    <p class="claim"><span class="de">Frisch vom Stuhl.</span><span class="en">Fresh from the chair.</span></p>
     <p class="sub">Am Schwalbenschwanz 77, 60431 Frankfurt am Main</p>
     <div class="actions">
-      <a class="btn solid" href="termin.html"><span class="de">Termin buchen</span><span class="en">Book appointment</span></a>
+      <a class="btn solid" href="termin.html"><span class="de">Platz reservieren</span><span class="en">Reserve a chair</span></a>
       <a class="link-line" href="#leistungen" style="color:#fff"><span class="de">Leistungen entdecken →</span><span class="en">Discover services →</span></a>
     </div>
   </div>
   <div class="scroll"></div>
 </section>
 
-<div class="trust"><span><span class="de">Friseur</span><span class="en">Hair Salon</span></span><i>·</i><span>Am Schwalbenschwanz 77</span><i>·</i><span>Eschersheim</span><i>·</i><span><span class="de">Öffnungszeiten unten</span><span class="en">Opening hours below</span></span></div>
+<div class="trust"><span><span class="de">Barbershop</span><span class="en">Barbershop</span></span><i>·</i><span>Am Schwalbenschwanz 77</span><i>·</i><span>Eschersheim</span><i>·</i><span><span class="de">Öffnungszeiten unten</span><span class="en">Opening hours below</span></span></div>
 
 <section class="intro"><div class="wrap grid">
   <div>
     <span class="kicker reveal">01 — <span class="de">Philosophie</span><span class="en">Philosophy</span></span>
-    <blockquote class="reveal" data-d="1"><span class="de">„Ein Salonbesuch soll guttun: ankommen, durchatmen und mit einem Lächeln in den Spiegel schauen.“</span><span class="en">“A salon visit should do you good: arrive, take a breath and smile at the mirror.”</span></blockquote>
-    <div class="pillars"><div class="pillar reveal" data-d="1"><b><span class="de">Beratung</span><span class="en">Consultation</span></b><span><span class="de">Vor jedem Schnitt</span><span class="en">Before every cut</span></span></div><div class="pillar reveal" data-d="2"><b><span class="de">Handwerk</span><span class="en">Craft</span></b><span><span class="de">Präzise &amp; ruhig</span><span class="en">Precise &amp; calm</span></span></div><div class="pillar reveal" data-d="3"><b><span class="de">Pflege</span><span class="en">Care</span></b><span><span class="de">Für Haar &amp; Kopfhaut</span><span class="en">For hair &amp; scalp</span></span></div></div>
+    <blockquote class="reveal" data-d="1"><span class="de">„Ein guter Schnitt braucht eine ruhige Hand und ein Auge fürs Detail. Den Rest erledigt der Spiegel.“</span><span class="en">“A good cut takes a steady hand and an eye for detail. The mirror does the rest.”</span></blockquote>
+    <div class="pillars"><div class="pillar reveal" data-d="1"><b><span class="de">Präzision</span><span class="en">Precision</span></b><span><span class="de">Fade bis Klassiker</span><span class="en">Fades to classics</span></span></div><div class="pillar reveal" data-d="2"><b><span class="de">Rasur</span><span class="en">Shave</span></b><span><span class="de">Mit heißem Tuch</span><span class="en">With hot towel</span></span></div><div class="pillar reveal" data-d="3"><b><span class="de">Bart</span><span class="en">Beard</span></b><span><span class="de">In Form gebracht</span><span class="en">Shaped with care</span></span></div></div>
     <p class="note"><span class="de">Beispieltext – wir passen ihn an Ihren Betrieb an.</span><span class="en">Sample text – we will tailor it to your business.</span></p>
   </div>
-  <figure class="pic reveal" data-d="2"><img src="../img/friseur_model2.jpg" alt="" loading="lazy" style="object-position:55% 4%"><figcaption><span class="de">Beispielbild</span><span class="en">Sample image</span></figcaption></figure>
+  <figure class="pic reveal" data-d="2"><img src="../img/herren_g1.jpg" alt="" loading="lazy" style="object-position:50% 12%"><figcaption><span class="de">Beispielbild</span><span class="en">Sample image</span></figcaption></figure>
 </div></section>
 
 <section class="services" id="leistungen"><div class="wrap">
@@ -224,18 +224,18 @@ figure>.zb{position:absolute;inset:0;z-index:2;width:100%;height:100%;padding:0;
     <div><span class="kicker reveal">02 — <span class="de">Leistungen</span><span class="en">Services</span></span><h2 data-w><span class="de">Was wir für Sie tun</span><span class="en">What we do for you</span></h2></div>
     <p class="reveal" data-d="2"><span class="de">Ein Überblick über unser Angebot. Gerne beraten wir Sie persönlich.</span><span class="en">An overview of what we offer. We are happy to advise you in person.</span></p>
   </div>
-  <div class="pick" data-svc="acc"><h3><span class="de">Schnitt &amp; Styling</span><span class="en">Cut &amp; Styling</span></h3><div class="svc on" data-i="0"><button type="button" class=" on" data-i="0" aria-expanded="true" aria-controls="p0"><span><span class="de">Damenhaarschnitt</span><span class="en">Women&#x27;s cut</span></span></button><div class="pn" id="p0"><div><figure><img src="../img/s/s_cut2.jpg" alt="" loading="lazy" style="object-position:50% 22%"><figcaption><span class="de">Beispielbild</span><span class="en">Sample image</span></figcaption></figure><div class="tx"><p><span class="de">Waschen, Schneiden, Föhnen</span><span class="en">Wash, cut &amp; blow-dry</span></p><i><span class="de">auf Anfrage</span><span class="en">on request</span></i><a class="btn solid" href="termin.html?s=0"><span class="de">Diese Leistung anfragen</span><span class="en">Request this service</span></a></div></div></div></div><div class="svc" data-i="1"><button type="button" class="" data-i="1" aria-expanded="false" aria-controls="p1"><span><span class="de">Herrenhaarschnitt</span><span class="en">Men&#x27;s cut</span></span></button><div class="pn" id="p1"><div><figure><img src="../img/s/s_men1.jpg" alt="" loading="lazy" style="object-position:50% 38%"><figcaption><span class="de">Beispielbild</span><span class="en">Sample image</span></figcaption></figure><div class="tx"><p><span class="de">Klassisch oder modern</span><span class="en">Classic or modern</span></p><i><span class="de">auf Anfrage</span><span class="en">on request</span></i><a class="btn solid" href="termin.html?s=1"><span class="de">Diese Leistung anfragen</span><span class="en">Request this service</span></a></div></div></div></div><div class="svc" data-i="2"><button type="button" class="" data-i="2" aria-expanded="false" aria-controls="p2"><span><span class="de">Hochsteckfrisur</span><span class="en">Updo</span></span></button><div class="pn" id="p2"><div><figure><img src="../img/s/s_updo3.jpg" alt="" loading="lazy" style="object-position:50% 22%"><figcaption><span class="de">Beispielbild</span><span class="en">Sample image</span></figcaption></figure><div class="tx"><p><span class="de">Hochzeit &amp; besondere Anlässe</span><span class="en">Weddings &amp; special occasions</span></p><i><span class="de">auf Anfrage</span><span class="en">on request</span></i><a class="btn solid" href="termin.html?s=2"><span class="de">Diese Leistung anfragen</span><span class="en">Request this service</span></a></div></div></div></div><h3><span class="de">Farbe &amp; Pflege</span><span class="en">Colour &amp; Care</span></h3><div class="svc" data-i="3"><button type="button" class="" data-i="3" aria-expanded="false" aria-controls="p3"><span><span class="de">Coloration</span><span class="en">Colour</span></span></button><div class="pn" id="p3"><div><figure><img src="../img/s/s_color3.jpg" alt="" loading="lazy" style="object-position:50% 22%"><figcaption><span class="de">Beispielbild</span><span class="en">Sample image</span></figcaption></figure><div class="tx"><p><span class="de">Ansatz oder komplett</span><span class="en">Roots or full colour</span></p><i><span class="de">auf Anfrage</span><span class="en">on request</span></i><a class="btn solid" href="termin.html?s=3"><span class="de">Diese Leistung anfragen</span><span class="en">Request this service</span></a></div></div></div></div><div class="svc" data-i="4"><button type="button" class="" data-i="4" aria-expanded="false" aria-controls="p4"><span><span class="de">Balayage &amp; Strähnen</span><span class="en">Balayage &amp; highlights</span></span></button><div class="pn" id="p4"><div><figure><img src="../img/s/s_balayage1.jpg" alt="" loading="lazy" style="object-position:50% 22%"><figcaption><span class="de">Beispielbild</span><span class="en">Sample image</span></figcaption></figure><div class="tx"><p><span class="de">Weiche, natürliche Verläufe</span><span class="en">Soft, natural blends</span></p><i><span class="de">auf Anfrage</span><span class="en">on request</span></i><a class="btn solid" href="termin.html?s=4"><span class="de">Diese Leistung anfragen</span><span class="en">Request this service</span></a></div></div></div></div><div class="svc" data-i="5"><button type="button" class="" data-i="5" aria-expanded="false" aria-controls="p5"><span><span class="de">Pflegeritual</span><span class="en">Care ritual</span></span></button><div class="pn" id="p5"><div><figure><img src="../img/s/friseur_g3.jpg" alt="" loading="lazy" style="object-position:50% 22%"><figcaption><span class="de">Beispielbild</span><span class="en">Sample image</span></figcaption></figure><div class="tx"><p><span class="de">Intensivpflege für Haar &amp; Kopfhaut</span><span class="en">Deep care for hair &amp; scalp</span></p><i><span class="de">auf Anfrage</span><span class="en">on request</span></i><a class="btn solid" href="termin.html?s=5"><span class="de">Diese Leistung anfragen</span><span class="en">Request this service</span></a></div></div></div></div></div>
+  <div class="pick" data-svc="acc"><h3><span class="de">Haar</span><span class="en">Hair</span></h3><div class="svc on" data-i="0"><button type="button" class=" on" data-i="0" aria-expanded="true" aria-controls="p0"><span><span class="de">Haarschnitt</span><span class="en">Haircut</span></span></button><div class="pn" id="p0"><div><figure><img src="../img/s/barber_g6.jpg" alt="" loading="lazy" style="object-position:50% 22%"><figcaption><span class="de">Beispielbild</span><span class="en">Sample image</span></figcaption></figure><div class="tx"><p><span class="de">Fade, Undercut oder klassisch</span><span class="en">Fade, undercut or classic</span></p><i><span class="de">auf Anfrage</span><span class="en">on request</span></i><a class="btn solid" href="termin.html?s=0"><span class="de">Diese Leistung anfragen</span><span class="en">Request this service</span></a></div></div></div></div><div class="svc" data-i="1"><button type="button" class="" data-i="1" aria-expanded="false" aria-controls="p1"><span><span class="de">Maschinenschnitt</span><span class="en">Clipper cut</span></span></button><div class="pn" id="p1"><div><figure><img src="../img/s/s_clipper1.jpg" alt="" loading="lazy" style="object-position:50% 22%"><figcaption><span class="de">Beispielbild</span><span class="en">Sample image</span></figcaption></figure><div class="tx"><p><span class="de">Eine Länge, sauber gesetzt</span><span class="en">One length, clean finish</span></p><i><span class="de">auf Anfrage</span><span class="en">on request</span></i><a class="btn solid" href="termin.html?s=1"><span class="de">Diese Leistung anfragen</span><span class="en">Request this service</span></a></div></div></div></div><div class="svc" data-i="2"><button type="button" class="" data-i="2" aria-expanded="false" aria-controls="p2"><span><span class="de">Kinderhaarschnitt</span><span class="en">Kids&#x27; cut</span></span></button><div class="pn" id="p2"><div><figure><img src="../img/s/s_kids1.jpg" alt="" loading="lazy" style="object-position:50% 60%"><figcaption><span class="de">Beispielbild</span><span class="en">Sample image</span></figcaption></figure><div class="tx"><p><span class="de">Für die Kleinen</span><span class="en">For the little ones</span></p><i><span class="de">auf Anfrage</span><span class="en">on request</span></i><a class="btn solid" href="termin.html?s=2"><span class="de">Diese Leistung anfragen</span><span class="en">Request this service</span></a></div></div></div></div><h3><span class="de">Bart &amp; Rasur</span><span class="en">Beard &amp; Shave</span></h3><div class="svc" data-i="3"><button type="button" class="" data-i="3" aria-expanded="false" aria-controls="p3"><span><span class="de">Bart in Form</span><span class="en">Beard trim</span></span></button><div class="pn" id="p3"><div><figure><img src="../img/s/s_beard1.jpg" alt="" loading="lazy" style="object-position:50% 22%"><figcaption><span class="de">Beispielbild</span><span class="en">Sample image</span></figcaption></figure><div class="tx"><p><span class="de">Konturen, Trimmen, Pflege</span><span class="en">Lines, trim &amp; care</span></p><i><span class="de">auf Anfrage</span><span class="en">on request</span></i><a class="btn solid" href="termin.html?s=3"><span class="de">Diese Leistung anfragen</span><span class="en">Request this service</span></a></div></div></div></div><div class="svc" data-i="4"><button type="button" class="" data-i="4" aria-expanded="false" aria-controls="p4"><span><span class="de">Nassrasur</span><span class="en">Wet shave</span></span></button><div class="pn" id="p4"><div><figure><img src="../img/s/barber_g1.jpg" alt="" loading="lazy" style="object-position:50% 22%"><figcaption><span class="de">Beispielbild</span><span class="en">Sample image</span></figcaption></figure><div class="tx"><p><span class="de">Klinge &amp; heißes Tuch</span><span class="en">Blade &amp; hot towel</span></p><i><span class="de">auf Anfrage</span><span class="en">on request</span></i><a class="btn solid" href="termin.html?s=4"><span class="de">Diese Leistung anfragen</span><span class="en">Request this service</span></a></div></div></div></div><div class="svc" data-i="5"><button type="button" class="" data-i="5" aria-expanded="false" aria-controls="p5"><span><span class="de">Haar + Bart</span><span class="en">Hair + beard</span></span></button><div class="pn" id="p5"><div><figure><img src="../img/s/barber_g7.jpg" alt="" loading="lazy" style="object-position:50% 22%"><figcaption><span class="de">Beispielbild</span><span class="en">Sample image</span></figcaption></figure><div class="tx"><p><span class="de">Das Komplettpaket</span><span class="en">The full package</span></p><i><span class="de">auf Anfrage</span><span class="en">on request</span></i><a class="btn solid" href="termin.html?s=5"><span class="de">Diese Leistung anfragen</span><span class="en">Request this service</span></a></div></div></div></div></div>
   <p class="note"><span class="de">Beispielinhalte – Leistungen und Preise tragen wir gemeinsam mit Ihnen ein.</span><span class="en">Sample content – services and prices will be filled in together with you.</span></p>
 </div></section>
 
 <section class="works" id="arbeiten"><div class="wrap">
   <span class="kicker reveal">03 — <span class="de">Einblicke</span><span class="en">Impressions</span></span>
   <h2 data-w><span class="de">Atmosphäre &amp; Handwerk</span><span class="en">Atmosphere &amp; craft</span></h2>
-  <div class="gallery"><figure class="reveal" data-d="0"><img src="../img/friseur_g4.jpg" alt="" loading="lazy" style="object-position:38% 50%"><figcaption><span class="de">Beispielbild</span><span class="en">Sample image</span></figcaption></figure><figure class="reveal" data-d="1"><img src="../img/friseur_model8.jpg" alt="" loading="lazy" style="object-position:50% 3%"><figcaption><span class="de">Beispielbild</span><span class="en">Sample image</span></figcaption></figure><figure class="reveal" data-d="2"><img src="../img/friseur_model5.jpg" alt="" loading="lazy" style="object-position:62% 4%"><figcaption><span class="de">Beispielbild</span><span class="en">Sample image</span></figcaption></figure><figure class="reveal" data-d="0"><img src="../img/friseur_model3.jpg" alt="" loading="lazy" style="object-position:50% 4%"><figcaption><span class="de">Beispielbild</span><span class="en">Sample image</span></figcaption></figure></div>
+  <div class="gallery"><figure class="reveal" data-d="0"><img src="../img/herren_g3.jpg" alt="" loading="lazy" style="object-position:75% 40%"><figcaption><span class="de">Beispielbild</span><span class="en">Sample image</span></figcaption></figure><figure class="reveal" data-d="1"><img src="../img/barber_g5.jpg" alt="" loading="lazy" style="object-position:55% 10%"><figcaption><span class="de">Beispielbild</span><span class="en">Sample image</span></figcaption></figure><figure class="reveal" data-d="2"><img src="../img/herren_g4.jpg" alt="" loading="lazy" style="object-position:50% 50%"><figcaption><span class="de">Beispielbild</span><span class="en">Sample image</span></figcaption></figure><figure class="reveal" data-d="0"><img src="../img/barber_g4.jpg" alt="" loading="lazy" style="object-position:60% 25%"><figcaption><span class="de">Beispielbild</span><span class="en">Sample image</span></figcaption></figure></div>
 </div></section>
 
 <section class="band">
-  <img src="../img/friseur_hero5.jpg" alt="" loading="lazy">
+  <img src="../img/barber_hero2.jpg" alt="" loading="lazy">
   <div class="wrap">
     <span class="kicker">04 — <span class="de">Termin</span><span class="en">Appointment</span></span>
     <h2 data-w><span class="de">Ihr Termin wartet.</span><span class="en">Your appointment awaits.</span></h2>
@@ -274,7 +274,7 @@ a.addEventListener('click',function(e){e.preventDefault();a.textContent='Tel. '+
   <span><span class="de">Unverbindlicher Entwurf von Avora Apps</span><span class="en">Non-binding draft by Avora Apps</span><a href="https://avoraapps.com/impressum.html">Impressum</a><a href="https://avoraapps.com/privacy.html"><span class="de">Datenschutz</span><span class="en">Privacy</span></a></span>
 </footer>
 <nav class="book-bar">
-  <a href="termin.html"><span class="de">Termin buchen</span><span class="en">Book appointment</span></a>
+  <a href="termin.html"><span class="de">Platz reservieren</span><span class="en">Reserve a chair</span></a>
   <a href="https://www.google.com/maps/search/?api=1&query=Top%20Style%20Am%20Schwalbenschwanz%2077%2C%2060431%20Frankfurt%20am%20Main" target="_blank" rel="noopener"><span class="de">Route</span><span class="en">Directions</span></a>
 </nav>
 <script>(function(){var d=document,m=matchMedia('(min-width:861px)'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;function seen(e){return e.isIntersecting}

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Fußpflege Salon Mirella – Fußpflege in Eschersheim</title>
-<link rel="preload" as="image" href="../img/massage_hero.jpg">
+<link rel="preload" as="image" media="(min-width:701px)" href="../img/fuss_hero.jpg"><link rel="preload" as="image" media="(max-width:700px)" href="../img/fuss_hero_tel.jpg">
 <style>
 :root { --bg:#F1EDE6; --bg2:#DDD8CE; --ink:#2F2E2A; --muted:color-mix(in srgb, #75736A 70%, #2F2E2A); --accent:#8A9479; --accent-d:color-mix(in srgb, #8A9479 85%, #000); --dark:#3B3128;
   --serif:"Cormorant Garamond", "Didot", "Bodoni 72", "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif; --sans:"Optima", "Candara", "Gill Sans", "Gill Sans MT", "Segoe UI", system-ui, sans-serif; --ease:cubic-bezier(.2,.7,.2,1); --pad:clamp(88px,12vw,168px); --wrap:min(1200px,90vw); }
@@ -47,7 +47,7 @@ h2 { font-size:clamp(2.2rem,1.6rem + 3vw,4rem); }
 .link-line { text-decoration:none; background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat; transition:background-size .4s var(--ease); padding-bottom:3px; }
 .link-line:hover { background-size:100% 1px; }
 .hero { position:relative; min-height:100svh; display:grid; align-items:end; color:#fff; overflow:hidden; padding:0 5vw 12vh; isolation:isolate; }
-.hero > img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:-2; animation:zoom 16s var(--ease) both; }
+.hero > img,.hero > picture > img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:-2; animation:zoom 16s var(--ease) both; }
 .hero::after { content:""; position:absolute; inset:0; z-index:-1;
   background:linear-gradient(to top, rgba(14,12,10,.82) 0%, rgba(14,12,10,.38) 42%, rgba(14,12,10,.12) 75%, rgba(14,12,10,.35) 100%),
              linear-gradient(to right, rgba(14,12,10,.45) 0%, transparent 60%); }
@@ -114,7 +114,7 @@ footer a { text-decoration:none; margin-left:24px; }
   .gallery figure { grid-column:auto!important; grid-row:auto!important; aspect-ratio:1; }
   .gallery figure:first-child { grid-column:1/-1!important; }
   .scroll { display:none; }
-  .hero > img { object-position:50% 50%; }
+  .hero > img, .hero > picture > img { object-position:92% 50%; }
   .hero h1 { font-size:min(2.9rem,16.3vw); }
   .trust i { display:none; }
   .gallery figure:nth-child(4) { grid-column:1/-1!important; aspect-ratio:4/3; }
@@ -193,7 +193,7 @@ figure>.zb{position:absolute;inset:0;z-index:2;width:100%;height:100%;padding:0;
 </header>
 
 <section class="hero" id="top">
-  <img src="../img/massage_hero.jpg" alt="" fetchpriority="high">
+  <picture><source media="(max-width:700px)" srcset="../img/fuss_hero_tel.jpg"><img src="../img/fuss_hero.jpg" alt="" fetchpriority="high"></picture>
   <div>
     <span class="kicker"><span class="de">Fußpflege</span><span class="en">Foot Care</span> · Eschersheim</span>
     <h1 data-w>Fußpflege Salon Mirella</h1>
@@ -216,7 +216,7 @@ figure>.zb{position:absolute;inset:0;z-index:2;width:100%;height:100%;padding:0;
     <div class="pillars"><div class="pillar reveal" data-d="1"><b><span class="de">Sorgfalt</span><span class="en">Care</span></b><span><span class="de">Schritt für Schritt</span><span class="en">Step by step</span></span></div><div class="pillar reveal" data-d="2"><b><span class="de">Ruhe</span><span class="en">Calm</span></b><span><span class="de">Zeit nur für Sie</span><span class="en">Time just for you</span></span></div><div class="pillar reveal" data-d="3"><b><span class="de">Wohlgefühl</span><span class="en">Comfort</span></b><span><span class="de">Für müde Füße</span><span class="en">For tired feet</span></span></div></div>
     <p class="note"><span class="de">Beispieltext – wir passen ihn an Ihren Betrieb an.</span><span class="en">Sample text – we will tailor it to your business.</span></p>
   </div>
-  <figure class="pic reveal" data-d="2"><img src="../img/massage_g3.jpg" alt="" loading="lazy" style="object-position:50% 50%"><figcaption><span class="de">Beispielbild</span><span class="en">Sample image</span></figcaption></figure>
+  <figure class="pic reveal" data-d="2"><img src="../img/fuss_g1.jpg" alt="" loading="lazy" style="object-position:45% 70%"><figcaption><span class="de">Beispielbild</span><span class="en">Sample image</span></figcaption></figure>
 </div></section>
 
 <section class="services" id="leistungen"><div class="wrap">
@@ -231,11 +231,11 @@ figure>.zb{position:absolute;inset:0;z-index:2;width:100%;height:100%;padding:0;
 <section class="works" id="arbeiten"><div class="wrap">
   <span class="kicker reveal">03 — <span class="de">Einblicke</span><span class="en">Impressions</span></span>
   <h2 data-w><span class="de">Atmosphäre &amp; Handwerk</span><span class="en">Atmosphere &amp; craft</span></h2>
-  <div class="gallery"><figure class="reveal" data-d="0"><img src="../img/nails_g2.jpg" alt="" loading="lazy" style="object-position:50% 50%"><figcaption><span class="de">Beispielbild</span><span class="en">Sample image</span></figcaption></figure><figure class="reveal" data-d="1"><img src="../img/massage_g1.jpg" alt="" loading="lazy" style="object-position:10% 40%"><figcaption><span class="de">Beispielbild</span><span class="en">Sample image</span></figcaption></figure><figure class="reveal" data-d="2"><img src="../img/massage_g2.jpg" alt="" loading="lazy" style="object-position:14% 40%"><figcaption><span class="de">Beispielbild</span><span class="en">Sample image</span></figcaption></figure><figure class="reveal" data-d="0"><img src="../img/kosmetik_g2.jpg" alt="" loading="lazy" style="object-position:50% 50%"><figcaption><span class="de">Beispielbild</span><span class="en">Sample image</span></figcaption></figure></div>
+  <div class="gallery"><figure class="reveal" data-d="0"><img src="../img/fuss_g3.jpg" alt="" loading="lazy" style="object-position:55% 60%"><figcaption><span class="de">Beispielbild</span><span class="en">Sample image</span></figcaption></figure><figure class="reveal" data-d="1"><img src="../img/fuss_g2.jpg" alt="" loading="lazy" style="object-position:55% 25%"><figcaption><span class="de">Beispielbild</span><span class="en">Sample image</span></figcaption></figure><figure class="reveal" data-d="2"><img src="../img/fuss_g4.jpg" alt="" loading="lazy" style="object-position:50% 50%"><figcaption><span class="de">Beispielbild</span><span class="en">Sample image</span></figcaption></figure><figure class="reveal" data-d="0"><img src="../img/nails_g4.jpg" alt="" loading="lazy" style="object-position:50% 12%"><figcaption><span class="de">Beispielbild</span><span class="en">Sample image</span></figcaption></figure></div>
 </div></section>
 
 <section class="band">
-  <img src="../img/massage_hero3.jpg" alt="" loading="lazy">
+  <img src="../img/fuss_hero2.jpg" alt="" loading="lazy">
   <div class="wrap">
     <span class="kicker">04 — <span class="de">Termin</span><span class="en">Appointment</span></span>
     <h2 data-w><span class="de">Ihr Termin wartet.</span><span class="en">Your appointment awaits.</span></h2>
