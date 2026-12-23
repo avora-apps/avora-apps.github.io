@@ -360,7 +360,53 @@
     $("#main").innerHTML = hero + apps + tools + studio + about + contact;
     fillPulse();
     story();
+    stage3d();
     updateHeader();
+  }
+
+  /* ---------- Giriş sahnesi 3D (three.js): sayfa yüklendikten sonra gelir; WebGL yoksa düz telefonlar kalır ---------- */
+  // Halkadaki sıra: ortadaki telefon ve sağından başlayarak diğerleri; ilk yedisi düz sahnedekiyle aynı yerde.
+  const RING = ["1839cam", "halalfoodradar", "skinblush", "lighto", "kitescan", "tefter", "ovelo", "examencivique", "platesure", "pawlyn", "radarpilot", "okloop"];
+  let scene3d = null, showApp = null;
+  async function stage3d() {
+    if (document.readyState !== "complete") await new Promise((ok) => window.addEventListener("load", ok, { once: true }));
+    const force = /[?&]3d=force/.test(location.search), net = navigator.connection;
+    if (scene3d === false || !window.WebGL2RenderingContext || !window.ResizeObserver || (net && net.saveData)) return;
+    const el = $(".stage"), ring = [...RING, ...APPS.map((a) => a.id).filter((id) => !RING.includes(id))].map((id) => APPS.find((a) => a.id === id)).filter(Boolean);
+    const at = (a, n) => ring[(ring.indexOf(a) + n + ring.length) % ring.length];
+    const flat = () => { scene3d = false; $(".stage").classList.remove("is-3d"); $$(".stage3d, .stage .now").forEach((n) => n.remove()); };
+    try {
+      if (!scene3d) scene3d = (async () => {
+        await new Promise((ok) => (window.requestIdleCallback ? requestIdleCallback(ok, { timeout: 1500 }) : setTimeout(ok, 200)));
+        const { create } = await import("./hero3d.js?v=a63d0b91");
+        const s = await create({
+          force, small: Math.min(screen.width, screen.height) < 700, reduced: matchMedia("(prefers-reduced-motion: reduce)").matches,
+          onFront: (app) => showApp && showApp(app.id),
+          onOpen: () => $(".stage .now a").click()
+        });
+        s.onLost(flat);
+        return s;
+      })();
+      const scene = await scene3d;
+      if (!scene || !el.isConnected) return;
+      const now = document.createElement("div");
+      now.className = "now";
+      now.innerHTML = `<button type="button">${svg('<path d="M14.5 5.5L8 12l6.5 6.5"/>', 2.2)}</button><a href="#apps"></a><button type="button">${svg('<path d="M9.5 5.5L16 12l-6.5 6.5"/>', 2.2)}</button>`;
+      const [prev, link, next] = now.children;
+      prev.addEventListener("click", () => scene.go(-1));
+      next.addEventListener("click", () => scene.go(1));
+      showApp = (id) => {
+        const a = ring.find((x) => x.id === id);
+        link.href = `#${a.id}`;
+        link.innerHTML = `<strong><bdi>${esc(a.name)}</bdi></strong><span dir="auto">${esc(t(`apps.${a.id}.category`))}</span>`;
+        prev.setAttribute("aria-label", at(a, -1).name);
+        next.setAttribute("aria-label", at(a, 1).name);
+      };
+      el.append(now);
+      await scene.attach(el, ring.map((a) => ({ id: a.id, name: a.name, tile: a.tile, on: a.on, icon: a.icon, src: screenFor(a), island: !!screenFor(a) && a.island !== false })));
+      el.classList.add("is-3d");
+      if (force) window.__scene = scene;
+    } catch (e) { flat(); }
   }
 
   /* ---------- Hikâyemiz filmi: görününce oynar, yazılar ziyaretçinin dilinde ---------- */
