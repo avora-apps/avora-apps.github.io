@@ -65,4 +65,16 @@ function setLang(l){lang=l;document.documentElement.dataset.lang=l;document.docu
 document.querySelectorAll('.lang button').forEach(function(b){b.onclick=function(){setLang(b.dataset.set)}});
 function show(d){$('form').hidden=d;$('done').hidden=!d;scrollTo(0,0);if(d)$('done').focus({preventScroll:true})}
 $('go').onclick=function(){draw();show(true)};$('ag').onclick=function(){S={};$('nt').value='';draw();show(false)};
-var sv=null;try{sv=localStorage.getItem('lang')}catch(e){}setLang(sv=='en'?'en':'de')})();</script></body></html>
+var q=new URLSearchParams(location.search).get('s');if(q!==null&&D.services[q])S.s=+q;
+var sv=null;try{sv=localStorage.getItem('lang')}catch(e){}setLang(sv=='en'?'en':'de')})();</script><script>(function(){var n=navigator,d=document,L=location,K='avora.own';
+try{if(L.hash=='#ben'){localStorage.setItem(K,'1');history.replaceState(null,'',L.pathname+L.search)}if(localStorage.getItem(K))return}catch(e){}
+if(L.hostname!='avoraapps.com'||n.webdriver||n.doNotTrack=='1'||n.globalPrivacyControl||!n.sendBeacon)return;
+var v={s:'style-me-by-fadi',b:1,i:(Math.random().toString(36)+Math.random().toString(36)).replace(/0\./g,'').slice(0,16),t:0,d:0,n:0,a:0,w:0},seen={},old='';
+function on(){return d.visibilityState=='visible'}
+function send(){var s=JSON.stringify(v);if(v.t&&s!=old){old=s;n.sendBeacon('https://vorschau.calora-api.workers.dev/v',s)}}
+function depth(){v.d=Math.max(v.d,Math.min(100,Math.round((scrollY+innerHeight)/d.documentElement.scrollHeight*100)))}
+setInterval(function(){if(on()){v.t++;if(v.t==2||v.t==20||v.t%60==0)send()}},1000);
+addEventListener('scroll',depth,{passive:true});
+d.addEventListener('visibilitychange',function(){if(!on())send()});addEventListener('pagehide',send);
+d.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-svc] button,a[href*="wa.me/"],#go');if(!b)return;
+if(b.id=='go')v.a=1;else if(b.tagName=='A')v.w=1;else return setTimeout(function(){var o=d.querySelector('[data-svc] .on');if(o&&!seen[o.dataset.i]){seen[o.dataset.i]=1;v.n++}},0);send()},true)})()</script></body></html>

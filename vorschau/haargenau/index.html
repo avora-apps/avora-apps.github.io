@@ -75,15 +75,7 @@ h2 { font-size:clamp(2.2rem,1.6rem + 3vw,4rem); }
 .services { background:var(--bg2); }
 .services .head { display:flex; justify-content:space-between; align-items:end; gap:32px; flex-wrap:wrap; margin-bottom:72px; }
 .services .head p { max-width:42ch; color:var(--muted); margin:0; }
-.menus { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr)); gap:64px 96px; }
-.menu h3 { font-size:clamp(1.5rem,1.2rem + 1vw,2rem); margin-bottom:22px; }
-.menu ul { list-style:none; margin:0; padding:0; }
-.menu li { display:flex; align-items:baseline; gap:16px; padding:20px 0; border-bottom:1px solid rgba(0,0,0,.09); }
-.menu li::after { content:""; order:1; flex:1; border-bottom:1px dotted rgba(0,0,0,.25); transform:translateY(-5px); }
-.mn { order:0; } .mn small { display:block; font-size:.82rem; color:var(--muted); margin-top:3px; }
-.mp { order:2; font:italic 400 1.05rem/1 var(--serif); color:var(--accent-d); white-space:nowrap; }
 .note { margin-top:48px; font-size:.82rem; color:var(--muted); letter-spacing:.03em; }
-.center { text-align:center; margin-top:56px; }
 .gallery { display:grid; grid-template-columns:repeat(12,1fr); grid-auto-rows:clamp(110px,13vw,190px); gap:clamp(8px,1.4vw,18px); margin-top:64px; }
 .gallery figure { margin:0; overflow:hidden; position:relative; }
 .gallery img { width:100%; height:100%; object-fit:cover; transition:transform 1.4s var(--ease); }
@@ -121,7 +113,6 @@ footer a { text-decoration:none; margin-left:24px; }
   .gallery { grid-template-columns:1fr 1fr; grid-auto-rows:44vw; }
   .gallery figure { grid-column:auto!important; grid-row:auto!important; }
   .gallery figure:first-child { grid-column:1/-1!important; grid-row:span 2!important; }
-  .menu li::after { display:none; } .menu li { justify-content:space-between; }
   .scroll { display:none; }
   .hero > img { object-position:42% 50%; }
   .hero h1 { font-size:min(2.9rem,16.3vw); }
@@ -132,7 +123,36 @@ footer a { text-decoration:none; margin-left:24px; }
   .book-bar a + a { background:var(--accent-d); }
   footer { padding-bottom:110px; }
 }
+.wd{display:inline-block;max-width:100%;opacity:0;transform:translateY(.45em);transition:opacity .8s var(--ez) calc(var(--w)*.08s),transform .8s var(--ez) calc(var(--w)*.08s),filter .8s var(--ez) calc(var(--w)*.08s),clip-path .8s var(--ez) calc(var(--w)*.08s)}
+.wgo .wd{opacity:1;transform:none;filter:none;clip-path:inset(-.3em -.2em -.4em -.2em)}:root{--ez:cubic-bezier(.2,.7,.2,1)}
+[data-svc] button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+
+html{overflow-anchor:none}.pick{position:relative}
+.pick h3{font:500 .72rem/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin:44px 0 10px}.pick h3:first-child{margin-top:0}
+.svc{border-bottom:1px solid color-mix(in srgb,var(--ink) 14%,transparent)}
+.svc>button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:16px;background:none;border:0;padding:20px 0;min-height:64px;text-align:left;color:color-mix(in srgb,var(--ink) 74%,transparent);font:300 clamp(1.55rem,1.2rem + 1.3vw,2.3rem)/1.15 var(--serif);transition:color .2s,padding .4s var(--ez),box-shadow .4s}
+.svc>button::after{content:"+";font:300 1.5rem/1 var(--sans);color:var(--accent-d);flex:none}
+.svc>button:hover,.svc.on>button{color:var(--ink)}
+.svc>button:focus-visible,.btn:focus-visible{outline:2px solid var(--accent-d);outline-offset:4px}
+.pn figure{margin:0;position:relative;overflow:hidden;aspect-ratio:1;background:var(--bg)}.pn img{width:100%;height:100%;object-fit:cover}
+.pn figcaption{position:absolute;left:14px;bottom:14px;font:500 10px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:#fff;background:rgba(0,0,0,.45);padding:6px 9px}
+.tx{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 20px;padding:20px 0 28px}.tx p{margin:0}.tx i{font:italic 400 1.05rem/1 var(--serif);color:var(--accent-d)}
+.tx .btn{width:100%;justify-content:center;margin-top:12px}
+@media (min-width:861px){
+.js .pick{width:46%;min-height:calc(var(--wrap)*.44*.98 + 150px)}
+.js .svc.on>button{padding-left:22px;box-shadow:inset 2px 0 var(--accent)}
+.js .svc>button::after{content:"→";font-size:1.2rem;opacity:0;transition:opacity .2s}.js .svc.on>button::after{opacity:1}
+.js .pn{position:absolute;top:0;left:calc(100%/.46*.56);width:calc(100%/.46*.44);opacity:0;visibility:hidden;transition:opacity .55s var(--ez),visibility 0s .55s}
+.js .pn .tx{opacity:0;transition:none}.js .on>.pn .tx{opacity:1;transition:opacity .4s .1s}
+.js .pn figure{aspect-ratio:1/.98}.js .pn img{transform:scale(1.06);transition:transform 1.2s var(--ez)}
+.js .on>.pn{opacity:1;visibility:visible;transition:opacity .55s var(--ez);z-index:1}.js .on>.pn img{transform:none}
+}
+@media (max-width:860px){
+.js .svc.on>button::after{content:"–"}
+.js .pn{height:0;overflow:hidden;visibility:hidden}.js .on>.pn{height:auto;visibility:visible}
+}
 </style>
+<script>document.documentElement.className='js'</script>
 <noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
 </head>
 <body>
@@ -158,7 +178,7 @@ footer a { text-decoration:none; margin-left:24px; }
   <img src="../img/combo_hero.jpg" alt="" fetchpriority="high">
   <div>
     <span class="kicker"><span class="de">Friseur &amp; Nagelstudio</span><span class="en">Hair &amp; Nails</span> · Ginnheim</span>
-    <h1>Haargenau</h1>
+    <h1 data-w>Haargenau</h1>
     <p class="claim"><span class="de">Haare und Nägel. Ein Termin.</span><span class="en">Hair and nails. One visit.</span></p>
     <p class="sub">Ginnheimer Landstraße 173, 60431 Frankfurt am Main</p>
     <div class="actions">
@@ -183,25 +203,24 @@ footer a { text-decoration:none; margin-left:24px; }
 
 <section class="services" id="leistungen"><div class="wrap">
   <div class="head">
-    <div><span class="kicker reveal">02 — <span class="de">Leistungen</span><span class="en">Services</span></span><h2 class="reveal" data-d="1"><span class="de">Was wir für Sie tun</span><span class="en">What we do for you</span></h2></div>
+    <div><span class="kicker reveal">02 — <span class="de">Leistungen</span><span class="en">Services</span></span><h2 data-w><span class="de">Was wir für Sie tun</span><span class="en">What we do for you</span></h2></div>
     <p class="reveal" data-d="2"><span class="de">Ein Überblick über unser Angebot. Gerne beraten wir Sie persönlich.</span><span class="en">An overview of what we offer. We are happy to advise you in person.</span></p>
   </div>
-  <div class="menus"><div class="menu reveal"><h3><span class="de">Haare</span><span class="en">Hair</span></h3><ul><li><span class="mn"><span class="de">Damenhaarschnitt</span><span class="en">Women&#x27;s cut</span><small><span class="de">Waschen, Schneiden, Föhnen</span><span class="en">Wash, cut &amp; blow-dry</span></small></span><span class="mp"><span class="de">auf Anfrage</span><span class="en">on request</span></span></li><li><span class="mn"><span class="de">Herrenhaarschnitt</span><span class="en">Men&#x27;s cut</span><small><span class="de">Klassisch oder modern</span><span class="en">Classic or modern</span></small></span><span class="mp"><span class="de">auf Anfrage</span><span class="en">on request</span></span></li><li><span class="mn"><span class="de">Coloration</span><span class="en">Colour</span><small><span class="de">Ansatz oder komplett</span><span class="en">Roots or full colour</span></small></span><span class="mp"><span class="de">auf Anfrage</span><span class="en">on request</span></span></li></ul></div><div class="menu reveal"><h3><span class="de">Nägel</span><span class="en">Nails</span></h3><ul><li><span class="mn"><span class="de">Maniküre</span><span class="en">Manicure</span><small><span class="de">Pflege, Form &amp; Lack</span><span class="en">Care, shape &amp; polish</span></small></span><span class="mp"><span class="de">auf Anfrage</span><span class="en">on request</span></span></li><li><span class="mn"><span class="de">Gel-Lack / Shellac</span><span class="en">Gel polish</span><small><span class="de">Glanz für Wochen</span><span class="en">Shine for weeks</span></small></span><span class="mp"><span class="de">auf Anfrage</span><span class="en">on request</span></span></li><li><span class="mn"><span class="de">Gel-Modellage</span><span class="en">Gel extensions</span><small><span class="de">Neu &amp; Auffüllen</span><span class="en">New set &amp; refill</span></small></span><span class="mp"><span class="de">auf Anfrage</span><span class="en">on request</span></span></li></ul></div></div>
+  <div class="pick" data-svc="acc"><h3><span class="de">Haare</span><span class="en">Hair</span></h3><div class="svc on" data-i="0"><button type="button" class=" on" data-i="0" aria-expanded="true" aria-controls="p0"><span><span class="de">Damenhaarschnitt</span><span class="en">Women&#x27;s cut</span></span></button><div class="pn" id="p0"><div><figure><img src="../img/s/friseur_model2.jpg" alt="" loading="lazy" style="object-position:50% 22%"><figcaption><span class="de">Beispielbild</span><span class="en">Sample image</span></figcaption></figure><div class="tx"><p><span class="de">Waschen, Schneiden, Föhnen</span><span class="en">Wash, cut &amp; blow-dry</span></p><i><span class="de">auf Anfrage</span><span class="en">on request</span></i><a class="btn solid" href="termin.html?s=0"><span class="de">Diese Leistung anfragen</span><span class="en">Request this service</span></a></div></div></div></div><div class="svc" data-i="1"><button type="button" class="" data-i="1" aria-expanded="false" aria-controls="p1"><span><span class="de">Herrenhaarschnitt</span><span class="en">Men&#x27;s cut</span></span></button><div class="pn" id="p1"><div><figure><img src="../img/s/s_men1.jpg" alt="" loading="lazy" style="object-position:50% 38%"><figcaption><span class="de">Beispielbild</span><span class="en">Sample image</span></figcaption></figure><div class="tx"><p><span class="de">Klassisch oder modern</span><span class="en">Classic or modern</span></p><i><span class="de">auf Anfrage</span><span class="en">on request</span></i><a class="btn solid" href="termin.html?s=1"><span class="de">Diese Leistung anfragen</span><span class="en">Request this service</span></a></div></div></div></div><div class="svc" data-i="2"><button type="button" class="" data-i="2" aria-expanded="false" aria-controls="p2"><span><span class="de">Coloration</span><span class="en">Colour</span></span></button><div class="pn" id="p2"><div><figure><img src="../img/s/s_color1.jpg" alt="" loading="lazy" style="object-position:50% 55%"><figcaption><span class="de">Beispielbild</span><span class="en">Sample image</span></figcaption></figure><div class="tx"><p><span class="de">Ansatz oder komplett</span><span class="en">Roots or full colour</span></p><i><span class="de">auf Anfrage</span><span class="en">on request</span></i><a class="btn solid" href="termin.html?s=2"><span class="de">Diese Leistung anfragen</span><span class="en">Request this service</span></a></div></div></div></div><h3><span class="de">Nägel</span><span class="en">Nails</span></h3><div class="svc" data-i="3"><button type="button" class="" data-i="3" aria-expanded="false" aria-controls="p3"><span><span class="de">Maniküre</span><span class="en">Manicure</span></span></button><div class="pn" id="p3"><div><figure><img src="../img/s/nails_g4.jpg" alt="" loading="lazy" style="object-position:50% 22%"><figcaption><span class="de">Beispielbild</span><span class="en">Sample image</span></figcaption></figure><div class="tx"><p><span class="de">Pflege, Form &amp; Lack</span><span class="en">Care, shape &amp; polish</span></p><i><span class="de">auf Anfrage</span><span class="en">on request</span></i><a class="btn solid" href="termin.html?s=3"><span class="de">Diese Leistung anfragen</span><span class="en">Request this service</span></a></div></div></div></div><div class="svc" data-i="4"><button type="button" class="" data-i="4" aria-expanded="false" aria-controls="p4"><span><span class="de">Gel-Lack / Shellac</span><span class="en">Gel polish</span></span></button><div class="pn" id="p4"><div><figure><img src="../img/s/nails_g1.jpg" alt="" loading="lazy" style="object-position:50% 22%"><figcaption><span class="de">Beispielbild</span><span class="en">Sample image</span></figcaption></figure><div class="tx"><p><span class="de">Glanz für Wochen</span><span class="en">Shine for weeks</span></p><i><span class="de">auf Anfrage</span><span class="en">on request</span></i><a class="btn solid" href="termin.html?s=4"><span class="de">Diese Leistung anfragen</span><span class="en">Request this service</span></a></div></div></div></div><div class="svc" data-i="5"><button type="button" class="" data-i="5" aria-expanded="false" aria-controls="p5"><span><span class="de">Gel-Modellage</span><span class="en">Gel extensions</span></span></button><div class="pn" id="p5"><div><figure><img src="../img/s/nails_g2.jpg" alt="" loading="lazy" style="object-position:50% 22%"><figcaption><span class="de">Beispielbild</span><span class="en">Sample image</span></figcaption></figure><div class="tx"><p><span class="de">Neu &amp; Auffüllen</span><span class="en">New set &amp; refill</span></p><i><span class="de">auf Anfrage</span><span class="en">on request</span></i><a class="btn solid" href="termin.html?s=5"><span class="de">Diese Leistung anfragen</span><span class="en">Request this service</span></a></div></div></div></div></div>
   <p class="note"><span class="de">Beispielinhalte – Leistungen und Preise tragen wir gemeinsam mit Ihnen ein.</span><span class="en">Sample content – services and prices will be filled in together with you.</span></p>
-  <div class="center"><a class="btn" href="termin.html"><span class="de">Termin buchen</span><span class="en">Book appointment</span></a></div>
 </div></section>
 
 <section class="works" id="arbeiten"><div class="wrap">
   <span class="kicker reveal">03 — <span class="de">Einblicke</span><span class="en">Impressions</span></span>
-  <h2 class="reveal" data-d="1"><span class="de">Atmosphäre &amp; Handwerk</span><span class="en">Atmosphere &amp; craft</span></h2>
-  <div class="gallery"><figure class="reveal" data-d="0"><img src="../img/nails_g2.jpg" alt="" loading="lazy"><figcaption><span class="de">Beispielbild</span><span class="en">Sample image</span></figcaption></figure><figure class="reveal" data-d="1"><img src="../img/friseur_g2.jpg" alt="" loading="lazy"><figcaption><span class="de">Beispielbild</span><span class="en">Sample image</span></figcaption></figure><figure class="reveal" data-d="2"><img src="../img/nails_g4.jpg" alt="" loading="lazy"><figcaption><span class="de">Beispielbild</span><span class="en">Sample image</span></figcaption></figure><figure class="reveal" data-d="0"><img src="../img/friseur_model7.jpg" alt="" loading="lazy"><figcaption><span class="de">Beispielbild</span><span class="en">Sample image</span></figcaption></figure></div>
+  <h2 data-w><span class="de">Atmosphäre &amp; Handwerk</span><span class="en">Atmosphere &amp; craft</span></h2>
+  <div class="gallery"><figure class="reveal" data-d="0"><img src="../img/nails_g3.jpg" alt="" loading="lazy"><figcaption><span class="de">Beispielbild</span><span class="en">Sample image</span></figcaption></figure><figure class="reveal" data-d="1"><img src="../img/friseur_g2.jpg" alt="" loading="lazy"><figcaption><span class="de">Beispielbild</span><span class="en">Sample image</span></figcaption></figure><figure class="reveal" data-d="2"><img src="../img/friseur_model7.jpg" alt="" loading="lazy"><figcaption><span class="de">Beispielbild</span><span class="en">Sample image</span></figcaption></figure><figure class="reveal" data-d="0"><img src="../img/friseur_model4.jpg" alt="" loading="lazy"><figcaption><span class="de">Beispielbild</span><span class="en">Sample image</span></figcaption></figure></div>
 </div></section>
 
 <section class="band">
   <img src="../img/friseur_hero6.jpg" alt="" loading="lazy">
   <div class="wrap">
     <span class="kicker">04 — <span class="de">Termin</span><span class="en">Appointment</span></span>
-    <h2><span class="de">Ihr Termin wartet.</span><span class="en">Your appointment awaits.</span></h2>
+    <h2 data-w><span class="de">Ihr Termin wartet.</span><span class="en">Your appointment awaits.</span></h2>
     <p><span class="de">Rufen Sie uns an oder kommen Sie vorbei – wir nehmen uns Zeit für Sie.</span><span class="en">Give us a call or drop by – we will take our time for you.</span></p>
     <div class="actions">
       <a class="btn solid" href="tel:+4969523239"><span class="de">Jetzt anrufen</span><span class="en">Call now</span></a>
@@ -212,7 +231,7 @@ footer a { text-decoration:none; margin-left:24px; }
 
 <section class="visit" id="besuch"><div class="wrap">
   <span class="kicker reveal">05 — <span class="de">Besuch</span><span class="en">Visit</span></span>
-  <h2 class="reveal" data-d="1"><span class="de">Wir freuen uns auf Sie.</span><span class="en">We look forward to seeing you.</span></h2>
+  <h2 data-w><span class="de">Wir freuen uns auf Sie.</span><span class="en">We look forward to seeing you.</span></h2>
   <div class="grid">
     <div class="reveal">
       <h3><span class="de">Adresse &amp; Kontakt</span><span class="en">Address &amp; contact</span></h3>
@@ -240,6 +259,21 @@ a.addEventListener('click',function(e){e.preventDefault();a.textContent='Tel. '+
   <a href="termin.html"><span class="de">Termin buchen</span><span class="en">Book appointment</span></a>
   <a href="https://www.google.com/maps/search/?api=1&query=Haargenau%20Ginnheimer%20Landstra%C3%9Fe%20173%2C%2060431%20Frankfurt%20am%20Main" target="_blank" rel="noopener"><span class="de">Route</span><span class="en">Directions</span></a>
 </nav>
+<script>(function(){var d=document,m=matchMedia('(min-width:861px)'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;function seen(e){return e.isIntersecting}
+d.querySelectorAll('[data-w]').forEach(function(el){var ps=el.querySelectorAll('.de,.en');(ps.length?ps:[el]).forEach(function(p){
+var ws=p.textContent.trim().split(/\s+/);p.textContent='';ws.forEach(function(w,i){var s=d.createElement('span');s.className='wd';s.style.setProperty('--w',i);s.textContent=w;if(i)p.append(' ');p.append(s)})});
+if(!window.IntersectionObserver)return el.classList.add('wgo');
+new IntersectionObserver(function(x,o){if(x.some(seen)){el.classList.add('wgo');o.disconnect()}},{threshold:.15}).observe(el)});
+d.querySelectorAll('[data-svc]').forEach(function(r){var bs=[].slice.call(r.querySelectorAll('button[data-i]')),row=r.querySelector('[data-row]'),acc=r.dataset.svc=='acc',cur=0;
+function go(i){cur=i;r.querySelectorAll('[data-i]').forEach(function(x){var on=+x.dataset.i===i;x.classList.toggle('on',on);if(x.tagName=='BUTTON')x.setAttribute('aria-expanded',on)});
+if(row&&i>=0&&row.scrollWidth>row.clientWidth)row.scrollTo({left:bs[i].offsetLeft-(row.clientWidth-bs[i].offsetWidth)/2,behavior:calm?'auto':'smooth'})}
+bs.forEach(function(b,i){b.onclick=function(){var slim=acc&&!m.matches,y=b.getBoundingClientRect().top;go(slim&&cur===i?-1:i);if(!slim)return;
+scrollBy({top:b.getBoundingClientRect().top-y,behavior:'instant'});var p=b.nextElementSibling;
+if(cur===i&&!calm&&p.animate)p.animate([{height:0},{height:p.offsetHeight+'px'}],{duration:450,easing:'cubic-bezier(.2,.7,.2,1)'});if(cur===i&&y>innerHeight*.4)scrollBy({top:y-120,behavior:calm?'instant':'smooth'})};
+b.onkeydown=function(e){var k={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];if(!k||acc&&!m.matches)return;e.preventDefault();k=(i+k+bs.length)%bs.length;bs[k].focus({preventScroll:true});go(k)}});
+r.querySelectorAll('[data-step]').forEach(function(b){b.onclick=function(){go((cur+ +b.dataset.step+bs.length)%bs.length)}});
+if(acc)m.addEventListener&&m.addEventListener('change',function(){if(m.matches&&cur<0)go(0)});
+if(window.IntersectionObserver)new IntersectionObserver(function(x,o){if(x.some(seen)){o.disconnect();r.querySelectorAll('img').forEach(function(p){p.loading='eager'})}},{rootMargin:'900px'}).observe(r)})})();</script>
 <script>
 (function(){
   var nav=document.getElementById('nav');
@@ -254,5 +288,16 @@ a.addEventListener('click',function(e){e.preventDefault();a.textContent='Tel. '+
   if(saved)setLang(saved);
 })();
 </script>
-</body>
+<script>(function(){var n=navigator,d=document,L=location,K='avora.own';
+try{if(L.hash=='#ben'){localStorage.setItem(K,'1');history.replaceState(null,'',L.pathname+L.search)}if(localStorage.getItem(K))return}catch(e){}
+if(L.hostname!='avoraapps.com'||n.webdriver||n.doNotTrack=='1'||n.globalPrivacyControl||!n.sendBeacon)return;
+var v={s:'haargenau',b:0,i:(Math.random().toString(36)+Math.random().toString(36)).replace(/0\./g,'').slice(0,16),t:0,d:0,n:0,a:0,w:0},seen={},old='';
+function on(){return d.visibilityState=='visible'}
+function send(){var s=JSON.stringify(v);if(v.t&&s!=old){old=s;n.sendBeacon('https://vorschau.calora-api.workers.dev/v',s)}}
+function depth(){v.d=Math.max(v.d,Math.min(100,Math.round((scrollY+innerHeight)/d.documentElement.scrollHeight*100)))}
+setInterval(function(){if(on()){v.t++;if(v.t==2||v.t==20||v.t%60==0)send()}},1000);
+addEventListener('scroll',depth,{passive:true});
+d.addEventListener('visibilitychange',function(){if(!on())send()});addEventListener('pagehide',send);
+d.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-svc] button,a[href*="wa.me/"],#go');if(!b)return;
+if(b.id=='go')v.a=1;else if(b.tagName=='A')v.w=1;else return setTimeout(function(){var o=d.querySelector('[data-svc] .on');if(o&&!seen[o.dataset.i]){seen[o.dataset.i]=1;v.n++}},0);send()},true)})()</script></body>
 </html>
