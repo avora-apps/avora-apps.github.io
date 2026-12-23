@@ -76,5 +76,5 @@ function depth(){v.d=Math.max(v.d,Math.min(100,Math.round((scrollY+innerHeight)/
 setInterval(function(){if(on()){v.t++;if(v.t==2||v.t==20||v.t%60==0)send()}},1000);
 addEventListener('scroll',depth,{passive:true});
 d.addEventListener('visibilitychange',function(){if(!on())send()});addEventListener('pagehide',send);
-d.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-svc] button,a[href*="wa.me/"],#go');if(!b)return;
+d.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-svc] button:not(.zb),a[href*="wa.me/"],#go');if(!b)return;
 if(b.id=='go')v.a=1;else if(b.tagName=='A')v.w=1;else return setTimeout(function(){var o=d.querySelector('[data-svc] .on');if(o&&!seen[o.dataset.i]){seen[o.dataset.i]=1;v.n++}},0);send()},true)})()</script></body></html>
