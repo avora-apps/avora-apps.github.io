@@ -148,5 +148,44 @@
         "url": "https://www.ciol.com/news/openai-pauses-eim1-after-ai-agents-pursue-unassigned-goals-12933588"
       }
     ]
+  },
+  {
+    "slug": "spacex-starship-first-double-catch",
+    "date": "2026-12-24",
+    "time": "16:20",
+    "tag": "Space",
+    "title": "SpaceX catches both Starship stages on one flight for the first time",
+    "dek": "On Flight 16, SpaceX says it recovered the booster and the ship with its launch tower in the same mission, a first for an orbital rocket system.",
+    "image": "",
+    "image_alt": "",
+    "image_note": "",
+    "body": "<p>SpaceX says it has, for the first time, brought back both parts of its Starship rocket system in one mission. On Flight 16 from Starbase in Texas, the giant Super Heavy booster and the Starship upper stage were each caught by the launch tower's mechanical arms.</p>\n<h2>What happened</h2>\n<p>According to reports from Spaceflight Now, SpaceQ and others, the booster, a third-generation \"V3\" design, returned about six and a half minutes after liftoff on Monday, 21 December. It was the first time a V3 booster was caught by the tower. The upper stage, Ship 43, stayed in orbit for roughly a day and came back to Starbase on Tuesday, 22 December, where it was caught as well. Coverage differs on the exact number of orbits and the planned length of the coast, so we leave those details out.</p>\n<p>SpaceX described the flight as the first full recovery of an orbital launch system. Elon Musk wrote on X that full reusability is the key breakthrough for becoming a multiplanet species.</p>\n<h2>Why catching matters</h2>\n<p>Most rockets throw away their first stage or land it on legs or a ship at sea. SpaceX wants Starship to land right back at the launch site, held by the tower, so it can be inspected, refuelled and flown again quickly. Catching the booster has been done before, but reports note that the most recent successful catch came on Flight 8 in March 2025, and an attempt on Flight 15 in November lost the booster in the Gulf of Mexico. This time both stages worked on the same flight.</p>\n<ul>\n<li><strong>Booster:</strong> caught by the tower shortly after launch.</li>\n<li><strong>Ship:</strong> caught after orbiting Earth and re-entering the atmosphere.</li>\n</ul>\n<h2>What we don't know yet</h2>\n<ul>\n<li>How much damage each stage took, and how quickly they can fly again. Reports say SpaceX still has to show that the ship's heat shield can be reused quickly after re-entry.</li>\n<li>Whether these exact vehicles will be reflown, and when the next flight will be.</li>\n<li>Whether the catches can be repeated reliably, flight after flight.</li>\n</ul>\n<p>One successful double catch is a milestone, not yet proof of routine reuse. The real test is how soon the same hardware flies again.</p>",
+    "sources": [
+      {
+        "title": "SpaceX completes historic 'double catch'",
+        "publisher": "ABC News",
+        "url": "https://abcnews.com/US/spacex-completes-historic-double-catch/story?id=139128890"
+      },
+      {
+        "title": "SpaceX makes history with first-ever double catch of Starship and Super Heavy booster",
+        "publisher": "FOX Weather",
+        "url": "https://www.foxweather.com/earth-space/spacex-makes-history-first-ever-double-catch-starship-super-heavy-booster"
+      },
+      {
+        "title": "SpaceX scores its first double catch of Starship in Musk's drive for full rocket reusability",
+        "publisher": "Associated Press via ABC7",
+        "url": "https://abc7chicago.com/post/spacex-scores-first-double-catch-starship-elon-musks-drive-full-rocket-reusability/20188473/"
+      },
+      {
+        "title": "SpaceX catches first Version 3 Super Heavy booster on Starship Flight 16",
+        "publisher": "Spaceflight Now",
+        "url": "https://spaceflightnow.com/2026/12/20/live-coverage-spacex-attempts-full-rocket-recovery-with-starship-flight-16/"
+      },
+      {
+        "title": "SpaceX catches both Starship stages on one flight for the first time",
+        "publisher": "The Next Web",
+        "url": "https://thenextweb.com/news/starship-double-catch-flight-16-full-recovery"
+      }
+    ]
   }
 ]
