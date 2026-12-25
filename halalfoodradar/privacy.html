@@ -21,7 +21,7 @@
   <header><img class="logo" src="icon.png" alt=""><a href="./">Halal Food Radar</a></header>
 
   <h1>Privacy Policy</h1>
-  <p class="meta">Effective December 9, 2026</p>
+  <p class="meta">Effective December 25, 2026</p>
 
   <div class="card"><p><strong>In short:</strong> Halal Food Radar has no accounts and no analytics. The free version shows ads from Google AdMob; Premium has no ads. Your history, saved products and settings stay on your phone. Barcodes are looked up in the public Open Food Facts database. When you check a photo, it is sent to our server only to be analyzed by Anthropic's AI, and we do not store it. To delete your data, see <a href="#delete">section 12</a>.</p></div>
 
@@ -33,29 +33,33 @@
     <li>Your scan history and saved products, with their results and the photos you checked</li>
     <li>Your settings: the school of thought you chose, your allergies, language and appearance</li>
   </ul>
-  <p>The app also creates a random app identifier on your device. It is not linked to your name, email, phone number or advertising ID. It is sent only for the purposes described below: daily photo-check limits (sections 3 and 5), purchases (section 7) and rewarded ads (section 8).</p>
+  <p>The app also creates a random app identifier on your device. It is not linked to your name, email, phone number or advertising ID. It is sent only for the purposes described below: requests to our server, including daily photo-check limits (sections 2, 3, 5 and 6), purchases (section 7) and rewarded ads (section 8).</p>
 
   <h2>2. Barcode lookups and product search</h2>
   <p>When you scan or type a barcode, or search for a product by name, the app sends the barcode or your search words, and your language, directly to <strong>Open Food Facts</strong>, a free public food database run by the non-profit Open Food Facts association in France. The app also asks Open Food Facts for halal-labelled alternatives in the same product category, and checks your saved products there about once a day, so it can tell you if a recipe changed. Open Food Facts receives your IP address as part of the connection. No app identifier or other information about you is sent. See the <a href="https://world.openfoodfacts.org/privacy">Open Food Facts privacy policy</a>.</p>
 
+  <p><strong>Products Open Food Facts doesn't know.</strong> If Open Food Facts has no ingredient list for a barcode, the app asks our server whether another user has shared one. It sends the barcode, your language and your random app identifier. We don't store these lookups. The legal basis is providing the service you request (Art. 6(1)(b) GDPR).</p>
+  <p><strong>Sharing a product.</strong> After you photograph the ingredients of an unknown product, you can choose to share them with other users. The app then sends our server the barcode, the product name, the ingredient text and your language, but not the photo. We keep the shared entry for up to one year, and a copy for review for up to 180 days, both without your app identifier. Sharing is always optional. The legal basis is your consent (Art. 6(1)(a) GDPR).</p>
+
   <h2>3. Photo checks</h2>
   <p>When you photograph an ingredient list, a halal logo or a meal, the app sends our server:</p>
   <ul>
-    <li>The photo, resized to a smaller JPEG</li>
+    <li>The photo, or two photos of the same product, resized to a smaller JPEG</li>
+    <li>The barcode, if you photograph a product whose ingredients nobody has on record yet, so the check doesn't use up a free one. Our server looks that barcode up in Open Food Facts</li>
     <li>What kind of photo it is (ingredients, logo or meal)</li>
     <li>The school of thought you chose, so the result follows it</li>
     <li>Your app language, so the result comes back in your language</li>
     <li>Your random app identifier, for the daily limits in section 5</li>
   </ul>
   <p>Our server runs on <strong>Cloudflare</strong> and forwards the photo to our AI provider, <strong>Anthropic</strong> (Claude API), which reads it and returns the result. We do not store your photos on our servers: each photo is used only to produce your result and is then discarded. Anthropic processes this content to provide the service under its commercial terms, which do not allow it to use our customers' API inputs to train its models. The legal basis is providing the service you request (Art. 6(1)(b) GDPR).</p>
-  <p>Before your first photo check, the app shows this and asks for your permission. You can withdraw it at any time in <em>Settings → AI photo checks</em>; the app will then ask again before the next photo. Barcode checks never send anything to our server.</p>
+  <p>Before your first photo check, the app shows this and asks for your permission. You can withdraw it at any time in <em>Settings → AI photo checks</em>; the app will then ask again before the next photo. Barcode checks don't send photos. When a product is unknown, only the lookup described in section 2 goes to our server.</p>
   <p>Please photograph only the product, not people or personal documents.</p>
 
   <h2>4. Religious beliefs</h2>
   <p>Using a halal checker, or choosing a school of thought, may say something about your religious beliefs. We never ask for your religion and do not record it. Your chosen school stays on your phone and is sent only together with a photo check, as described in section 3. It is not stored by us, is not linked to your name or any account, and is never shared with advertisers. Where this counts as special category data, the legal basis is your explicit consent (Art. 9(2)(a) GDPR), which you give on the permission screen before your first photo check. You can withdraw it at any time in <em>Settings → AI photo checks</em>, or by choosing "Cautious" in Settings.</p>
 
   <h2>5. Usage limits and abuse prevention</h2>
-  <p>To enforce daily photo-check limits and prevent abuse, our server keeps small counters: how many checks were made today for each app identifier and for each IP address, how many extra checks an app identifier earned today by watching a rewarded ad (section 8), and how many reports were sent from an IP address today. These counters contain only the identifier or IP address and a number, and are deleted automatically after about 26 hours. Our hosting provider, <strong>Cloudflare</strong>, processes your IP address to deliver the service. The legal basis is our legitimate interest in a secure, fairly used service (Art. 6(1)(f) GDPR).</p>
+  <p>To enforce daily photo-check limits and prevent abuse, our server keeps small counters: how many checks were made today for each app identifier and for each IP address, how many extra checks an app identifier earned today by watching a rewarded ad (section 8), and how many reports and shared products were sent from an IP address today. These counters contain only the identifier or IP address and a number, and are deleted automatically after about 26 hours. Our hosting provider, <strong>Cloudflare</strong>, processes your IP address to deliver the service. The legal basis is our legitimate interest in a secure, fairly used service (Art. 6(1)(f) GDPR).</p>
 
   <h2>6. Reports of wrong results</h2>
   <p>If you use <em>Report a wrong result</em>, the app sends us the product's barcode and name, the result it showed, the ingredients it flagged, your language and the note you write. We keep reports for up to 180 days to fix mistakes, without your app identifier. Please don't write personal information in the note. The legal basis is our legitimate interest in giving correct results (Art. 6(1)(f) GDPR).</p>
@@ -73,6 +77,8 @@
     <li><strong>Camera and photo library:</strong> used only when you scan or pick a photo. We see only the photos you choose to check.</li>
     <li><strong>Ask the maker:</strong> opens your own email app with a draft. We don't see or send the email.</li>
     <li><strong>Add to Open Food Facts:</strong> opens the Open Food Facts website. What you add there is public and governed by their terms.</li>
+    <li><strong>Location (optional):</strong> only if you tap to use your location for prayer times. The app rounds it to about 1 km, keeps it on your phone and calculates the times there. To show the name of your city, the rounded position is looked up with your phone's own map service (Apple or Google). We don't receive it, and it isn't used for ads. You can choose a city by hand instead.</li>
+    <li><strong>Reminders:</strong> prayer reminders are scheduled on your phone. No push service is used.</li>
     <li><strong>Halal places:</strong> opens your maps app with a search for halal food. We don't receive your location.</li>
   </ul>
 
@@ -87,7 +93,7 @@
 
   <h2>11. Service providers</h2>
   <ul>
-    <li><strong>Cloudflare:</strong> hosting of our server and its short-lived counters</li>
+    <li><strong>Cloudflare:</strong> hosting of our server, its short-lived counters, reports and shared products</li>
     <li><strong>Anthropic:</strong> AI analysis of photos (Claude API)</li>
     <li><strong>Open Food Facts:</strong> product database (contacted directly by the app)</li>
     <li><strong>Google AdMob and Google User Messaging Platform:</strong> ads in the free version and the ad consent form</li>
@@ -111,6 +117,7 @@
     <li>Daily photo-check counters and extra checks earned from ads: about 26 hours</li>
     <li>Rewarded-ad transaction numbers: 48 hours</li>
     <li>Premium status: 10 minutes, and a "recently Premium" marker for up to 3 days</li>
+    <li>Products you chose to share (without any identifier): up to one year. To have one deleted sooner, email us the barcode.</li>
     <li>Wrong-result reports (without any identifier): up to 180 days. To have a report deleted sooner, email us the date and the product.</li>
   </ul>
   <p>Purchase records are kept by RevenueCat and by Apple or Google as long as needed to provide and restore your Premium and to meet legal obligations. To ask us to delete the RevenueCat record, email us with the order number from your Apple or Google receipt. Uninstalling the app does not cancel a subscription: cancel it in your App Store or Google Play account settings. Data held by Google for ads is governed by Google's privacy policy.</p>
