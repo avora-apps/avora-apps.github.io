@@ -611,7 +611,7 @@
     ],
     "fr": [
      "Scanner d'aliments halal",
-     "Halal ou pas ? Réponse en quelques secondes."
+     "Halal ou pas ? Réponse en quelques secondes."
     ],
     "pt": [
      "Scanner de alimentos halal",
@@ -1052,8 +1052,8 @@
    "tile": "#1f2b4d",
    "on": "#ffffff",
    "island": true,
-   "store": "",
-   "live": false,
+   "store": "https://apps.apple.com/app/examen-civique-sans-stress/id6850390647",
+   "live": true,
    "shots": [],
    "text": {
     "en": [

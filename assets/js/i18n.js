@@ -1083,7 +1083,7 @@ const I18N = {
     "apps.okloop.category": "Check-in quotidien",
     "apps.okloop.tagline": "Un geste par jour. Quelqu'un sait toujours que tout va bien.",
     "apps.halalfoodradar.category": "Scanner d'aliments halal",
-    "apps.halalfoodradar.tagline": "Halal ou pas ? Réponse en quelques secondes.",
+    "apps.halalfoodradar.tagline": "Halal ou pas ? Réponse en quelques secondes.",
     "apps.lighto.category": "Nettoyeur de téléphone et photos",
     "apps.lighto.tagline": "Un iPhone plus léger, en quelques minutes.",
     "apps.platesure.category": "Suivi des calories par IA",
