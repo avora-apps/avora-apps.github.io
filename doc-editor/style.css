@@ -22,29 +22,11 @@ select { border: 1px solid #cfc9dc; border-radius: 9px; padding: 4px 6px; backgr
 :focus-visible { outline: 2px solid #5b45c4; outline-offset: 1px; }
 
 /* Avora site bar (same links and look as the home page header) */
-#site { flex: none; height: 52px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 0 16px; background: #fff; color: #17122b; border-bottom: 1px solid #e4e1ea; position: relative; z-index: 30; font-size: 14px; }
-#site a { color: inherit; text-decoration: none; }
-.s-logo { justify-self: start; display: inline-flex; align-items: center; gap: 8px; min-height: 40px; }
-.s-logo svg { width: 28px; height: 28px; }
-.s-logo .sun { fill: #ff7f4f; }
-.s-logo span { font-weight: 600; font-size: 19px; letter-spacing: -.02em; }
-.s-links { display: flex; gap: 2px; }
-#site .s-links a, .s-menu summary { color: #57516b; font-weight: 500; padding: 9px 11px; border-radius: 10px; transition: background .2s, color .2s; white-space: nowrap; }
-#site .s-links a:hover, .s-menu summary:hover { background: #f4f2f8; color: #17122b; }
-#site .s-links a[aria-current] { background: #ffc23a; color: #17122b; font-weight: 600; }
-.s-menu { display: none; grid-column: 3; justify-self: end; position: relative; }
-.s-menu summary { list-style: none; cursor: pointer; user-select: none; background: #f4f2f8; color: #17122b; font-weight: 600; padding: 9px 14px; }
-.s-menu summary::-webkit-details-marker { display: none; }
-.s-drop { position: absolute; right: 0; top: calc(100% + 8px); min-width: 230px; display: flex; flex-direction: column; padding: 8px; background: #fff; border-radius: 18px; box-shadow: 0 0 0 1px #e4e1ea, 0 14px 40px rgba(23,18,43,.16); }
-#site .s-drop a { padding: 11px 14px; border-radius: 11px; font-size: 15px; font-weight: 500; }
-#site .s-drop a:hover { background: #f4f2f8; }
-#site .s-drop a[aria-current] { background: #ffc23a; font-weight: 600; }
-@media (max-width: 1180px) { .s-links { display: none; } .s-menu { display: block; } }
 
 /* top bar: file name and file actions */
 #top { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 14px; background: #fff; border-bottom: 1px solid #e4e1ea; }
 .tb-file { display: flex; align-items: center; gap: 12px; min-width: 0; flex: 1; }
-.brand { font-weight: 600; font-size: 17px; letter-spacing: -.015em; color: #17122b; white-space: nowrap; }
+.brand { margin: 0; font-weight: 600; font-size: 17px; letter-spacing: -.015em; color: #17122b; white-space: nowrap; }
 #docTitle { min-width: 0; width: 100%; max-width: 360px; border: 1px solid transparent; border-radius: 9px; padding: 5px 8px; font-size: 14px; background: transparent; }
 #docTitle:hover { border-color: #e4e1ea; }
 #docTitle:focus { border-color: #5b45c4; background: #fff; outline: none; }
@@ -144,7 +126,7 @@ dialog h2 { margin: 0 0 14px; font-size: 16px; }
 @page { size: A4; margin: 25mm 25mm 22mm; }
 @media print {
   html, body { height: auto; overflow: visible; background: #fff; display: block; }
-  #site, #top, #fmt, #ctx, #status, #drop, #toast, dialog { display: none !important; }
+  #top, #fmt, #ctx, #status, #drop, #toast, dialog { display: none !important; }
   #view { overflow: visible; padding: 0; }
   #doc { width: auto; max-width: none; min-height: 0; padding: 0; margin: 0; box-shadow: none; }
   #doc img.sel { outline: 0; }

@@ -38,6 +38,7 @@ TAGLINE = "AI and technology news worth your minute."
 e = lambda s: html.escape(str(s or ""), quote=True)
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from security_meta import SECURITY_META  # CSP + referrer policy, shared with the static pages
+import site_menu  # the menu and app cards shared by all pages
 
 # Post bodies are raw HTML written from outside news sources, so only plain
 # formatting tags without attributes may pass; anything else stops the build.
@@ -154,30 +155,14 @@ def media(p, cls):
     return ""
 
 
-# House promo card shown under every story (our own apps only, no third-party ads).
-# A post may set "app": "<id>" to pick the most relevant app; otherwise it rotates by slug.
-APPS = [
-    ("okloop", "OKloop", "Daily check-in", "One tap a day. Someone always knows you're OK."),
-    ("halalfoodradar", "Halal Food Radar", "Halal food scanner", "Is it halal? Know in seconds."),
-    ("lighto", "Lighto", "Phone & photo cleaner", "A lighter iPhone, in minutes."),
-    ("platesure", "PlateSure", "AI calorie tracker", "Know exactly what's on your plate."),
-    ("skinblush", "SkinBlush", "AI skin analysis", "Your skin, understood."),
-    ("pawlyn", "Pawlyn", "Pet health & care", "Your pet's health, all in one place."),
-    ("ovelo", "Ovelo", "Documents & bills", "Your household paperwork, in one private place."),
-    ("tefter", "Tefter", "Credit book", "Your shop's credit book, in your pocket."),
-]
-
-LIVE = {"halalfoodradar"}  # already in a store; everything else says "Coming soon"
-
-
+# Cards for our own apps under every story (no third-party ads). Texts and pictures come from site_menu.py / menu.json.
+# A post may set "app": "<id>" to pick the most relevant app; otherwise it rotates by slug. The second card is an app that is already in a store.
 def promo(p):
-    ids = [a[0] for a in APPS]
-    i = ids.index(p["app"]) if p.get("app") in ids else sum(map(ord, p["slug"])) % len(APPS)
-    aid, name, cat, tag = APPS[i]
-    return f"""<aside class="promo"><a href="/{aid}/">
-    <img src="/{aid}/icon.png" alt="" width="64" height="64" loading="lazy">
-    <span class="ptxt"><small>From the makers of News Pulse</small><strong>{e(name)}</strong><span>{e(cat)} · {e(tag)}</span></span>
-    <span class="pcta">{"See the app" if aid in LIVE else "Coming soon"} →</span></a></aside>"""
+    ids = list(site_menu.APPS)
+    n = sum(map(ord, p["slug"]))
+    first = p["app"] if p.get("app") in ids else ids[n % len(ids)]
+    live = [i for i in ids if site_menu.APPS[i]["live"] and i != first]
+    return site_menu.cards([first] + ([live[n % len(live)]] if live else []), "en", "From the makers of News Pulse")
 
 
 def article(p, newer, older):
@@ -249,6 +234,8 @@ def sitemap(posts):
 
 def write(rel, text):
     path = os.path.join(PULSE, rel)
+    if rel.endswith(".html"):
+        text = site_menu.apply(text, "pulse/" + rel)
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w", encoding="utf-8", newline="\n") as f:
         f.write(text)

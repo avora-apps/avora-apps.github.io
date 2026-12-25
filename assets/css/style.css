@@ -78,15 +78,15 @@ a:hover > .arr { transform: translateX(4px); }
 .logo { font-size: 23px; letter-spacing: -.02em; min-height: 44px; }
 .mark { width: 34px; height: 34px; }
 .mark-sun { fill: var(--sun-low); }
-.nav-center { display: flex; gap: clamp(14px, 1.7vw, 28px); font-size: 15.5px; font-weight: 500; white-space: nowrap; }
-.nav-center a { padding-block: 10px; color: var(--ink-2); transition: color .2s; }
+/* links that do not fit wrap onto a hidden second row; the Menu button always has all of them */
+.nav-center { flex: 0 1 auto; min-width: 0; display: flex; flex-wrap: wrap; justify-content: center; column-gap: clamp(14px, 1.6vw, 28px); height: 44px; overflow: hidden; font-size: 15.5px; font-weight: 500; white-space: nowrap; }
+.nav-center a { display: flex; align-items: center; height: 44px; color: var(--ink-2); transition: color .2s; }
 .nav-center a:hover { color: var(--ink); }
 .nav-right { display: flex; align-items: center; gap: 8px; }
 .nav-btn { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding-inline: 14px; border-radius: 12px; font-size: 15.5px; font-weight: 600; }
 .nav-btn:hover { background: var(--mist); }
 #menuOpen { display: none; }
-@media (max-width: 1599px) { .nav-wide { display: none; } }
-@media (max-width: 1239px) { .nav-center { display: none; } #menuOpen { display: inline-flex; background: var(--mist); } }
+@media (max-width: 1099px) { .nav-center { display: none; } #menuOpen { display: inline-flex; background: var(--mist); } }
 
 .scrim { position: fixed; inset: 0; z-index: 50; background: rgb(23 18 43 / .45); opacity: 0; visibility: hidden; transition: opacity .25s, visibility .25s; }
 .drawer-open .scrim, .sheet-open .scrim { opacity: 1; visibility: visible; }

@@ -168,7 +168,7 @@
       <a href="/pulse/">News Pulse</a>
       <a href="/pdf-editor/">${esc(t("nav.pdf"))}</a>
       <a href="/doc-editor/">${esc(t("nav.doc"))}</a>
-      <a class="nav-wide" href="/sheet-editor/">${esc(t("nav.sheet"))}</a>
+      <a href="/sheet-editor/">${esc(t("nav.sheet"))}</a>
       ${toolsLink()}
       <a href="#about">${esc(t("nav.about"))}</a>
       <a href="#contact">${esc(t("nav.contact"))}</a>`;

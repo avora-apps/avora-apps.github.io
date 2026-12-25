@@ -1,0 +1,1114 @@
+{
+ "langs": {
+  "en": {
+   "label": "English",
+   "dir": "ltr",
+   "tools": "Free tools",
+   "toolsUrl": "/tools/",
+   "apps": "Apps",
+   "studio": "For business",
+   "pdf": "Edit PDF",
+   "doc": "Edit document",
+   "sheet": "Edit Excel",
+   "about": "About",
+   "contact": "Contact",
+   "menu": "Menu",
+   "language": "Language",
+   "close": "Close menu",
+   "privacy": "Privacy",
+   "impressum": "Impressum",
+   "ours": "Our apps",
+   "learn": "Learn more",
+   "soon": "Coming soon",
+   "store": "Download on the App Store"
+  },
+  "tr": {
+   "label": "Türkçe",
+   "dir": "ltr",
+   "tools": "Ücretsiz araçlar",
+   "toolsUrl": "/tr/tools/",
+   "apps": "Uygulamalar",
+   "studio": "İşletmeler",
+   "pdf": "PDF Düzenle",
+   "doc": "Belge Düzenle",
+   "sheet": "Excel Düzenle",
+   "about": "Hakkımızda",
+   "contact": "İletişim",
+   "menu": "Menü",
+   "language": "Dil",
+   "close": "Menüyü kapat",
+   "privacy": "Gizlilik",
+   "impressum": "Impressum",
+   "ours": "Uygulamalarımız",
+   "learn": "Daha fazla bilgi",
+   "soon": "Çok yakında",
+   "store": "App Store'dan indir"
+  },
+  "de": {
+   "label": "Deutsch",
+   "dir": "ltr",
+   "tools": "Kostenlose Tools",
+   "toolsUrl": "/de/tools/",
+   "apps": "Apps",
+   "studio": "Für Unternehmen",
+   "pdf": "PDF bearbeiten",
+   "doc": "Dokument bearbeiten",
+   "sheet": "Excel bearbeiten",
+   "about": "Über uns",
+   "contact": "Kontakt",
+   "menu": "Menü",
+   "language": "Sprache",
+   "close": "Menü schließen",
+   "privacy": "Datenschutz",
+   "impressum": "Impressum",
+   "ours": "Unsere Apps",
+   "learn": "Mehr erfahren",
+   "soon": "Demnächst",
+   "store": "Im App Store laden"
+  },
+  "fa": {
+   "label": "فارسی",
+   "dir": "rtl",
+   "tools": "ابزارهای رایگان",
+   "toolsUrl": "/fa/tools/",
+   "apps": "اپ‌ها",
+   "studio": "کسب‌وکارها",
+   "pdf": "ویرایش PDF",
+   "doc": "ویرایش سند",
+   "sheet": "ویرایش اکسل",
+   "about": "درباره ما",
+   "contact": "تماس با ما",
+   "menu": "منو",
+   "language": "زبان",
+   "close": "بستن منو",
+   "privacy": "حریم خصوصی",
+   "impressum": "Impressum",
+   "ours": "اپ‌های ما",
+   "learn": "اطلاعات بیشتر",
+   "soon": "به‌زودی",
+   "store": "دریافت از App Store"
+  },
+  "ar": {
+   "label": "العربية",
+   "dir": "rtl",
+   "tools": "أدوات مجانية",
+   "toolsUrl": "/ar/tools/",
+   "apps": "التطبيقات",
+   "studio": "للأعمال",
+   "pdf": "تحرير PDF",
+   "doc": "تحرير المستندات",
+   "sheet": "تحرير Excel",
+   "about": "من نحن",
+   "contact": "تواصل معنا",
+   "menu": "القائمة",
+   "language": "اللغة",
+   "close": "إغلاق القائمة",
+   "privacy": "الخصوصية",
+   "impressum": "Impressum",
+   "ours": "تطبيقاتنا",
+   "learn": "اعرف المزيد",
+   "soon": "قريبًا",
+   "store": "حمّله من App Store"
+  },
+  "zh": {
+   "label": "中文",
+   "dir": "ltr",
+   "tools": "免费工具",
+   "toolsUrl": "/zh/tools/",
+   "apps": "应用",
+   "studio": "企业服务",
+   "pdf": "编辑 PDF",
+   "doc": "编辑文档",
+   "sheet": "编辑 Excel",
+   "about": "关于",
+   "contact": "联系",
+   "menu": "菜单",
+   "language": "语言",
+   "close": "关闭菜单",
+   "privacy": "隐私",
+   "impressum": "Impressum",
+   "ours": "我们的应用",
+   "learn": "了解更多",
+   "soon": "即将推出",
+   "store": "在 App Store 下载"
+  },
+  "es": {
+   "label": "Español",
+   "dir": "ltr",
+   "tools": "Herramientas gratis",
+   "toolsUrl": "/es/tools/",
+   "apps": "Apps",
+   "studio": "Para empresas",
+   "pdf": "Editar PDF",
+   "doc": "Editar documento",
+   "sheet": "Editar Excel",
+   "about": "Nosotros",
+   "contact": "Contacto",
+   "menu": "Menú",
+   "language": "Idioma",
+   "close": "Cerrar menú",
+   "privacy": "Privacidad",
+   "impressum": "Impressum",
+   "ours": "Nuestras apps",
+   "learn": "Más información",
+   "soon": "Próximamente",
+   "store": "Descárgalo en la App Store"
+  },
+  "hi": {
+   "label": "हिन्दी",
+   "dir": "ltr",
+   "tools": "मुफ़्त टूल",
+   "toolsUrl": "/hi/tools/",
+   "apps": "ऐप्स",
+   "studio": "व्यवसायों के लिए",
+   "pdf": "PDF संपादित करें",
+   "doc": "दस्तावेज़ संपादित करें",
+   "sheet": "Excel एडिट करें",
+   "about": "हमारे बारे में",
+   "contact": "संपर्क",
+   "menu": "मेन्यू",
+   "language": "भाषा",
+   "close": "मेन्यू बंद करें",
+   "privacy": "गोपनीयता",
+   "impressum": "Impressum",
+   "ours": "हमारे ऐप्स",
+   "learn": "और जानें",
+   "soon": "जल्द आ रहा है",
+   "store": "App Store से डाउनलोड करें"
+  },
+  "fr": {
+   "label": "Français",
+   "dir": "ltr",
+   "tools": "Outils gratuits",
+   "toolsUrl": "/fr/tools/",
+   "apps": "Apps",
+   "studio": "Entreprises",
+   "pdf": "Modifier un PDF",
+   "doc": "Modifier un document",
+   "sheet": "Modifier un Excel",
+   "about": "À propos",
+   "contact": "Contact",
+   "menu": "Menu",
+   "language": "Langue",
+   "close": "Fermer le menu",
+   "privacy": "Confidentialité",
+   "impressum": "Impressum",
+   "ours": "Nos apps",
+   "learn": "En savoir plus",
+   "soon": "Bientôt disponible",
+   "store": "Télécharger dans l'App Store"
+  },
+  "pt": {
+   "label": "Português",
+   "dir": "ltr",
+   "tools": "Ferramentas grátis",
+   "toolsUrl": "/pt/tools/",
+   "apps": "Apps",
+   "studio": "Para empresas",
+   "pdf": "Editar PDF",
+   "doc": "Editar documento",
+   "sheet": "Editar Excel",
+   "about": "Sobre",
+   "contact": "Contato",
+   "menu": "Menu",
+   "language": "Idioma",
+   "close": "Fechar menu",
+   "privacy": "Privacidade",
+   "impressum": "Impressum",
+   "ours": "Nossos apps",
+   "learn": "Saiba mais",
+   "soon": "Em breve",
+   "store": "Baixar na App Store"
+  },
+  "it": {
+   "label": "Italiano",
+   "dir": "ltr",
+   "tools": "Strumenti gratuiti",
+   "toolsUrl": "/it/tools/",
+   "apps": "App",
+   "studio": "Per le aziende",
+   "pdf": "Modifica PDF",
+   "doc": "Modifica documento",
+   "sheet": "Modifica Excel",
+   "about": "Chi siamo",
+   "contact": "Contatti",
+   "menu": "Menu",
+   "language": "Lingua",
+   "close": "Chiudi menu",
+   "privacy": "Privacy",
+   "impressum": "Impressum",
+   "ours": "Le nostre app",
+   "learn": "Scopri di più",
+   "soon": "Prossimamente",
+   "store": "Scarica su App Store"
+  },
+  "ru": {
+   "label": "Русский",
+   "dir": "ltr",
+   "tools": "Инструменты",
+   "toolsUrl": "/ru/tools/",
+   "apps": "Приложения",
+   "studio": "Для бизнеса",
+   "pdf": "Редактировать PDF",
+   "doc": "Редактировать документ",
+   "sheet": "Редактировать Excel",
+   "about": "О нас",
+   "contact": "Контакты",
+   "menu": "Меню",
+   "language": "Язык",
+   "close": "Закрыть меню",
+   "privacy": "Конфиденциальность",
+   "impressum": "Impressum",
+   "ours": "Наши приложения",
+   "learn": "Подробнее",
+   "soon": "Скоро",
+   "store": "Загрузите в App Store"
+  },
+  "id": {
+   "label": "Bahasa Indonesia",
+   "dir": "ltr",
+   "tools": "Alat gratis",
+   "toolsUrl": "/id/tools/",
+   "apps": "Aplikasi",
+   "studio": "Untuk bisnis",
+   "pdf": "Edit PDF",
+   "doc": "Edit dokumen",
+   "sheet": "Edit Excel",
+   "about": "Tentang",
+   "contact": "Kontak",
+   "menu": "Menu",
+   "language": "Bahasa",
+   "close": "Tutup menu",
+   "privacy": "Privasi",
+   "impressum": "Impressum",
+   "ours": "Aplikasi kami",
+   "learn": "Selengkapnya",
+   "soon": "Segera hadir",
+   "store": "Download di App Store"
+  }
+ },
+ "apps": [
+  {
+   "id": "1839cam",
+   "name": "1839 Cam",
+   "tile": "#ffc23a",
+   "on": "#17123a",
+   "island": true,
+   "store": "https://apps.apple.com/app/1839-cam-vintage-film-camera/id6848243244",
+   "live": true,
+   "shots": [
+    "en",
+    "tr"
+   ],
+   "text": {
+    "en": [
+     "Vintage film camera",
+     "Shoot tonight. Wake up to film."
+    ],
+    "tr": [
+     "Retro film kamerası",
+     "Bu akşam çek. Sabah film olsun."
+    ],
+    "de": [
+     "Retro-Filmkamera",
+     "Heute Abend knipsen. Morgen früh entwickelt."
+    ],
+    "fa": [
+     "دوربین فیلم قدیمی",
+     "امشب عکس بگیر، صبح فیلمت آماده است."
+    ],
+    "ar": [
+     "كاميرا أفلام كلاسيكية",
+     "صوّر الليلة، وصورك جاهزة في الصباح."
+    ],
+    "zh": [
+     "复古胶片相机",
+     "今晚拍摄，明早成片。"
+    ],
+    "es": [
+     "Cámara analógica retro",
+     "Dispara esta noche. Despierta con tu carrete revelado."
+    ],
+    "hi": [
+     "विंटेज फ़िल्म कैमरा",
+     "आज रात खींचें, सुबह तक फ़िल्म तैयार।"
+    ],
+    "fr": [
+     "Appareil argentique rétro",
+     "Photographiez ce soir. Vos tirages au réveil."
+    ],
+    "pt": [
+     "Câmera de filme vintage",
+     "Fotografe à noite. Acorde com o filme revelado."
+    ],
+    "it": [
+     "Fotocamera a pellicola vintage",
+     "Scatta stasera. Al risveglio, il rullino è sviluppato."
+    ],
+    "ru": [
+     "Винтажная плёночная камера",
+     "Снимайте вечером. Проснитесь — плёнка готова."
+    ],
+    "id": [
+     "Kamera film vintage",
+     "Potret malam ini. Bangun, filmnya sudah jadi."
+    ]
+   }
+  },
+  {
+   "id": "radarpilot",
+   "name": "RadarPilot",
+   "tile": "#2a5be8",
+   "on": "#ffffff",
+   "island": true,
+   "store": "",
+   "live": false,
+   "shots": [
+    "de",
+    "en",
+    "es",
+    "fr",
+    "tr"
+   ],
+   "text": {
+    "en": [
+     "Speed camera alerts",
+     "Voice alerts for speed, red-light and average-speed cameras. Works offline."
+    ],
+    "tr": [
+     "Hız kamerası uyarısı",
+     "Çevrimdışı sesli radar uyarısı, hız koridoru takibi ve polis bildirimleri."
+    ],
+    "de": [
+     "Blitzer-Warner",
+     "Gesprochene Blitzerwarnungen weltweit. Ohne Karte, ohne Werbung, auch offline."
+    ],
+    "fa": [
+     "هشدار دوربین سرعت",
+     "هشدار صوتی دوربین‌های سرعت در سراسر جهان. بدون نقشه، بدون تبلیغ، آفلاین."
+    ],
+    "ar": [
+     "تنبيه الرادار",
+     "تنبيهات صوتية لكاميرات السرعة في العالم. بلا خريطة ولا إعلانات، يعمل دون إنترنت."
+    ],
+    "zh": [
+     "测速摄像头提醒",
+     "全球测速摄像头语音提醒。无地图、无广告、可离线使用。"
+    ],
+    "es": [
+     "Avisador de radar",
+     "Avisos de radares por voz en todo el mundo. Sin mapa ni anuncios, sin conexión."
+    ],
+    "hi": [
+     "स्पीड कैमरा अलर्ट",
+     "दुनिया भर के स्पीड कैमरों की आवाज़ में चेतावनी। बिना नक्शा और विज्ञापन, ऑफ़लाइन।"
+    ],
+    "fr": [
+     "Alerte radar",
+     "Alertes vocales radars dans le monde entier. Sans carte, sans pub, hors ligne."
+    ],
+    "pt": [
+     "Alertas de radar",
+     "Alertas por voz de radares de velocidade, de avanço de sinal e de velocidade média. Funciona offline."
+    ],
+    "it": [
+     "Avvisi autovelox",
+     "Avvisi vocali per autovelox, telecamere ai semafori e controlli della velocità media. Funziona offline."
+    ],
+    "ru": [
+     "Оповещения о камерах",
+     "Голосовые оповещения о камерах скорости, проезда на красный и средней скорости. Работает офлайн."
+    ],
+    "id": [
+     "Peringatan kamera kecepatan",
+     "Peringatan suara untuk kamera kecepatan, lampu merah, dan kecepatan rata-rata. Berfungsi offline."
+    ]
+   }
+  },
+  {
+   "id": "kitescan",
+   "name": "KiteScan",
+   "tile": "#311a63",
+   "on": "#ffffff",
+   "island": true,
+   "store": "",
+   "live": false,
+   "shots": [
+    "en",
+    "tr"
+   ],
+   "text": {
+    "en": [
+     "Document scanner",
+     "Paper in. Clean PDF out. No ads, no account, works offline."
+    ],
+    "tr": [
+     "Belge tarayıcı",
+     "Kâğıdı çek, temiz PDF al. Reklam yok, hesap yok, internetsiz çalışır."
+    ],
+    "de": [
+     "Dokumentenscanner",
+     "Papier rein, sauberes PDF raus. Ohne Werbung, ohne Konto, auch offline."
+    ],
+    "fa": [
+     "اسکنر اسناد",
+     "کاغذ را اسکن کنید، PDF تمیز بگیرید. بدون تبلیغ، بدون حساب، آفلاین."
+    ],
+    "ar": [
+     "ماسح المستندات",
+     "صوّر الورقة واحصل على PDF نظيف. بلا إعلانات ولا حساب، يعمل دون إنترنت."
+    ],
+    "zh": [
+     "文档扫描",
+     "拍下纸张，得到清晰的 PDF。无广告、无需账号，可离线使用。"
+    ],
+    "es": [
+     "Escáner de documentos",
+     "Papel dentro, PDF limpio fuera. Sin anuncios ni cuenta, sin conexión."
+    ],
+    "hi": [
+     "दस्तावेज़ स्कैनर",
+     "कागज़ स्कैन करें, साफ़ PDF पाएं। बिना विज्ञापन और अकाउंट के, ऑफ़लाइन।"
+    ],
+    "fr": [
+     "Scanner de documents",
+     "Du papier au PDF net. Sans pub ni compte, hors ligne."
+    ],
+    "pt": [
+     "Scanner de documentos",
+     "Entra papel, sai um PDF limpo. Sem anúncios, sem conta, funciona offline."
+    ],
+    "it": [
+     "Scanner di documenti",
+     "Entra la carta, esce un PDF pulito. Niente pubblicità, niente account, funziona offline."
+    ],
+    "ru": [
+     "Сканер документов",
+     "Бумага на входе — чистый PDF на выходе. Без рекламы, без аккаунта, работает офлайн."
+    ],
+    "id": [
+     "Pemindai dokumen",
+     "Kertas masuk. PDF rapi keluar. Tanpa iklan, tanpa akun, berfungsi offline."
+    ]
+   }
+  },
+  {
+   "id": "okloop",
+   "name": "OKloop",
+   "tile": "#d5eadd",
+   "on": "#123a29",
+   "island": true,
+   "store": "",
+   "live": false,
+   "shots": [
+    "ar",
+    "de",
+    "en",
+    "es",
+    "fr",
+    "hi",
+    "tr",
+    "zh"
+   ],
+   "text": {
+    "en": [
+     "Daily check-in",
+     "One tap a day. Someone always knows you're OK."
+    ],
+    "tr": [
+     "Günlük yoklama",
+     "Günde tek dokunuş. Biri hep iyi olduğunuzu bilir."
+    ],
+    "de": [
+     "Täglicher Check-in",
+     "Ein Tipp am Tag. Jemand weiß immer, dass es dir gut geht."
+    ],
+    "fa": [
+     "اعلام سلامت روزانه",
+     "روزی یک لمس؛ همیشه کسی می‌داند حالتان خوب است."
+    ],
+    "ar": [
+     "اطمئنان يومي",
+     "لمسة واحدة كل يوم، ودائمًا هناك من يعرف أنك بخير."
+    ],
+    "zh": [
+     "每日报平安",
+     "每天轻点一下，总有人知道你安好。"
+    ],
+    "es": [
+     "Check-in diario",
+     "Un toque al día. Alguien siempre sabe que estás bien."
+    ],
+    "hi": [
+     "रोज़ाना चेक-इन",
+     "दिन में एक टैप। कोई हमेशा जानता है कि आप ठीक हैं।"
+    ],
+    "fr": [
+     "Check-in quotidien",
+     "Un geste par jour. Quelqu'un sait toujours que tout va bien."
+    ],
+    "pt": [
+     "Check-in diário",
+     "Um toque por dia. Alguém sempre sabe que você está bem."
+    ],
+    "it": [
+     "Check-in quotidiano",
+     "Un tocco al giorno. Qualcuno sa sempre che stai bene."
+    ],
+    "ru": [
+     "Ежедневная отметка",
+     "Одно касание в день. Кто-то всегда знает, что у вас всё хорошо."
+    ],
+    "id": [
+     "Check-in harian",
+     "Satu ketukan sehari. Selalu ada yang tahu Anda baik-baik saja."
+    ]
+   }
+  },
+  {
+   "id": "halalfoodradar",
+   "name": "Halal Food Radar",
+   "tile": "#0e3f30",
+   "on": "#f6e7bd",
+   "island": true,
+   "store": "https://apps.apple.com/app/halal-food-radar-scanner/id6844984401",
+   "live": true,
+   "shots": [
+    "en"
+   ],
+   "text": {
+    "en": [
+     "Halal food scanner",
+     "Is it halal? Know in seconds."
+    ],
+    "tr": [
+     "Helal gıda tarayıcı",
+     "Helal mi? Saniyeler içinde öğrenin."
+    ],
+    "de": [
+     "Halal-Lebensmittelscanner",
+     "Ist es halal? In Sekunden Gewissheit."
+    ],
+    "fa": [
+     "اسکنر غذای حلال",
+     "حلال است یا نه؟ در چند ثانیه بفهمید."
+    ],
+    "ar": [
+     "فاحص الطعام الحلال",
+     "هل هو حلال؟ اعرف في ثوانٍ."
+    ],
+    "zh": [
+     "清真食品扫描",
+     "是否清真？几秒便知。"
+    ],
+    "es": [
+     "Escáner de comida halal",
+     "¿Es halal? Descúbrelo en segundos."
+    ],
+    "hi": [
+     "हलाल फ़ूड स्कैनर",
+     "क्या यह हलाल है? सेकंडों में जानें।"
+    ],
+    "fr": [
+     "Scanner d'aliments halal",
+     "Halal ou pas ? Réponse en quelques secondes."
+    ],
+    "pt": [
+     "Scanner de alimentos halal",
+     "É halal? Descubra em segundos."
+    ],
+    "it": [
+     "Scanner di cibo halal",
+     "È halal? Scoprilo in pochi secondi."
+    ],
+    "ru": [
+     "Сканер халяльных продуктов",
+     "Это халяль? Узнайте за секунды."
+    ],
+    "id": [
+     "Pemindai makanan halal",
+     "Halal atau tidak? Ketahui dalam hitungan detik."
+    ]
+   }
+  },
+  {
+   "id": "lighto",
+   "name": "Lighto",
+   "tile": "#d5e2ff",
+   "on": "#101a3a",
+   "island": true,
+   "store": "",
+   "live": false,
+   "shots": [
+    "ar",
+    "de",
+    "en",
+    "es",
+    "fr",
+    "hi",
+    "tr",
+    "zh"
+   ],
+   "text": {
+    "en": [
+     "Phone & photo cleaner",
+     "A lighter iPhone, in minutes."
+    ],
+    "tr": [
+     "Telefon ve fotoğraf temizleyici",
+     "Dakikalar içinde daha hafif bir iPhone."
+    ],
+    "de": [
+     "Handy- & Foto-Cleaner",
+     "Ein leichteres iPhone, in Minuten."
+    ],
+    "fa": [
+     "پاک‌سازی گوشی و عکس‌ها",
+     "iPhone سبک‌تر، در چند دقیقه."
+    ],
+    "ar": [
+     "تنظيف الهاتف والصور",
+     "iPhone أخفّ، في دقائق."
+    ],
+    "zh": [
+     "手机与照片清理",
+     "几分钟，让 iPhone 更轻盈。"
+    ],
+    "es": [
+     "Limpiador de móvil y fotos",
+     "Un iPhone más ligero, en minutos."
+    ],
+    "hi": [
+     "फ़ोन और फ़ोटो क्लीनर",
+     "मिनटों में, एक हल्का iPhone।"
+    ],
+    "fr": [
+     "Nettoyeur de téléphone et photos",
+     "Un iPhone plus léger, en quelques minutes."
+    ],
+    "pt": [
+     "Limpeza de celular e fotos",
+     "Um iPhone mais leve, em minutos."
+    ],
+    "it": [
+     "Pulizia di telefono e foto",
+     "Un iPhone più leggero, in pochi minuti."
+    ],
+    "ru": [
+     "Очистка телефона и фото",
+     "iPhone станет легче за считаные минуты."
+    ],
+    "id": [
+     "Pembersih ponsel & foto",
+     "iPhone lebih ringan, dalam hitungan menit."
+    ]
+   }
+  },
+  {
+   "id": "platesure",
+   "name": "PlateSure",
+   "tile": "#ff7f4a",
+   "on": "#2a0f04",
+   "island": false,
+   "store": "",
+   "live": false,
+   "shots": [
+    "en"
+   ],
+   "text": {
+    "en": [
+     "AI calorie tracker",
+     "Know exactly what's on your plate."
+    ],
+    "tr": [
+     "Yapay zekâ kalori takibi",
+     "Tabağınızda ne olduğunu tam olarak bilin."
+    ],
+    "de": [
+     "KI-Kalorienzähler",
+     "Wisse genau, was auf deinem Teller ist."
+    ],
+    "fa": [
+     "کالری‌شمار هوشمند",
+     "دقیقاً بدانید در بشقابتان چه دارید."
+    ],
+    "ar": [
+     "حاسبة السعرات بالذكاء الاصطناعي",
+     "اعرف بدقة ما في طبقك."
+    ],
+    "zh": [
+     "AI 卡路里追踪",
+     "清楚知道盘中有什么。"
+    ],
+    "es": [
+     "Contador de calorías con IA",
+     "Sabe exactamente qué hay en tu plato."
+    ],
+    "hi": [
+     "AI कैलोरी ट्रैकर",
+     "जानें आपकी प्लेट में ठीक-ठीक क्या है।"
+    ],
+    "fr": [
+     "Suivi des calories par IA",
+     "Sachez exactement ce qu'il y a dans votre assiette."
+    ],
+    "pt": [
+     "Contador de calorias com IA",
+     "Saiba exatamente o que tem no seu prato."
+    ],
+    "it": [
+     "Conta calorie con IA",
+     "Scopri esattamente cosa c'è nel tuo piatto."
+    ],
+    "ru": [
+     "Счётчик калорий с ИИ",
+     "Знайте точно, что у вас на тарелке."
+    ],
+    "id": [
+     "Penghitung kalori AI",
+     "Ketahui persis apa yang ada di piring Anda."
+    ]
+   }
+  },
+  {
+   "id": "skinblush",
+   "name": "SkinBlush",
+   "tile": "#f8d3da",
+   "on": "#4a1424",
+   "island": true,
+   "store": "",
+   "live": false,
+   "shots": [
+    "ar",
+    "de",
+    "en",
+    "es",
+    "fa",
+    "fr",
+    "hi",
+    "tr",
+    "zh"
+   ],
+   "text": {
+    "en": [
+     "AI skin analysis",
+     "Your skin, understood."
+    ],
+    "tr": [
+     "Yapay zekâ cilt analizi",
+     "Cildiniz, anlaşıldı."
+    ],
+    "de": [
+     "KI-Hautanalyse",
+     "Deine Haut, verstanden."
+    ],
+    "fa": [
+     "آنالیز پوست با هوش مصنوعی",
+     "پوستتان را بهتر بشناسید."
+    ],
+    "ar": [
+     "تحليل البشرة بالذكاء الاصطناعي",
+     "افهم بشرتك أكثر."
+    ],
+    "zh": [
+     "AI 肌肤分析",
+     "读懂你的肌肤。"
+    ],
+    "es": [
+     "Análisis de piel con IA",
+     "Tu piel, comprendida."
+    ],
+    "hi": [
+     "AI त्वचा विश्लेषण",
+     "आपकी त्वचा, अब समझ में।"
+    ],
+    "fr": [
+     "Analyse de peau par IA",
+     "Votre peau, enfin comprise."
+    ],
+    "pt": [
+     "Análise de pele com IA",
+     "Sua pele, compreendida."
+    ],
+    "it": [
+     "Analisi della pelle con IA",
+     "Capisci la tua pelle."
+    ],
+    "ru": [
+     "ИИ-анализ кожи",
+     "Поймите свою кожу."
+    ],
+    "id": [
+     "Analisis kulit AI",
+     "Pahami kulit Anda."
+    ]
+   }
+  },
+  {
+   "id": "pawlyn",
+   "name": "Pawlyn",
+   "tile": "#1d7167",
+   "on": "#ffffff",
+   "island": false,
+   "store": "",
+   "live": false,
+   "shots": [
+    "ar",
+    "de",
+    "en",
+    "es",
+    "fr",
+    "tr",
+    "zh"
+   ],
+   "text": {
+    "en": [
+     "Pet health & care",
+     "Your pet's health, all in one place."
+    ],
+    "tr": [
+     "Evcil hayvan sağlığı ve bakımı",
+     "Evcil dostunuzun sağlığı, tek bir yerde."
+    ],
+    "de": [
+     "Tiergesundheit & Pflege",
+     "Die Gesundheit deines Haustiers, an einem Ort."
+    ],
+    "fa": [
+     "سلامت و مراقبت از حیوان خانگی",
+     "همه‌چیز درباره سلامت حیوان خانگی‌تان، در یک جا."
+    ],
+    "ar": [
+     "صحة الحيوانات الأليفة ورعايتها",
+     "كل ما يخص صحة حيوانك الأليف، في مكان واحد."
+    ],
+    "zh": [
+     "宠物健康与护理",
+     "宠物健康，一处掌握。"
+    ],
+    "es": [
+     "Salud y cuidado de mascotas",
+     "La salud de tu mascota, en un solo lugar."
+    ],
+    "hi": [
+     "पालतू स्वास्थ्य और देखभाल",
+     "आपके पालतू की सेहत, एक ही जगह।"
+    ],
+    "fr": [
+     "Santé et soins des animaux",
+     "La santé de votre animal, au même endroit."
+    ],
+    "pt": [
+     "Saúde e cuidados do pet",
+     "A saúde do seu pet, tudo em um só lugar."
+    ],
+    "it": [
+     "Salute e cura degli animali",
+     "La salute del tuo animale, tutta in un unico posto."
+    ],
+    "ru": [
+     "Здоровье и уход за питомцами",
+     "Здоровье вашего питомца — всё в одном месте."
+    ],
+    "id": [
+     "Kesehatan & perawatan hewan",
+     "Kesehatan hewan peliharaan Anda, semua di satu tempat."
+    ]
+   }
+  },
+  {
+   "id": "ovelo",
+   "name": "Ovelo",
+   "tile": "#ebe4d4",
+   "on": "#173f33",
+   "island": true,
+   "store": "",
+   "live": false,
+   "shots": [
+    "tr"
+   ],
+   "text": {
+    "en": [
+     "Documents & bills",
+     "Your household paperwork, in one private place."
+    ],
+    "tr": [
+     "Belgeler ve faturalar",
+     "Evinizin tüm evrakı, gizli tek bir yerde."
+    ],
+    "de": [
+     "Dokumente & Rechnungen",
+     "Dein Papierkram, an einem privaten Ort."
+    ],
+    "fa": [
+     "اسناد و قبض‌ها",
+     "همه مدارک خانه، در یک جای امن و خصوصی."
+    ],
+    "ar": [
+     "المستندات والفواتير",
+     "أوراق منزلك كلها، في مكان واحد آمن وخاص."
+    ],
+    "zh": [
+     "文件与账单",
+     "家中文件，私密收纳一处。"
+    ],
+    "es": [
+     "Documentos y facturas",
+     "El papeleo de tu hogar, en un lugar privado."
+    ],
+    "hi": [
+     "दस्तावेज़ और बिल",
+     "घर के सारे कागज़ात, एक निजी जगह पर।"
+    ],
+    "fr": [
+     "Documents et factures",
+     "Les papiers du foyer, en un seul lieu privé."
+    ],
+    "pt": [
+     "Documentos e contas",
+     "A papelada da sua casa, em um só lugar privado."
+    ],
+    "it": [
+     "Documenti e bollette",
+     "Le pratiche di casa, in un unico spazio privato."
+    ],
+    "ru": [
+     "Документы и счета",
+     "Все домашние бумаги — в одном приватном месте."
+    ],
+    "id": [
+     "Dokumen & tagihan",
+     "Urusan dokumen rumah tangga Anda, di satu tempat yang privat."
+    ]
+   }
+  },
+  {
+   "id": "tefter",
+   "name": "Tefter",
+   "tile": "#ffe3a6",
+   "on": "#14265c",
+   "island": true,
+   "store": "",
+   "live": false,
+   "shots": [],
+   "text": {
+    "en": [
+     "Credit book",
+     "Your shop's credit book, in your pocket."
+    ],
+    "tr": [
+     "Veresiye defteri",
+     "Dükkânınızın veresiye defteri, cebinizde."
+    ],
+    "de": [
+     "Anschreibebuch",
+     "Das Anschreibebuch deines Ladens, in der Tasche."
+    ],
+    "fa": [
+     "دفتر نسیه",
+     "دفتر نسیه مغازه، همیشه در جیب شما."
+    ],
+    "ar": [
+     "دفتر الديون",
+     "دفتر ديون متجرك، في جيبك دائمًا."
+    ],
+    "zh": [
+     "赊账本",
+     "店铺赊账本，装进口袋。"
+    ],
+    "es": [
+     "Libro de fiados",
+     "El libro de fiados de tu tienda, en tu bolsillo."
+    ],
+    "hi": [
+     "उधार खाता",
+     "आपकी दुकान का उधार खाता, आपकी जेब में।"
+    ],
+    "fr": [
+     "Carnet de crédit",
+     "Le carnet de crédit de votre boutique, dans votre poche."
+    ],
+    "pt": [
+     "Caderno de fiado",
+     "O caderno de fiado da sua loja, no seu bolso."
+    ],
+    "it": [
+     "Quaderno dei crediti",
+     "Il quaderno dei crediti del tuo negozio, in tasca."
+    ],
+    "ru": [
+     "Долговая тетрадь",
+     "Долговая тетрадь вашего магазина — у вас в кармане."
+    ],
+    "id": [
+     "Buku utang",
+     "Buku utang toko Anda, di saku Anda."
+    ]
+   }
+  },
+  {
+   "id": "examencivique",
+   "name": "Examen Civique Sans Stress",
+   "tile": "#1f2b4d",
+   "on": "#ffffff",
+   "island": true,
+   "store": "",
+   "live": false,
+   "shots": [],
+   "text": {
+    "en": [
+     "Civic exam prep",
+     "All 530 official questions for the French civic exam, explained in your language. No account, no ads."
+    ],
+    "tr": [
+     "Vatandaşlık sınavı hazırlığı",
+     "Fransız vatandaşlık sınavının 530 resmi sorusu, kendi dilinizde açıklamalarla. Hesap yok, reklam yok."
+    ],
+    "de": [
+     "Vorbereitung auf den Einbürgerungstest",
+     "Alle 530 offiziellen Fragen des französischen examen civique, erklärt in deiner Sprache. Ohne Konto, ohne Werbung."
+    ],
+    "fa": [
+     "آمادگی آزمون مدنی",
+     "همه ۵۳۰ پرسش رسمی آزمون مدنی فرانسه، با توضیح به زبان شما. بدون حساب، بدون تبلیغ."
+    ],
+    "ar": [
+     "التحضير للامتحان المدني",
+     "كل الأسئلة الرسمية الـ530 للامتحان المدني الفرنسي، مشروحة بلغتك. بلا حساب ولا إعلانات."
+    ],
+    "zh": [
+     "公民考试备考",
+     "法国公民考试全部 530 道官方题目，配有你的语言讲解。无需账号，无广告。"
+    ],
+    "es": [
+     "Preparación del examen cívico",
+     "Las 530 preguntas oficiales del examen cívico francés, explicadas en tu idioma. Sin cuenta ni anuncios."
+    ],
+    "hi": [
+     "नागरिक परीक्षा की तैयारी",
+     "फ़्रांस की नागरिक परीक्षा के सभी 530 आधिकारिक प्रश्न, आपकी भाषा में समझाए गए। बिना अकाउंट, बिना विज्ञापन।"
+    ],
+    "fr": [
+     "Préparation à l'examen civique",
+     "Les 530 questions officielles de l'examen civique, expliquées dans votre langue. Sans compte, sans pub."
+    ],
+    "pt": [
+     "Preparação para o exame cívico",
+     "As 530 perguntas oficiais do exame cívico francês, explicadas no seu idioma. Sem conta, sem anúncios."
+    ],
+    "it": [
+     "Preparazione all'esame civico",
+     "Tutte le 530 domande ufficiali dell'esame civico francese, spiegate nella tua lingua. Niente account, niente pubblicità."
+    ],
+    "ru": [
+     "Подготовка к гражданскому экзамену",
+     "Все 530 официальных вопросов французского гражданского экзамена с объяснениями на вашем языке. Без аккаунта и рекламы."
+    ],
+    "id": [
+     "Persiapan ujian kewarganegaraan",
+     "Semua 530 pertanyaan resmi ujian kewarganegaraan Prancis, dijelaskan dalam bahasa Anda. Tanpa akun, tanpa iklan."
+    ]
+   }
+  }
+ ]
+}
