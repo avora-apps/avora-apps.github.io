@@ -187,5 +187,39 @@
         "url": "https://thenextweb.com/news/starship-double-catch-flight-16-full-recovery"
       }
     ]
+  },
+  {
+    "slug": "dutch-court-halts-meta-smart-glasses-sales",
+    "date": "2026-12-26",
+    "time": "16:10",
+    "tag": "Gadgets",
+    "title": "Dutch court orders Meta to stop selling its smart glasses in the Netherlands",
+    "dek": "An Amsterdam court says the camera glasses raise privacy problems under EU law. Meta disagrees and will appeal.",
+    "image": "",
+    "image_alt": "",
+    "image_note": "",
+    "body": "<p>A court in Amsterdam has told Meta to stop selling its camera-equipped smart glasses in the Netherlands. The order, issued on 24 December, is a preliminary ruling, and Meta says it will appeal.</p>\n<h2>What the court decided</h2>\n<p>According to news reports, the Amsterdam District Court found that the glasses make it possible to film people secretly, and that Meta had not properly explained or justified how it processes the footage under the EU's privacy law, the GDPR. The ban covers Meta's own models as well as the versions made with Ray-Ban and Oakley, and reports say it also applies to sales through third parties.</p>\n<p>The court also barred Meta's Irish unit from processing images and sound of people living in the Netherlands that were recorded with the glasses, unless it has a legal basis under EU privacy rules. Reports describe this as covering the use of such recordings to train AI models.</p>\n<h2>Who brought the case</h2>\n<p>The cases were filed by the privacy groups Offlimits and The Firewall, and separately by the Dutch Consumers' Association (Consumentenbond). Offlimits' chief executive argued that the glasses create a risk of being filmed anywhere, at any time. Reports say the court rejected the groups' claims against eyewear maker Luxottica, which they had not backed up enough.</p>\n<h2>Meta's response</h2>\n<p>Meta said the ruling was based on an incorrect assessment of how its products and privacy protections work, and that it will appeal. Reports note that the judgment can be enforced straight away, so an appeal does not automatically pause the sales ban.</p>\n<h2>Why it matters</h2>\n<ul>\n<li><strong>Wearable cameras look like ordinary glasses.</strong> A small indicator light is meant to show when they record, but the court was not convinced that this protects bystanders.</li>\n<li><strong>AI training is part of the dispute.</strong> The ruling goes beyond filming itself and touches on what happens to recordings afterwards.</li>\n<li><strong>Others may follow.</strong> Reports say a German consumer group has announced its own legal action over AI-powered glasses.</li>\n</ul>\n<h2>What we don't know yet</h2>\n<p>Because this is an interim order, the final outcome depends on the appeal and on any full proceedings. Outlets report different figures for the penalties Meta could face if it does not comply, so we have left them out until the court's own text is clear. We also have not seen how Meta plans to handle sales and existing owners in the Netherlands.</p>",
+    "sources": [
+      {
+        "title": "Dutch court orders Meta to halt smart glasses sales over privacy fears",
+        "publisher": "SCMP",
+        "url": "https://scmp.com/news/world/europe/article/3379285/dutch-court-orders-meta-halt-smart-glasses-sales-over-privacy-fears"
+      },
+      {
+        "title": "Dutch court bans sales of Meta glasses in the Netherlands, citing privacy concerns",
+        "publisher": "Associated Press (via NY1)",
+        "url": "https://ny1.com/nyc/all-boroughs/ap-top-news/2026/12/24/dutch-court-bans-sales-of-meta-glasses-in-the-netherlands-citing-privacy-concerns"
+      },
+      {
+        "title": "Dutch court bans Meta from selling its smart glasses over privacy",
+        "publisher": "The Next Web",
+        "url": "https://thenextweb.com/news/dutch-court-bans-meta-smart-glasses-sales-netherlands"
+      },
+      {
+        "title": "Dutch court orders Meta to stop selling smart glasses over privacy infringement",
+        "publisher": "CNN (via KEYT)",
+        "url": "https://keyt.com/news/national-world/cnn-world/2026/12/24/dutch-court-orders-meta-to-stop-selling-smart-glasses-over-privacy-infringement"
+      }
+    ]
   }
 ]
