@@ -8,8 +8,10 @@
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const LANGS = Object.keys(I18N);
   const STORE_KEY = "avora.lang";
-  // Girişte ufuktan yükselen telefonlar, soldan sağa (ortadaki en yüksek).
-  const STAGE = ["pawlyn", "radarpilot", "okloop", "1839cam", "halalfoodradar", "skinblush", "lighto"];
+  // Girişte güneşin önündeki üç telefon (ortadaki öne çıkar).
+  const STAGE = ["okloop", "1839cam", "halalfoodradar"];
+  // Kendi sayfası yalnız kökte olan uygulamalar (dil klasörlerinde yok).
+  const ROOT_ONLY = ["examencivique"];
 
   /* ---------- Dil ---------- */
   function pickLang() {
@@ -31,7 +33,7 @@
   const CLOSE = `<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>`;
 
   function appIcon(a, cls = "") {
-    if (a.icon) return `<img class="app-icon ${cls}" src="${esc(a.icon)}" alt="" width="64" height="64" loading="lazy" decoding="async">`;
+    if (a.icon) return `<img class="app-icon ${cls}" src="/${esc(a.icon)}" alt="" width="64" height="64" loading="lazy" decoding="async">`;
     return `<span class="app-icon mono ${cls}" style="--a:${a.accent}" aria-hidden="true">${esc(a.name.charAt(0))}</span>`;
   }
 
@@ -39,7 +41,7 @@
   function screenFor(a) {
     const langs = (a.screens || "").split(" ").filter(Boolean);
     const l = langs.includes(lang) ? lang : (langs.includes("en") ? "en" : langs[0] || "");
-    return l ? `assets/img/screens/${a.id}-${l}.webp` : "";
+    return l ? `/assets/img/screens/${a.id}-${l}.webp` : "";
   }
 
   function phone(a, first) {
@@ -50,18 +52,7 @@
       </div>`;
   }
 
-  // Kartların satır düzeni: 3'lü ve 2'li satırlar sırayla, tek kart yalnız kalmaz. Dönen dizi: kart geniş mi?
-  function rowPlan(n) {
-    const wide = [];
-    let three = true;
-    while (n > 0) {
-      const k = n === 1 ? 1 : n === 2 || n === 4 ? 2 : three ? 3 : 2;
-      for (let i = 0; i < k; i++) wide.push(k !== 3);
-      n -= k; three = !three;
-    }
-    return wide;
-  }
-
+  const appUrl = (a) => (lang === "en" || ROOT_ONLY.includes(a.id) ? `/${a.folder}` : `/${lang}/${a.folder}`);
   const mailto = (subject) => `mailto:${esc(SITE.email)}?subject=${encodeURIComponent(subject)}`;
   const platforms = (a) => [a.ios === true && "<bdi>iOS</bdi>", a.android === true && "<bdi>Android</bdi>"].filter(Boolean).join(" · ");
 
@@ -126,17 +117,11 @@
   const svg = (d, w = 1.7) => `<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
   const ARROW = '<span aria-hidden="true" class="arr">→</span>';
 
-  function toolStrip() {
-    const d = toolsNav(); if (!d) return "";
-    const feat = new Set((d.feat || []).map((f) => f[0]));
-    return `<nav class="tool-more" aria-label="${esc(d.title)}"><h3>${esc(d.title)}</h3><ul>${d.items.filter(([u]) => !feat.has(u)).map(([u, n]) => `<li><a href="${esc(u)}">${esc(n)}</a></li>`).join("")}<li><a class="all" href="${esc(d.url)}">${esc(d.all)}${ARROW}</a></li></ul></nav>`;
-  }
-
-  const toolRow = (u, n, s, ic) => `
-            <a class="tool" href="${esc(u)}">
-              <span class="tool-ico">${svg(ic)}</span>
-              <span><strong>${esc(n)}</strong><span>${esc(s)}</span></span>${ARROW}
-            </a>`;
+  const EDITORS = [
+    ["pdf", "/pdf-editor/", `<rect x="34" y="22" width="150" height="190" rx="10" fill="#fff"/><path d="M54 52h62M54 74h110M54 92h110M54 110h84" stroke="#d9d4cf" stroke-width="8" stroke-linecap="round"/><path d="M54 92h74" stroke="#ffd257" stroke-width="16" opacity=".75"/><path d="M60 158c14-22 22-20 20-6s6 14 14-2 14-14 12-2 8 10 26-4" fill="none" stroke="#17324a" stroke-width="4.5" stroke-linecap="round"/><g transform="translate(150 96) rotate(38)"><rect width="20" height="82" rx="4" fill="#ff6b3d"/><path d="M0 82h20l-10 22z" fill="#ffe3c2"/><path d="M6.5 96h7l-3.500 8z" fill="#17324a"/><rect width="20" height="12" rx="4" fill="#17324a"/></g>`],
+    ["doc", "/doc-editor/", `<rect x="34" y="22" width="150" height="190" rx="10" fill="#fff"/><path d="M54 56h78" stroke="#17324a" stroke-width="13" stroke-linecap="round"/><path d="M54 84h110M54 102h110M54 120h66" stroke="#cfdbe2" stroke-width="8" stroke-linecap="round"/><path d="M130 110v20" stroke="#ff6b3d" stroke-width="4" stroke-linecap="round"/><rect x="54" y="142" width="110" height="70" rx="6" fill="#a9d5ea"/><path d="M54 200l32-34 22 22 18-16 38 38H54z" fill="#2f6f92"/><circle cx="142" cy="162" r="9" fill="#ffc23a"/>`],
+    ["sheet", "/sheet-editor/", `<rect x="24" y="22" width="172" height="190" rx="10" fill="#fff"/><path d="M24 32a10 10 0 0 1 10-10h152a10 10 0 0 1 10 10v20H24z" fill="#2f8a63"/><path d="M24 82h172M24 112h172M24 142h172M81 52v160M138 52v160" stroke="#d5e3da" stroke-width="3"/><path d="M38 67h26M38 97h20M38 127h28M95 67h26M95 97h20M95 127h26" stroke="#b7c9be" stroke-width="7" stroke-linecap="round"/><rect x="139" y="83" width="56" height="28" fill="#fff" stroke="#ff6b3d" stroke-width="4"/><path d="M150 97h30" stroke="#17324a" stroke-width="7" stroke-linecap="round"/><rect x="40" y="176" width="16" height="36" fill="#ffc23a"/><rect x="62" y="160" width="16" height="52" fill="#ff8a5c"/><rect x="84" y="168" width="16" height="44" fill="#ffc23a"/>`]
+  ];
 
   // "Free tools" link for the menus, from tools-nav.js
   function toolsLink(li) {
@@ -177,7 +162,7 @@
     $("#drawerBody").innerHTML = `
       <p class="drawer-label">${esc(t("nav.apps"))}</p>
       <ul class="drawer-apps">
-        ${APPS.map((a) => `<li><a href="#${a.id}">${appIcon(a)}<span><strong><bdi>${esc(a.name)}</bdi></strong><small>${esc(t(`apps.${a.id}.category`))}</small></span></a></li>`).join("")}
+        ${APPS.map((a) => `<li><a href="${appUrl(a)}">${appIcon(a)}<span><strong><bdi>${esc(a.name)}</bdi></strong><small>${esc(t(`apps.${a.id}.category`))}</small></span></a></li>`).join("")}
       </ul>
       <p class="drawer-label">Avora</p>
       <ul class="drawer-links">
@@ -201,104 +186,106 @@
       const m = String(s).match(/^(.+?[.。।،，])\s*(.+)$/);
       return m ? `<span>${esc(m[1])}</span> <span>${esc(m[2])}</span>` : esc(s);
     };
+    const scene = (n, cls, first) => `<picture class="${cls}"><source media="(max-width: 799px)" srcset="/assets/img/manzara/${n}-m.webp"><img src="/assets/img/manzara/${n}.webp" alt="" ${first ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"></picture>`;
 
-    const shown = STAGE.map((id) => APPS.find((a) => a.id === id)).filter((a) => a && screenFor(a));
-    const mid = (shown.length - 1) / 2;
+    // 1. Gün doğumu
     const hero = `
       <section class="hero" id="top">
+        <div class="view" aria-hidden="true">${scene("giris-gun", "day", true)}${scene("giris-gece", "night", true)}</div>
+        <ul class="trio-phones" aria-label="${esc(t("nav.apps"))}">
+          ${STAGE.map((id) => APPS.find((a) => a.id === id)).filter((a) => a && screenFor(a)).map((a) => `<li><a href="${appUrl(a)}" aria-label="${esc(a.name)}">${phone(a, true)}</a></li>`).join("")}
+        </ul>
+        <div class="view front" aria-hidden="true">${scene("giris-on", "", true)}</div>
         <div class="wrap hero-copy">
-          <h1 class="hero-title">${tagParts(t("hero.tagline"))}</h1>
+          <h1>${tagParts(t("hero.tagline"))}</h1>
           <p class="lead">${esc(t("hero.sub"))}</p>
           <div class="actions">
-            <a class="btn btn-ink" href="#apps">${esc(t("hero.cta1"))}</a>
-            <a class="btn btn-line" href="#about">${esc(t("hero.cta2"))}</a>
+            <a class="btn btn-sun" href="#apps">${esc(t("hero.cta1"))}</a>
+            <a class="btn btn-glass" href="#tools">${esc((toolsNav() || {}).nav || t("tools.title"))}</a>
           </div>
         </div>
-        <div class="stage">
-          <div class="sun" aria-hidden="true"></div>
-          <ul class="risers" aria-label="${esc(t("nav.apps"))}">
-            ${shown.map((a, i) => { const d = Math.abs(i - mid); return `<li style="--d:${d};--drop:${(0.02 + 0.115 * d * d).toFixed(3)}"><a href="#${a.id}" aria-label="${esc(a.name)}">${phone(a, true)}</a></li>`; }).join("")}
+      </section>`;
+
+    // 2. Hemen kullanılan araçlar
+    const N = toolsNav() || { items: [], feat: [] }, featUrls = new Set(N.feat.map((f) => f[0]));
+    const tools = `
+      <section class="section tools" id="tools">
+        <div class="wrap">
+          <header class="sec-head"><h2>${esc(t("tools.title"))}</h2><p class="lead">${esc(t("tools.eyebrow"))}</p></header>
+          <ul class="editors">
+            ${EDITORS.map(([k, u, art]) => `<li class="ed-${k}"><a href="${u}"><span><strong>${esc(t(`nav.${k}`))}</strong><span>${esc(t(`tools.${k}`))}</span></span><svg viewBox="0 0 220 200" aria-hidden="true">${art}</svg></a></li>`).join("")}
+          </ul>
+          <ul class="feat">
+            ${N.feat.map(([u, n, d, ic]) => `<li><a href="${esc(u)}"><span class="tool-ico">${svg(ic)}</span><span><strong>${esc(n)}</strong><span>${esc(d)}</span></span></a></li>`).join("")}
+          </ul>
+          <ul class="all-tools">
+            ${N.items.filter(([u]) => !featUrls.has(u) && !/(add-page-numbers|delete-pdf-pages)/.test(u)).map(([u, n]) => `<li><a href="${esc(u)}">${esc(n)}</a></li>`).join("")}
+            <li><a class="all" href="${esc(N.url)}">${esc(N.all)}${ARROW}</a></li>
           </ul>
         </div>
       </section>`;
 
+    // 3. Uygulamalar: mağazadakiler büyük, yakında çıkacaklar sade liste
     const live = APPS.filter((a) => a.status === "live"), next = APPS.filter((a) => a.status !== "live");
-    const APPLE = `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m-4.5-4.5L12 15l4.5-4.5M5 20h14"/></svg>`;
-    const card = (a, wide, isLive) => {
-      const soon = a.status === "soon";
-      return `
-        <article class="app${wide ? " wide" : ""}${isLive ? " live" : ""}" id="${a.id}" style="--tile:${a.tile};--on:${a.on}">
-          <div class="app-id">${appIcon(a)}<div><h3><a href="${esc(a.folder)}"><bdi>${esc(a.name)}</bdi></a></h3><p>${esc(t(`apps.${a.id}.category`))}</p></div></div>
-          <p class="tagline${t(`apps.${a.id}.tagline`).length > 84 ? " long" : ""}">${esc(t(`apps.${a.id}.tagline`))}</p>
-          <div class="app-foot">
-            ${a.appStore ? `<a class="store" href="${esc(a.appStore)}" rel="noopener">${APPLE}${esc(t("app.appStore"))}</a>` : ""}
-            <p class="app-meta">
-              <span>${platforms(a)}${soon ? ` · ${esc(t("app.soon"))}` : a.android === "soon" ? ` · <bdi>Android</bdi>: ${esc(t("app.soon"))}` : ""}</span>
-              ${soon ? `<a href="${mailto(`${a.name}: ${t("app.notifySubject")}`)}">${esc(t("app.notify"))}</a>` : ""}
-            </p>
-          </div>
-          <div class="app-art">${screenFor(a) ? phone(a) : `<img class="app-icon big-icon" src="${esc(a.icon)}" alt="" width="512" height="512" loading="lazy" decoding="async">`}</div>
-        </article>`;
-    };
-    const liveWide = rowPlan(live.length), nextWide = rowPlan(next.length);
-
+    const DOWN = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m-4.5-4.5L12 15l4.5-4.5M5 20h14"/></svg>';
     const apps = `
       <section class="section apps" id="apps">
         <div class="wrap">
-          <header class="sec-head">
-            <h2>${esc(t("apps.title"))}</h2>
-            <p class="lead">${esc(t("apps.body"))}</p>
-          </header>
-          <div class="app-grid">${live.map((a, i) => card(a, liveWide[i], true)).join("")}${next.map((a, i) => card(a, nextWide[i])).join("")}</div>
-        </div>
-      </section>`;
-
-    const feat = (toolsNav() || {}).feat || [];
-    const tools = `
-      <section class="section tools" id="tools">
-        <div class="wrap">
-          <header class="sec-head">
-            <h2>${esc(t("tools.title"))}</h2>
-            <p class="lead">${esc(t("tools.eyebrow"))}</p>
-          </header>
-          <div class="tool-cols">
-            <div class="pulse">
-              <a class="pulse-head" href="/pulse/"><strong lang="en">News Pulse</strong><span>${esc(t("tools.pulse"))}</span></a>
-              <ul class="pulse-list" id="pulseList" lang="en" dir="ltr"></ul>
-            </div>
-            <div>
-              ${toolRow("/pdf-editor/", t("nav.pdf"), t("tools.pdf"), '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 17l1-3 5-5 2 2-5 5z"/>')}
-              ${toolRow("/doc-editor/", t("nav.doc"), t("tools.doc"), '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M8.5 12.5l1.2 5 1.8-3.6 1.8 3.6 1.2-5"/>')}
-              ${toolRow("/sheet-editor/", t("nav.sheet"), t("tools.sheet"), '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9.5h18M3 14.75h18M9 4v16"/>')}
-              ${feat.map((f) => toolRow(...f)).join("")}
-              ${toolStrip()}
-            </div>
+          <header class="sec-head"><h2>${esc(t("apps.title"))}</h2><p class="lead">${esc(t("apps.body"))}</p></header>
+          <div class="live">
+            ${live.map((a) => `
+            <article class="app" id="${a.id}" style="--tile:${a.tile};--on:${a.on}">
+              <div class="app-id">${appIcon(a)}<div><h3><a href="${appUrl(a)}"><bdi>${esc(a.name)}</bdi></a></h3><p>${esc(t(`apps.${a.id}.category`))}</p></div></div>
+              <p class="tagline${t(`apps.${a.id}.tagline`).length > 70 ? " long" : ""}">${esc(t(`apps.${a.id}.tagline`))}</p>
+              ${a.appStore ? `<a class="store" href="${esc(a.appStore)}" rel="noopener">${DOWN}${esc(t("app.appStore"))}</a>` : ""}
+              <p class="app-meta">${platforms(a)}${a.android === "soon" ? ` · <bdi>Android</bdi>: ${esc(t("app.soon"))}` : ""}</p>
+              <div class="app-art">${screenFor(a) ? phone(a) : `<img class="big-icon" src="/${esc(a.icon)}" alt="" width="512" height="512" loading="lazy" decoding="async">`}</div>
+            </article>`).join("")}
           </div>
+          <div class="soon-head"><h3>${esc(t("app.soon"))}</h3><a href="${mailto(`Avora Apps: ${t("app.notifySubject")}`)}">${esc(t("app.notify"))}</a></div>
+          <ul class="soon">
+            ${next.map((a) => `<li id="${a.id}"><a href="${appUrl(a)}">${appIcon(a)}<span><strong><bdi>${esc(a.name)}</bdi></strong><small>${esc(t(`apps.${a.id}.category`))}</small><span>${esc(t(`apps.${a.id}.tagline`))}</span></span></a></li>`).join("")}
+          </ul>
         </div>
       </section>`;
 
+    // 4. Kitap: kapaktaki liman gecesi
     const books = `
       <section class="section books" id="books">
         <div class="wrap books-grid">
-          <a class="books-cover" href="${booksUrl}" tabindex="-1" aria-hidden="true"><img src="/books/img/read-it-again-detective-480.webp" srcset="/books/img/read-it-again-detective-480.webp 480w, /books/img/read-it-again-detective-960.webp 960w" sizes="(max-width: 899px) 60vw, 360px" alt="" width="960" height="1200" loading="lazy" decoding="async"></a>
+          <a class="books-pile" href="${booksUrl}" tabindex="-1" aria-hidden="true">
+            <img class="page" src="/books/img/read-it-again-detective-p12.webp" alt="" width="1280" height="1600" loading="lazy" decoding="async">
+            <img class="cover" src="/books/img/read-it-again-detective-480.webp" srcset="/books/img/read-it-again-detective-480.webp 480w, /books/img/read-it-again-detective-960.webp 960w" sizes="(max-width: 899px) 52vw, 340px" alt="" width="960" height="1200" loading="lazy" decoding="async">
+          </a>
           <div>
             <h2>${esc(t("books.title"))}</h2>
             <p class="lead">${esc(t("books.body"))}</p>
-            <div class="books-foot"><a class="btn btn-ink" href="${booksUrl}">${esc(t("books.cta"))}</a><span>${esc(t("books.soon"))}</span></div>
+            <div class="books-foot"><a class="btn btn-sun" href="${booksUrl}">${esc(t("books.cta"))}</a><span>${esc(t("books.soon"))}</span></div>
           </div>
         </div>
       </section>`;
 
+    // 5. News Pulse
+    const pulse = `
+      <section class="section pulse" id="pulse">
+        <div class="wrap">
+          <header class="sec-head"><h2><a href="/pulse/" lang="en">News Pulse</a></h2><p class="lead">${esc(t("tools.pulse"))}</p></header>
+          <ul class="pulse-list" id="pulseList" lang="en" dir="ltr"></ul>
+        </div>
+      </section>`;
+
+    // 6. İşletmeler
     const studio = `
       <section class="section studio" id="studio">
         <div class="wrap">
           <div class="studio-top">
-            <h2>${esc(t("studio.title"))}</h2>
-            <div class="studio-side">
+            <div>
+              <h2>${esc(t("studio.title"))}</h2>
               <p class="lead">${esc(t("studio.body"))}</p>
-              <a class="btn btn-sun" href="${mailto("Avora Studio · " + t("studio.subject"))}">${esc(t("studio.cta"))}</a>
+              <a class="btn btn-ink" href="${mailto("Avora Studio · " + t("studio.subject"))}">${esc(t("studio.cta"))}</a>
               <p class="note">${esc(t("contact.reply"))}</p>
             </div>
+            <img src="/assets/img/manzara/dukkan.webp" alt="" width="1400" height="1000" loading="lazy" decoding="async">
           </div>
           <ul class="trio">
             ${[1, 2, 3].map((n) => `<li><strong>${esc(t(`studio.s${n}t`))}</strong><span>${esc(t(`studio.s${n}`))}</span></li>`).join("")}
@@ -309,7 +296,6 @@
               <ol class="steps">
                 ${[1, 2, 3].map((n) => `<li><i aria-hidden="true">${n}</i><strong>${esc(t(`studio.step${n}t`))}</strong><span>${esc(t(`studio.step${n}`))}</span></li>`).join("")}
               </ol>
-              <p class="proof">${esc(t("studio.proof"))}</p>
             </div>
             <div>
               <h3>${esc(t("studio.faqTitle"))}</h3>
@@ -321,6 +307,7 @@
         </div>
       </section>`;
 
+    // 7. Hikâyemiz
     const about = `
       <section class="section about" id="about">
         <div class="wrap">
@@ -334,94 +321,44 @@
             <button type="button" class="story-sound"></button>
             <button type="button" class="story-btn" aria-label="${esc(t("story.play"))}"></button>
           </figure>
-          <div class="stats">
-            <div><strong>${APPS.length}</strong><span>${esc(t("about.stat1"))}</span></div>
-            <div><strong>${LANGS.length}</strong><span>${esc(t("about.stat2"))}</span></div>
-            <div><strong>${svg('<path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/>', 1.9)}</strong><span>${esc(t("about.stat3"))}</span></div>
-          </div>
         </div>
       </section>`;
 
+    // 8. Gece: iletişim ve alt bilgi
     const contact = `
-      <section class="section contact" id="contact">
-        <div class="wrap">
+      <section class="contact" id="contact">
+        <div class="view" aria-hidden="true">${scene("son", "")}</div>
+        <div class="wrap contact-copy">
           <h2>${esc(t("contact.title"))}</h2>
           <p class="lead">${esc(t("contact.body"))}</p>
           <a class="mail" href="mailto:${esc(SITE.email)}" dir="ltr">${esc(SITE.email)}</a>
-          <p class="note">${esc(t("contact.reply"))}</p>
           <p class="topics"><span>${esc(t("contact.topics"))}</span>
             <a href="${mailto(t("contact.support"))}">${esc(t("contact.support"))}</a>
             <a href="${mailto("Avora Studio · " + t("contact.business"))}">${esc(t("contact.business"))}</a>
             <a href="${mailto(t("contact.press"))}">${esc(t("contact.press"))}</a>
           </p>
-          <footer class="site-footer">
-            <a class="foot-logo" href="#top">${LOGO}<span>© ${SITE.year} ${esc(SITE.name)}</span></a>
-            <span>${esc(t("footer.rights"))}</span>
-            <nav class="foot-links">
-              <a href="/pulse/">News Pulse</a>
-              <a href="/pdf-editor/">${esc(t("nav.pdf"))}</a>
-              <a href="/doc-editor/">${esc(t("nav.doc"))}</a>
-              <a href="/sheet-editor/">${esc(t("nav.sheet"))}</a>
-              ${toolsNav() ? `<a href="${esc(toolsNav().url)}">${esc(toolsNav().all)}</a>` : ""}
-              <a href="${booksUrl}">${esc(t("nav.books"))}</a>
-              <a href="privacy.html">${esc(t("app.privacy"))}</a>
-              <a href="${esc(SITE.impressum)}">${esc(t("footer.impressum"))}</a>
-              <a href="mailto:${esc(SITE.email)}">${esc(t("nav.contact"))}</a>
-            </nav>
-          </footer>
         </div>
+        <footer class="site-footer wrap">
+          <a class="foot-logo" href="#top">${LOGO}<span>© ${SITE.year} ${esc(SITE.name)}</span></a>
+          <span>${esc(t("footer.rights"))}</span>
+          <nav class="foot-links">
+            <a href="/pulse/">News Pulse</a>
+            <a href="/pdf-editor/">${esc(t("nav.pdf"))}</a>
+            <a href="/doc-editor/">${esc(t("nav.doc"))}</a>
+            <a href="/sheet-editor/">${esc(t("nav.sheet"))}</a>
+            <a href="${esc(N.url)}">${esc(N.all)}</a>
+            <a href="${booksUrl}">${esc(t("nav.books"))}</a>
+            <a href="privacy.html">${esc(t("app.privacy"))}</a>
+            <a href="${esc(SITE.impressum)}">${esc(t("footer.impressum"))}</a>
+            <a href="mailto:${esc(SITE.email)}">${esc(t("nav.contact"))}</a>
+          </nav>
+        </footer>
       </section>`;
 
-    $("#main").innerHTML = hero + apps + tools + books + studio + about + contact;
+    $("#main").innerHTML = hero + tools + apps + books + pulse + studio + about + contact;
     fillPulse();
     story();
-    stage3d();
     updateHeader();
-  }
-
-  /* ---------- Giriş sahnesi 3D (three.js): sayfa yüklendikten sonra gelir; WebGL yoksa düz telefonlar kalır ---------- */
-  // Halkadaki sıra: ortadaki telefon ve sağından başlayarak diğerleri; ilk yedisi düz sahnedekiyle aynı yerde.
-  const RING = ["1839cam", "halalfoodradar", "skinblush", "lighto", "kitescan", "tefter", "ovelo", "examencivique", "platesure", "pawlyn", "radarpilot", "okloop"];
-  let scene3d = null, showApp = null;
-  async function stage3d() {
-    if (document.readyState !== "complete") await new Promise((ok) => window.addEventListener("load", ok, { once: true }));
-    const force = /[?&]3d=force/.test(location.search), net = navigator.connection;
-    if (scene3d === false || !window.WebGL2RenderingContext || !window.ResizeObserver || (net && net.saveData)) return;
-    const el = $(".stage"), ring = [...RING, ...APPS.map((a) => a.id).filter((id) => !RING.includes(id))].map((id) => APPS.find((a) => a.id === id)).filter(Boolean);
-    const at = (a, n) => ring[(ring.indexOf(a) + n + ring.length) % ring.length];
-    const flat = () => { scene3d = false; $(".stage").classList.remove("is-3d"); $$(".stage3d, .stage .now").forEach((n) => n.remove()); };
-    try {
-      if (!scene3d) scene3d = (async () => {
-        await new Promise((ok) => (window.requestIdleCallback ? requestIdleCallback(ok, { timeout: 1500 }) : setTimeout(ok, 200)));
-        const { create } = await import("./hero3d.js?v=a63d0b91");
-        const s = await create({
-          force, small: Math.min(screen.width, screen.height) < 700, reduced: matchMedia("(prefers-reduced-motion: reduce)").matches,
-          onFront: (app) => showApp && showApp(app.id),
-          onOpen: () => $(".stage .now a").click()
-        });
-        s.onLost(flat);
-        return s;
-      })();
-      const scene = await scene3d;
-      if (!scene || !el.isConnected) return;
-      const now = document.createElement("div");
-      now.className = "now";
-      now.innerHTML = `<button type="button">${svg('<path d="M14.5 5.5L8 12l6.5 6.5"/>', 2.2)}</button><a href="#apps"></a><button type="button">${svg('<path d="M9.5 5.5L16 12l-6.5 6.5"/>', 2.2)}</button>`;
-      const [prev, link, next] = now.children;
-      prev.addEventListener("click", () => scene.go(-1));
-      next.addEventListener("click", () => scene.go(1));
-      showApp = (id) => {
-        const a = ring.find((x) => x.id === id);
-        link.href = `#${a.id}`;
-        link.innerHTML = `<strong><bdi>${esc(a.name)}</bdi></strong><span dir="auto">${esc(t(`apps.${a.id}.category`))}</span>`;
-        prev.setAttribute("aria-label", at(a, -1).name);
-        next.setAttribute("aria-label", at(a, 1).name);
-      };
-      el.append(now);
-      await scene.attach(el, ring.map((a) => ({ id: a.id, name: a.name, tile: a.tile, on: a.on, icon: a.icon, src: screenFor(a), island: !!screenFor(a) && a.island !== false })));
-      el.classList.add("is-3d");
-      if (force) window.__scene = scene;
-    } catch (e) { flat(); }
   }
 
   /* ---------- Hikâyemiz filmi: görününce oynar, yazılar ziyaretçinin dilinde ---------- */
