@@ -144,15 +144,21 @@ a:hover > .arr { transform: translateX(4px); }
 .hero .lead { color: #fff; max-width: min(38ch, 42vw); margin-top: 22px; text-shadow: 0 1px 14px rgb(12 44 64 / .55); }
 .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 30px; }
 @media (min-width: 800px) and (max-width: 1400px) { .hero-copy .actions, .hero .lead { max-width: 36vw; } }
+@media (min-width: 800px) and (max-width: 1100px) { .hero-copy .actions { display: grid; grid-template-columns: repeat(2, max-content); } .actions .btn { padding-inline: 18px; text-align: center; } }
 .trio-phones { position: absolute; left: 70%; bottom: 0; width: var(--pw); height: calc(var(--pw) * 1.98); translate: -50% 0; direction: ltr; }
 .trio-phones li { position: absolute; top: 0; width: 100%; transition: transform .5s var(--ease); }
-.trio-phones li:nth-child(1) { transform: translate(-86%, 21%) rotate(-7deg); }
-.trio-phones li:nth-child(3) { transform: translate(86%, 21%) rotate(7deg); }
+.trio-phones li:nth-child(1) { width: 104%; transform: translate(-91%, 38%) rotate(-6deg); }
+.trio-phones li:nth-child(3) { width: 122%; transform: translate(71%, 24%) rotate(5deg); }
 .trio-phones li:nth-child(2) { z-index: 1; }
 .trio-phones li:hover { transform: translateY(-12px); }
-.trio-phones li:nth-child(1):hover { transform: translate(-88%, 17%) rotate(-7deg); }
-.trio-phones li:nth-child(3):hover { transform: translate(88%, 17%) rotate(7deg); }
+.trio-phones li:nth-child(1):hover { transform: translate(-93%, 34%) rotate(-6deg); }
+.trio-phones li:nth-child(3):hover { transform: translate(73%, 20%) rotate(5deg); }
 .trio-phones a { display: block; }
+.stage-book { width: 100%; height: auto; border-radius: 2px 5px 5px 2px; box-shadow: 0 0 0 1px rgb(255 255 255 / .1) inset, 0 30px 60px -20px rgb(8 28 42 / .7); }
+.stage-site { position: relative; container-type: inline-size; border-radius: 4.5% / 3.25%; overflow: hidden; box-shadow: 0 30px 60px -24px rgb(8 28 42 / .6); }
+.stage-site img { width: 100%; height: auto; }
+.stage-site p { position: absolute; top: 18.5%; left: 18%; right: 6%; margin: 0; font-size: 7.8cqw; font-weight: 700; line-height: 1.12; letter-spacing: -.02em; color: #5c2710; text-align: start !important; text-wrap: balance; }
+[dir="rtl"] .stage-site p { direction: rtl; letter-spacing: 0; }
 [dir="rtl"] .hero .view img { transform: scaleX(-1); }
 /* Telefonlar, ziyaretçinin dilindeki ekranlar hazır olunca bir kez gelir (main.js "ready" ekler); betik yüklenmezse 6 saniye sonra yine görünür. */
 @media (scripting: enabled) { .trio-phones:not(.ready) { visibility: hidden; animation: late 0s 6s forwards !important; } }
@@ -165,13 +171,16 @@ a:hover > .arr { transform: translateX(4px); }
   @keyframes rise { from { opacity: 0; transform: translateY(22%); } }
 }
 @media (max-width: 799px) {
-  .hero { --pw: min(47vw, 25svh); height: auto; min-height: clamp(640px, 100svh, 860px); }
+  .hero { --pw: min(36vw, 25svh); height: auto; min-height: clamp(640px, 100svh, 860px); }
   .hero-copy { position: relative; justify-content: flex-start; padding-block: calc(var(--header-h) + 26px) calc(var(--pw) * 1.98 + 22px); }
   .hero-copy > *, .hero .lead { max-width: 100%; }
   .hero h1 { font-size: clamp(38px, 11.4vw, 62px); }
   .hero .lead { margin-top: 14px; font-size: 18px; }
   .actions { margin-top: 20px; }
   .trio-phones, [dir="rtl"] .trio-phones { left: 50%; }
+  .trio-phones li:nth-child(1), .trio-phones li:nth-child(1):hover { width: 98%; transform: translate(-89%, 36%) rotate(-6deg); }
+  .trio-phones li:nth-child(3), .trio-phones li:nth-child(3):hover { width: 106%; transform: translate(83%, 27%) rotate(5deg); }
+  .stage-site p { left: 15%; right: 13%; }
 }
 
 /* ---------- Ücretsiz araçlar ---------- */

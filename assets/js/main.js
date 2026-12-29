@@ -9,7 +9,6 @@
   const LANGS = Object.keys(I18N);
   const STORE_KEY = "avora.lang";
   // Girişte güneşin önündeki üç telefon (ortadaki öne çıkar).
-  const STAGE = ["okloop", "1839cam", "halalfoodradar"];
   // Kendi sayfası yalnız kökte olan uygulamalar (dil klasörlerinde yok).
   const ROOT_ONLY = ["examencivique"];
 
@@ -193,7 +192,9 @@
           <h1>${tagParts(t("hero.tagline"))}</h1>
           <p class="lead">${esc(t("hero.sub"))}</p>
           <div class="actions">
-            <a class="btn btn-sun" href="#apps">${esc(t("hero.cta1"))}</a>
+            <a class="btn btn-sun" href="#apps">${esc(t("nav.apps"))}</a>
+            <a class="btn btn-glass" href="${booksUrl}">${esc(t("nav.books"))}</a>
+            <a class="btn btn-glass" href="#studio">${esc(t("hero.web"))}</a>
             <a class="btn btn-glass" href="#tools">${esc((toolsNav() || {}).nav || t("tools.title"))}</a>
           </div>`;
 
@@ -346,33 +347,37 @@
         </footer>
       </section>`;
 
-    // Giriş (manzara ve telefonlar) index.html'de durur ve hiç silinmez; silinirse telefonlar bir kaybolup yeniden gelir.
+    // Giriş (manzara; kitap, telefon ve web sitesi) index.html'de durur ve hiç silinmez; silinirse resimler bir kaybolup yeniden gelir.
     const top = $("#top");
     while (top.nextSibling) top.nextSibling.remove();
     top.insertAdjacentHTML("afterend", tools + apps + books + pulse + studio + about + contact);
     $(".hero-copy", top).innerHTML = copy;
-    phones();
+    stage(booksUrl);
     if (lang === "tr") syllables($("#main"));
     fillPulse();
     story();
     updateHeader();
   }
 
-  /* ---------- Girişteki üç telefon: ekran resimleri önce hazırlanır, sonra tek seferde görünür ---------- */
-  let phoneRun = 0;
-  function phones() {
-    const run = ++phoneRun, ul = $(".trio-phones");
-    ul.setAttribute("aria-label", t("nav.apps"));
-    const shots = STAGE.map((id, i) => {
-      const a = APPS.find((x) => x.id === id), link = $("a", ul.children[i]), old = $(".phone-shot", link), src = screenFor(a);
-      link.href = appUrl(a);
-      link.setAttribute("aria-label", a.name);
-      if (old.getAttribute("src") === src) return old.decode().catch(() => {});
+  /* ---------- Girişte yaptığımız üç iş: kitap, uygulama, web sitesi. Resimler önce hazırlanır, sonra tek seferde görünür ---------- */
+  let stageRun = 0;
+  function stage(booksUrl) {
+    const run = ++stageRun, ul = $(".trio-phones"), [book, app, site] = ul.querySelectorAll("a");
+    const a = APPS.find((x) => x.id === "1839cam"), old = $(".phone-shot", app), src = screenFor(a);
+    book.href = booksUrl;
+    book.setAttribute("aria-label", t("nav.books"));
+    app.href = appUrl(a);
+    app.setAttribute("aria-label", a.name);
+    site.setAttribute("aria-label", t("hero.web"));
+    $("p", site).textContent = t("hero.sample");
+    const ready = [$("img", book), $("img", site)].map((i) => i.decode().catch(() => {}));
+    if (old.getAttribute("src") === src) ready.push(old.decode().catch(() => {}));
+    else {
       const img = new Image(720, 1560);
       img.className = "phone-shot"; img.alt = ""; img.fetchPriority = "high"; img.src = src;
-      return img.decode().catch(() => {}).then(() => { if (run === phoneRun) $(".phone-shot", link).replaceWith(img); });
-    });
-    Promise.race([Promise.all(shots), new Promise((ok) => setTimeout(ok, 3000))]).then(() => ul.classList.add("ready"));
+      ready.push(img.decode().catch(() => {}).then(() => { if (run === stageRun) old.replaceWith(img); }));
+    }
+    Promise.race([Promise.all(ready), new Promise((ok) => setTimeout(ok, 3000))]).then(() => ul.classList.add("ready"));
   }
 
   /* ---------- Türkçe: uzun kelimeler hecesinden bölünebilir (menu.js ile aynı) ---------- */
