@@ -147,7 +147,7 @@
   }
 
   function render() {
-    const L = I18N[lang] || I18N.en;
+    const L = I18N[lang] || I18N.en, booksUrl = `${lang === "en" ? "" : "/" + lang}/books/`;
     document.documentElement.lang = lang;
     document.documentElement.dir = L.dir || "ltr";
     document.title = t("meta.title");
@@ -170,6 +170,7 @@
       <a href="/doc-editor/">${esc(t("nav.doc"))}</a>
       <a href="/sheet-editor/">${esc(t("nav.sheet"))}</a>
       ${toolsLink()}
+      <a href="${booksUrl}">${esc(t("nav.books"))}</a>
       <a href="#about">${esc(t("nav.about"))}</a>
       <a href="#contact">${esc(t("nav.contact"))}</a>`;
 
@@ -186,6 +187,7 @@
         <li><a href="/doc-editor/">${esc(t("nav.doc"))}</a></li>
         <li><a href="/sheet-editor/">${esc(t("nav.sheet"))}</a></li>
         ${toolsLink(true)}
+        <li><a href="${booksUrl}">${esc(t("nav.books"))}</a></li>
         <li><a href="#about">${esc(t("nav.about"))}</a></li>
         <li><a href="#contact">${esc(t("nav.contact"))}</a></li>
         <li><a href="privacy.html">${esc(t("app.privacy"))}</a></li>
@@ -275,6 +277,18 @@
         </div>
       </section>`;
 
+    const books = `
+      <section class="section books" id="books">
+        <div class="wrap books-grid">
+          <a class="books-cover" href="${booksUrl}" tabindex="-1" aria-hidden="true"><img src="/books/img/read-it-again-detective-480.webp" srcset="/books/img/read-it-again-detective-480.webp 480w, /books/img/read-it-again-detective-960.webp 960w" sizes="(max-width: 899px) 60vw, 360px" alt="" width="960" height="1200" loading="lazy" decoding="async"></a>
+          <div>
+            <h2>${esc(t("books.title"))}</h2>
+            <p class="lead">${esc(t("books.body"))}</p>
+            <div class="books-foot"><a class="btn btn-ink" href="${booksUrl}">${esc(t("books.cta"))}</a><span>${esc(t("books.soon"))}</span></div>
+          </div>
+        </div>
+      </section>`;
+
     const studio = `
       <section class="section studio" id="studio">
         <div class="wrap">
@@ -349,6 +363,7 @@
               <a href="/doc-editor/">${esc(t("nav.doc"))}</a>
               <a href="/sheet-editor/">${esc(t("nav.sheet"))}</a>
               ${toolsNav() ? `<a href="${esc(toolsNav().url)}">${esc(toolsNav().all)}</a>` : ""}
+              <a href="${booksUrl}">${esc(t("nav.books"))}</a>
               <a href="privacy.html">${esc(t("app.privacy"))}</a>
               <a href="${esc(SITE.impressum)}">${esc(t("footer.impressum"))}</a>
               <a href="mailto:${esc(SITE.email)}">${esc(t("nav.contact"))}</a>
@@ -357,7 +372,7 @@
         </div>
       </section>`;
 
-    $("#main").innerHTML = hero + apps + tools + studio + about + contact;
+    $("#main").innerHTML = hero + apps + tools + books + studio + about + contact;
     fillPulse();
     story();
     stage3d();

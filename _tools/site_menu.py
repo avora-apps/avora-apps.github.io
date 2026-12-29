@@ -39,11 +39,11 @@ def app_url(aid, lang):
 
 
 def links(lang, path):
-    """The nine links of the menu, in the same order as on the home page."""
+    """The ten links of the menu, in the same order as on the home page."""
     t = L[lang]
     q = f"?lang={lang}" if lang in EDITOR_LANGS and lang != "en" else ""
     out = [(home(lang, "#apps"), t["apps"]), (home(lang, "#studio"), t["studio"]), ("/pulse/", "News Pulse"), ("/pdf-editor/" + q, t["pdf"]),
-           ("/doc-editor/" + q, t["doc"]), ("/sheet-editor/" + q, t["sheet"]), (t["toolsUrl"], t["tools"]), (home(lang, "#about"), t["about"]), (home(lang, "#contact"), t["contact"])]
+           ("/doc-editor/" + q, t["doc"]), ("/sheet-editor/" + q, t["sheet"]), (t["toolsUrl"], t["tools"]), (app_url("books", lang), t["books"]), (home(lang, "#about"), t["about"]), (home(lang, "#contact"), t["contact"])]
     cur = lambda u: ' aria-current="page"' if u.split("?")[0] == path else ""
     return [f'<a href="{E(u)}"{cur(u)}>{E(n)}</a>' for u, n in out]
 
