@@ -356,9 +356,31 @@
       </section>`;
 
     $("#main").innerHTML = hero + tools + apps + books + pulse + studio + about + contact;
+    if (lang === "tr") syllables($("#main"));
     fillPulse();
     story();
     updateHeader();
+  }
+
+  /* ---------- Türkçe: uzun kelimeler hecesinden bölünebilir (menu.js ile aynı) ---------- */
+  const V = "aeıioöuüâîûAEIİOÖUÜ";
+  const split = (w) => {
+    let out = "", from = 0, prev = -1;
+    for (let i = 0; i < w.length; i++) if (V.includes(w[i])) {
+      const at = i - prev === 1 ? i : i - 1;
+      if (prev >= 0 && at > 2 && w.length - at > 1) { out += w.slice(from, at) + "\u00AD"; from = at; }
+      prev = i;
+    }
+    return out + w.slice(from);
+  };
+  function syllables(root) {
+    for (const e of root.querySelectorAll("p, li, dd")) {
+      if (e.closest(".avm, footer, nav, [lang=en], [translate=no]") || getComputedStyle(e).textAlign !== "justify") continue;
+      for (let n, w = document.createTreeWalker(e, NodeFilter.SHOW_TEXT); (n = w.nextNode());) {
+        const t = n.data.replace(/(?<![\p{L}\p{N}.@/_-])(?:(?<=^\s*|[.!?:]\s+)[A-ZÇĞİÖŞÜ])?[a-zçğıöşüâîû]{7,}(?![\p{L}\p{N}@/_-]|\.\p{L})/gu, split);
+        if (t !== n.data) n.data = t;
+      }
+    }
   }
 
   /* ---------- Hikâyemiz filmi: görününce oynar, yazılar ziyaretçinin dilinde ---------- */

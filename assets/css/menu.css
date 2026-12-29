@@ -166,3 +166,6 @@ body:not(.landing) > .avm:is(.avm-dark, .avm-auto) ~ main .avora-home { color: #
 .av-app .cta .primary { background: #ffc23a; color: #10283a; }
 .av-app .cta .ghost { background: #fff; color: #10283a; box-shadow: inset 0 0 0 1.5px #dfe5e8; }
 .avs-art { box-shadow: 0 30px 60px -34px rgb(8 28 42 / .5); }
+/* Running text ends straight on both sides. Short labels, centred lines and boxes with buttons or cards stay as they are.
+   :where() keeps the weight at zero, so any other !important wins. Turkish words are split by assets/js/menu.js (few phones do it themselves). */
+:where(main, body.landing) :where(p, li, dd):where(:not(.avm *, footer *, nav *, .drop *, .outro *, .pp-view *, .avp *, .hint, .kind, .sub, .meta, .eyebrow, .tagline, .soon, .book ul *, :has(button, input, select, .btn, h2, h3, h4, div, img, svg))) { text-align: justify !important; text-wrap: wrap !important; -webkit-hyphens: auto !important; hyphens: auto !important; hyphenate-limit-chars: 7 3 2; }

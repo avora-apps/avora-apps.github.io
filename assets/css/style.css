@@ -347,3 +347,6 @@ a:hover > .arr { transform: translateX(4px); }
 }
 @media (max-width: 359px) { .site-header { gap: 8px; } .nav-right { gap: 2px; } .nav-btn { padding-inline: 10px; } .logo { font-size: 20px; } .logo .mark { width: 28px; height: 28px; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+
+/* Akan yazılar iki kenarda da düz biter (menu.css ile aynı kural); kısa etiketler ve ortalı yazılar olduğu gibi kalır */
+#main :where(p, dd):where(:not(.tagline, .hint, nav *, footer *, :has(button, input, .btn, img, svg))) { text-align: justify; text-wrap: wrap; -webkit-hyphens: auto; hyphens: auto; hyphenate-limit-chars: 7 3 2; }
