@@ -127,9 +127,12 @@ html.avm-open { overflow: hidden; }
 /* ---------- One day: morning at the top of every page, night with the lit cabin at the bottom ----------
    Pictures: 2-atolye/tasarim (sahneler.mjs). The home page has its own, larger scenes. */
 .avm:not(.avm-dark, .avm-auto, #site) { --m-top: #d6e9f0; --m-rule: transparent; --m-mist: rgb(255 255 255 / .62); }
+html:has(> body > .avm:not(#site)), body.landing { overflow-x: clip; }
+body.landing { position: relative; }
 body:has(> .avm:not(#site)):not(.landing) { position: relative; isolation: isolate; overflow-x: clip; }
 body:has(> .avm:not(#site)):not(.landing)::before { content: ""; position: absolute; z-index: -1; top: 0; left: 0; right: 0; height: clamp(520px, 43.4vw, 800px); background: #fff url("/assets/img/manzara/sabah.webp") 50% 100% / cover no-repeat; pointer-events: none; }
 [dir="rtl"] body::before { transform: scaleX(-1); }
+@media (min-width: 800px) { body:has(> .avm:not(#site)):not(.landing):has(.stand)::before { background-image: url("/assets/img/manzara/sabah-acik.webp"); } }
 /* long texts stand on plain morning sky */
 body:has(> .avm:not(#site)):not(.landing):has(.article, main > .meta, main > section > .meta, main > header + .meta)::before { height: 460px; background: linear-gradient(180deg, #d6e9f0, #e9f1ee 40%, #fdf3e2 72%, #fff); }
 
@@ -156,6 +159,9 @@ body:not(.landing) > .avm:is(.avm-dark, .avm-auto) ~ main .avora-home { color: #
 .av-app .avs-copy :is(h1, h2) { color: #10283a; }
 .av-app .avs-copy h2 { font-size: clamp(22px, 2vw, 27px); line-height: 1.2; margin: 44px 0 10px; }
 .av-app .avs-copy .hero p { font-size: clamp(17px, 1.4vw, 19px); }
+.av-app .avs-copy .hero a[href*="apps.apple.com"] { color: #10283a !important; }
+.av-app .avs-copy h1 span { color: #a83a12 !important; }
+.av-app .avs-copy .badge { display: inline-block; padding: 6px 14px; border-radius: 999px; background: #edf3f6; color: #10283a; border: 0; }
 .av-app .cta a { min-height: 50px; display: inline-flex; align-items: center; border-radius: 14px; }
 .av-app .cta .primary { background: #ffc23a; color: #10283a; }
 .av-app .cta .ghost { background: #fff; color: #10283a; box-shadow: inset 0 0 0 1.5px #dfe5e8; }
