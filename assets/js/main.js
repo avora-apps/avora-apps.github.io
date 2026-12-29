@@ -189,22 +189,13 @@
     const scene = (n, cls, first) => `<picture class="${cls}"><source media="(max-width: 799px)" srcset="/assets/img/manzara/${n}-m.webp"><img src="/assets/img/manzara/${n}.webp" alt="" ${first ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"></picture>`;
 
     // 1. Gün doğumu
-    const hero = `
-      <section class="hero" id="top">
-        <div class="view" aria-hidden="true">${scene("giris-gun", "day", true)}${scene("giris-gece", "night", true)}</div>
-        <ul class="trio-phones" aria-label="${esc(t("nav.apps"))}">
-          ${STAGE.map((id) => APPS.find((a) => a.id === id)).filter((a) => a && screenFor(a)).map((a) => `<li><a href="${appUrl(a)}" aria-label="${esc(a.name)}">${phone(a, true)}</a></li>`).join("")}
-        </ul>
-        <div class="view front" aria-hidden="true">${scene("giris-on", "", true)}</div>
-        <div class="wrap hero-copy">
+    const copy = `
           <h1>${tagParts(t("hero.tagline"))}</h1>
           <p class="lead">${esc(t("hero.sub"))}</p>
           <div class="actions">
             <a class="btn btn-sun" href="#apps">${esc(t("hero.cta1"))}</a>
             <a class="btn btn-glass" href="#tools">${esc((toolsNav() || {}).nav || t("tools.title"))}</a>
-          </div>
-        </div>
-      </section>`;
+          </div>`;
 
     // 2. Hemen kullanılan araçlar
     const N = toolsNav() || { items: [], feat: [] }, featUrls = new Set(N.feat.map((f) => f[0]));
@@ -355,11 +346,33 @@
         </footer>
       </section>`;
 
-    $("#main").innerHTML = hero + tools + apps + books + pulse + studio + about + contact;
+    // Giriş (manzara ve telefonlar) index.html'de durur ve hiç silinmez; silinirse telefonlar bir kaybolup yeniden gelir.
+    const top = $("#top");
+    while (top.nextSibling) top.nextSibling.remove();
+    top.insertAdjacentHTML("afterend", tools + apps + books + pulse + studio + about + contact);
+    $(".hero-copy", top).innerHTML = copy;
+    phones();
     if (lang === "tr") syllables($("#main"));
     fillPulse();
     story();
     updateHeader();
+  }
+
+  /* ---------- Girişteki üç telefon: ekran resimleri önce hazırlanır, sonra tek seferde görünür ---------- */
+  let phoneRun = 0;
+  function phones() {
+    const run = ++phoneRun, ul = $(".trio-phones");
+    ul.setAttribute("aria-label", t("nav.apps"));
+    const shots = STAGE.map((id, i) => {
+      const a = APPS.find((x) => x.id === id), link = $("a", ul.children[i]), old = $(".phone-shot", link), src = screenFor(a);
+      link.href = appUrl(a);
+      link.setAttribute("aria-label", a.name);
+      if (old.getAttribute("src") === src) return old.decode().catch(() => {});
+      const img = new Image(720, 1560);
+      img.className = "phone-shot"; img.alt = ""; img.fetchPriority = "high"; img.src = src;
+      return img.decode().catch(() => {}).then(() => { if (run === phoneRun) $(".phone-shot", link).replaceWith(img); });
+    });
+    Promise.race([Promise.all(shots), new Promise((ok) => setTimeout(ok, 3000))]).then(() => ul.classList.add("ready"));
   }
 
   /* ---------- Türkçe: uzun kelimeler hecesinden bölünebilir (menu.js ile aynı) ---------- */

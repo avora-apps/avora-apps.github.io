@@ -154,12 +154,15 @@ a:hover > .arr { transform: translateX(4px); }
 .trio-phones li:nth-child(3):hover { transform: translate(88%, 17%) rotate(7deg); }
 .trio-phones a { display: block; }
 [dir="rtl"] .hero .view img { transform: scaleX(-1); }
+/* Telefonlar, ziyaretçinin dilindeki ekranlar hazır olunca bir kez gelir (main.js "ready" ekler); betik yüklenmezse 6 saniye sonra yine görünür. */
+@media (scripting: enabled) { .trio-phones:not(.ready) { visibility: hidden; animation: late 0s 6s forwards !important; } }
+@keyframes late { to { visibility: visible; } }
 [dir="rtl"] .trio-phones { left: 30%; }
 @media (prefers-reduced-motion: no-preference) {
   .night img { animation: dawn 2.6s ease-in-out .2s both; }
-  .trio-phones { animation: rise 1.7s var(--ease) .25s both; }
+  .trio-phones { animation: rise 1.4s var(--ease) both; }
   @keyframes dawn { from { opacity: 1; } to { opacity: 0; } }
-  @keyframes rise { from { transform: translateY(34%); } }
+  @keyframes rise { from { opacity: 0; transform: translateY(22%); } }
 }
 @media (max-width: 799px) {
   .hero { --pw: min(47vw, 25svh); height: auto; min-height: clamp(640px, 100svh, 860px); }
