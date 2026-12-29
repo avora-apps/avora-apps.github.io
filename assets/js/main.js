@@ -412,9 +412,11 @@
     if (!list) return;
     const draw = (posts) => {
       const fmt = (d) => { try { return new Date(d + "T12:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "short" }); } catch (e) { return d; } };
-      list.innerHTML = posts.slice(0, 3).map((p) => `
+      // Resim yalnız üç haberin üçünde de varsa: yoksa satırlar eşit durmaz.
+      const top = posts.slice(0, 3), pics = top.every((p) => p.image);
+      list.innerHTML = top.map((p) => `
         <li><a href="/pulse/${encodeURIComponent(p.slug)}/">
-          ${p.image ? `<img src="/pulse/img/${encodeURIComponent(p.image)}" alt="" width="960" height="640" loading="lazy" decoding="async">` : ""}
+          ${pics ? `<img src="/pulse/img/${encodeURIComponent(p.image)}" alt="" width="960" height="640" loading="lazy" decoding="async">` : ""}
           <span><small>${esc(p.tag || "News")} · ${esc(fmt(p.date))}</small><b>${esc(p.title)}</b></span>
         </a></li>`).join("");
     };
