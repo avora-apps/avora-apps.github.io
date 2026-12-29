@@ -31,9 +31,8 @@ _OLD = re.compile(r'<meta http-equiv="Content-Security-Policy"[^>]*>\r?\n?|<meta
 _CHARSET = re.compile(r'<meta charset="?utf-8"?\s*/?>(\r?\n)?', re.I)
 
 
-# Folders holding a ready-made app that must stay byte-for-byte as delivered.
-# (pdf-editor/ runs entirely in the browser and makes no outside requests.)
-SKIP = ("pdf-editor/",)
+# Drafts for single businesses: their policy comes from staging.
+SKIP = ("vorschau/",)
 
 
 def pages():

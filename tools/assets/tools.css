@@ -95,7 +95,7 @@ h1 { font-weight: 600; font-size: clamp(36px, 5.6vw, 64px); line-height: 1.03; m
 .btn:disabled { opacity: .45; cursor: not-allowed; transform: none; }
 .btn.busy { opacity: .8; cursor: progress; }
 .actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: flex-end; margin-top: 18px; }
-.msg { margin-top: 12px; font-size: 15px; min-height: 0; }
+.msg { margin-top: 12px; font-size: 15px; min-height: 0; white-space: pre-line; }
 .msg:empty { display: none; }
 .msg.good { color: var(--good); } .msg.bad { color: var(--bad); } .msg.warn { color: var(--accent); }
 .note, .hint { color: var(--muted); font-size: 14px; margin: 12px 0 0; }

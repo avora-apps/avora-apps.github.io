@@ -180,3 +180,5 @@ textarea.fld { resize: none; }
 #empty .avp h2 { font-size: 20px; margin-bottom: 12px; }
 body:has(#empty:not(.hidden)) .avb { display: none; }
 @media (min-width: 761px) { .avb { position: fixed; inset: auto 0 0; z-index: 20; height: 46px; } body:has(#empty.hidden):has(.avb:not([hidden])) #main { bottom: 46px; } }
+/* here #main is part of the column: "bottom" would push it up over the options bar */
+@media (min-width: 761px) and (max-width: 1699px) { body:has(#empty.hidden):has(.avb:not([hidden])) #main { bottom: auto; margin-bottom: 46px; } }

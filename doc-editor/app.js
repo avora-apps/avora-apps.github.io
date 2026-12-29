@@ -352,7 +352,16 @@
 
   /* ---------- autosave & counts ---------- */
   let saveTimer = 0, countTimer = 0;
+  /* Arabic, Persian, Hebrew...: a block runs right to left when its first letter does */
+  const RTL = /[\p{Script=Arabic}\p{Script=Hebrew}\p{Script=Syriac}\p{Script=Thaana}]/u;
+  function autoDir(root = doc) {
+    root.querySelectorAll(BLOCKS + ',ul,ol,table').forEach((b) => {
+      const m = b.textContent.match(/\p{L}/u);
+      if (m && RTL.test(m[0])) { if (b.getAttribute('dir') !== 'rtl') b.setAttribute('dir', 'rtl'); } else if (m && b.hasAttribute('dir')) b.removeAttribute('dir');
+    });
+  }
   function afterEdit() {
+    autoDir();
     clearTimeout(saveTimer);
     saveTimer = setTimeout(saveLocal, 700);
     clearTimeout(countTimer);
@@ -458,6 +467,29 @@
     return paras.map((l) => `<p>${l ? esc(l) : '<br>'}</p>`).join('');
   }
 
+  /* mammoth drops font sizes and alignment: carry them through as marker styles, then turn those into CSS */
+  const LOOK_SIZES = Array.from({ length: 180 }, (_, i) => (i + 12) / 2); // 6 to 95.5 pt
+  const LOOK_ALIGN = { center: 'center', right: 'right', end: 'right', both: 'justify' };
+  const LOOK_MAP = [...LOOK_SIZES.map((n) => `r[style-name='avfs${n * 2}'] => span.avfs${n * 2}`), ...['center', 'right', 'justify'].map((a) => `r[style-name='avjc${a}'] => span.avjc${a}`)];
+  function keepLook(el) {
+    let kids = el.children ? el.children.map(keepLook) : null;
+    if (el.type === 'run' && el.fontSize && !el.styleName && LOOK_SIZES.includes(el.fontSize)) return { ...el, children: kids, styleId: 'avfs', styleName: 'avfs' + el.fontSize * 2 };
+    if (el.type === 'paragraph' && LOOK_ALIGN[el.alignment] && kids.length) kids = [{ type: 'run', children: kids, styleId: 'avjc', styleName: 'avjc' + LOOK_ALIGN[el.alignment] }];
+    return kids ? { ...el, children: kids } : el;
+  }
+  function applyLook(html) {
+    const d = new DOMParser().parseFromString(html, 'text/html');
+    d.querySelectorAll('span[class^=avfs]').forEach((n) => { n.style.fontSize = n.className.slice(4) / 2 + 'pt'; });
+    d.querySelectorAll('span[class^=avjc]').forEach((n) => {
+      const b = n.closest(BLOCKS), m = b && b.textContent.match(/\p{L}/u);
+      let a = n.className.slice(4);
+      if (a === 'right' && m && RTL.test(m[0])) a = 'left'; // Word swaps left and right in right-to-left paragraphs
+      if (b) b.style.textAlign = a;
+      n.replaceWith(...n.childNodes);
+    });
+    return d.body.innerHTML;
+  }
+
   async function openFile(file) {
     if (!file) return;
     const name = file.name || '';
@@ -470,13 +502,15 @@
       if (ext === 'docx') {
         await loadScripts(['lib/mammoth.browser.min.js']);
         const res = await window.mammoth.convertToHtml({ arrayBuffer: await file.arrayBuffer() }, {
+          transformDocument: keepLook,
           styleMap: [
+            ...LOOK_MAP,
             'u => u', 'strike => s',
             "p[style-name='Title'] => h1:fresh", "p[style-name='Subtitle'] => h2:fresh",
             "p[style-name='Quote'] => blockquote:fresh", "p[style-name='Intense Quote'] => blockquote:fresh",
           ],
         });
-        html = htmlToFragmentHtml(res.value);
+        html = htmlToFragmentHtml(applyLook(res.value));
         note = T('opened');
       } else if (ext === 'html' || ext === 'htm') {
         html = htmlToFragmentHtml(await file.text());
@@ -518,11 +552,17 @@
     td > p, th > p { margin: 0; }
     a { color: #1d4fd8; text-decoration: underline; }
   `;
+  /* the converter reads the direction from the style */
+  function docxHtmlSource() {
+    const d = new DOMParser().parseFromString(exportHtml(), 'text/html');
+    d.querySelectorAll('[dir=rtl]').forEach((n) => { n.style.direction = 'rtl'; });
+    return d.body.innerHTML;
+  }
   const pt2 = (n) => n * 2; // docx sizes are half-points
   async function buildDocx() {
       await loadScripts(['lib/docx.umd.js', 'lib/docx-math.umd.js', 'lib/docx-html.umd.js']);
       const D = window.docx;
-      const children = window.docxHtml.htmlToContent(exportHtml(), { stylesheet: EXPORT_CSS, maxImageWidth: 602 });
+      const children = window.docxHtml.htmlToContent(docxHtmlSource(), { stylesheet: EXPORT_CSS, maxImageWidth: 602 });
       const heading = (size, before, after) => ({ run: { font: 'Calibri', size: pt2(size), bold: true, color: '111111' }, paragraph: { spacing: { before: before * 20, after: after * 20 }, keepNext: true } });
       const file = new D.Document({
         title: titleOf(),
@@ -693,6 +733,7 @@
       doc.innerHTML = htmlToFragmentHtml(data.html) || BLANK;
       if (!doc.firstElementChild) doc.innerHTML = BLANK;
       fixNesting();
+      autoDir();
     }
     updateCount();
     // place the caret at the end of the text, ready to type

@@ -64,7 +64,8 @@
   });
   async function openPdfJs(bytes) {
     const p = await pdfJs();
-    return p.getDocument({ data: bytes.slice(0), isEvalSupported: false, disableFontFace: false }).promise;
+    return p.getDocument({ data: bytes.slice(0), isEvalSupported: false, disableFontFace: false,
+      cMapUrl: LIB + 'cmaps/', cMapPacked: true }).promise;
   }
 
   function download(blob, name) {
@@ -75,6 +76,12 @@
   const pdfBlob = (bytes) => new Blob([bytes], { type: 'application/pdf' });
   const readBytes = (file) => file.arrayBuffer().then((b) => new Uint8Array(b));
   const canvasBlob = (c, type, q) => new Promise((r) => c.toBlob(r, type, q));
+  // write the print resolution into the JPEG header, so 35 × 45 mm also prints as 35 × 45 mm
+  async function jpegDpi(blob, dpi) {
+    const b = await readBytes(blob);
+    if (b[0] === 0xFF && b[1] === 0xD8 && b[3] === 0xE0 && b[6] === 0x4A && b[7] === 0x46) { b[13] = 1; b[14] = b[16] = dpi >> 8; b[15] = b[17] = dpi & 255; }
+    return new Blob([b], { type: 'image/jpeg' });
+  }
 
   /* ---------- ZIP (stored, no compression: PDFs and images are compressed already) ---------- */
   const CRC = (() => { const tb = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; tb[n] = c >>> 0; } return tb; })();
@@ -208,11 +215,12 @@
     ui.work.append(list.el, actions(more, btn));
     function update() { ui.show(items.length > 0); btn.disabled = items.length < 2; ui.say(items.length === 1 ? t('errNeedTwo') : ''); }
     async function add(files) {
+      const bad = [];
       for (const f of files) {
-        if (!isPdf(f)) { ui.err(t('errNotPdf', { f: f.name })); continue; }
-        try { items.push(await loadPdf(f)); } catch (e) { ui.err(e.userMsg || t('errFailed')); }
+        if (!isPdf(f)) { bad.push(t('errNotPdf', { f: f.name })); continue; }
+        try { items.push(await loadPdf(f)); } catch (e) { bad.push(e.userMsg || t('errFailed')); }
       }
-      list.draw(); const bad = ui.msg.classList.contains('bad'); if (!bad) update(); else { ui.show(items.length > 0); btn.disabled = items.length < 2; }
+      list.draw(); update(); if (bad.length) ui.err(bad.join('\n'));
     }
     btn.onclick = () => ui.busy(btn, async () => {
       const { PDFDocument } = await pdfLib();
@@ -562,8 +570,9 @@
     function update() { ui.show(items.length > 0); }
     async function add(files) {
       ui.say('');
-      for (const f of files) { try { items.push(await loadImage(f)); } catch (e) { ui.err(e.userMsg || t('errFailed')); } }
-      list.draw(); update();
+      const bad = [];
+      for (const f of files) { try { items.push(await loadImage(f)); } catch (e) { bad.push(e.userMsg || t('errFailed')); } }
+      list.draw(); update(); if (bad.length) ui.err(bad.join('\n'));
     }
     btn.onclick = () => ui.busy(btn, async () => {
       const { PDFDocument } = await pdfLib(); const out = await PDFDocument.create();
@@ -644,8 +653,9 @@
     function update() { ui.show(items.length > 0); }
     async function add(files) {
       ui.say('');
-      for (const f of files) { try { items.push(await loadImage(f)); } catch (e) { ui.err(e.userMsg || t('errFailed')); } }
-      list.draw(); update();
+      const bad = [];
+      for (const f of files) { try { items.push(await loadImage(f)); } catch (e) { bad.push(e.userMsg || t('errFailed')); } }
+      list.draw(); update(); if (bad.length) ui.err(bad.join('\n'));
     }
     const MIME = { jpeg: 'image/jpeg', webp: 'image/webp', png: 'image/png' };
     const EXT = { 'image/jpeg': 'jpg', 'image/webp': 'webp', 'image/png': 'png' };
@@ -676,6 +686,8 @@
   /* ================================================================== */
   /*  QR code generator                                                  */
   /* ================================================================== */
+  /* what is typed decides the direction (a web address on an Arabic page, Persian on an English one); the placeholder keeps the page's */
+  function ownDir(el) { const f = () => { if (el.value) el.dir = 'auto'; else el.removeAttribute('dir'); }; el.addEventListener('input', f); setTimeout(f); }
   function qrTool() {
     const type = select([['text', t('qrText')], ['wifi', t('qrWifi')], ['email', t('qrEmail')], ['tel', t('qrPhone')]], 'text');
     const inp = (attrs) => h('input', Object.assign({ type: 'text' }, attrs));
@@ -684,6 +696,8 @@
     const hidden = h('input', { type: 'checkbox' });
     const mail = inp({ type: 'email', placeholder: 'name@example.com' }), subj = inp({}), body = h('textarea', { rows: '2' });
     const tel = inp({ type: 'tel', placeholder: '+1 555 123 4567' });
+    [text, ssid, subj, body].forEach(ownDir);
+    [pass, mail, tel].forEach((e) => { e.dir = 'ltr'; });
     const groups = {
       text: [field(t('qrContent'), text)],
       wifi: [field(t('qrSsid'), ssid), field(t('qrPass'), pass), field(t('qrSecurity'), sec), h('label', { class: 'check' }, hidden, h('span', { text: t('qrHidden') }))],
@@ -716,8 +730,9 @@
       }
     }
     let matrix = null, n = 0;
+    let shown = '';
     async function render() {
-      inputs.replaceChildren(...groups[type.value]);
+      if (shown !== type.value) { shown = type.value; inputs.replaceChildren(...groups[shown]); } // swapping on every key would drop the focus
       await loadScript(LIB + 'toqr.js');
       const data = payload();
       const ctx = canvas.getContext('2d');
@@ -751,6 +766,7 @@
   /* ================================================================== */
   function wordCounter() {
     const ta = h('textarea', { class: 'wc-text', rows: '12', placeholder: t('wcPlaceholder'), spellcheck: 'true', 'aria-label': t('wcPlaceholder') });
+    ownDir(ta);
     const stat = (k) => { const v = h('strong', { text: '0' }); return [h('div', { class: 'stat' }, v, h('span', { text: t(k) })), v]; };
     const keys = ['wcWords', 'wcChars', 'wcCharsNoSpace', 'wcSentences', 'wcParagraphs', 'wcReading', 'wcSpeaking'];
     const S = Object.fromEntries(keys.map((k) => [k, stat(k)]));
@@ -790,13 +806,23 @@
   /* ================================================================== */
   // w, h in mm; head = crown-to-chin height as a share of the photo height; top = gap above the crown.
   const PP = [
-    { id: 'eu', w: 35, h: 45, head: 34 / 45, top: 4 / 45, regions: ['EU', 'GB', 'TR', 'AU', 'RU'] },
+    { id: 'eu', w: 35, h: 45, head: 33 / 45, top: 5 / 45, regions: ['EU', 'GB', 'JP', 'KR', 'TW', 'AU', 'RU'] },
     { id: 'us', w: 50.8, h: 50.8, head: 30 / 50.8, top: 7 / 50.8, inch: '2 × 2 in', regions: ['US'] },
+    { id: 'in', w: 35, h: 45, head: 36.5 / 45, top: 4 / 45, regions: ['IN'] },
+    { id: 'tr', w: 50, h: 60, head: 34 / 60, top: 10 / 60, regions: ['TR'] },
     { id: 'cn', w: 33, h: 48, head: 30 / 48, top: 4 / 48, regions: ['CN'] },
     { id: 'ca', w: 50, h: 70, head: 34 / 70, top: 12 / 70, regions: ['CA'] },
+    { id: 'hk', w: 40, h: 50, head: 34 / 50, top: 6 / 50, regions: ['HK'] },
+    { id: 'my', w: 35, h: 50, head: 0.62, top: 0.12, regions: ['MY'] },
+    { id: '40x60', w: 40, h: 60, head: 0.6, top: 0.12, regions: ['VN'] },
     { id: '30x40', w: 30, h: 40, head: 0.72, top: 0.09 },
-    { id: '40x60', w: 40, h: 60, head: 0.6, top: 0.12 },
   ];
+  // first choice: the size of the visitor's country if the browser names one, else the page language
+  const ppStart = () => {
+    const reg = (navigator.language || '').split('-').pop().toUpperCase();
+    const own = PP.find((p) => p.regions && p.regions.includes(reg));
+    return own ? own.id : { tr: 'tr', zh: 'cn', hi: 'in' }[LANG] || 'eu';
+  };
   function passportPhoto() {
     const ui = shell({ accept: 'image/*', multiple: false, onFiles: async ([f]) => {
       ui.say('');
@@ -808,7 +834,7 @@
     const regionName = (() => { try { const d = new Intl.DisplayNames([LANG], { type: 'region' }); return (r) => d.of(r) || r; } catch { return (r) => r; } })();
     const mm = (v) => nf(v, 1);
     const listFmt = (xs) => xs.join({ ar: '، ', fa: '، ', zh: '、' }[LANG] || ', ');
-    const preset = select(PP.map((p) => [p.id, `${p.inch || `${mm(p.w)} × ${mm(p.h)} mm`}${p.regions ? ' · ' + listFmt(p.regions.map(regionName)) : ''}`]), 'eu');
+    const preset = select(PP.map((p) => [p.id, `${p.inch || `${mm(p.w)} × ${mm(p.h)} mm`}${p.regions ? ' · ' + listFmt(p.regions.map(regionName)) : ''}`]), ppStart());
     const sheet = select([['10x15', t('ppSheet10x15')], ['a4', t('ppSheetA4')]], '10x15');
     const zoomIn = h('input', { type: 'range', min: '0', max: '100', step: '1', value: '0', 'aria-label': t('ppZoom') });
     const rotIn = h('input', { type: 'range', min: '-15', max: '15', step: '0.5', value: '0', 'aria-label': t('ppRotate') });
@@ -906,7 +932,7 @@
     const fname = (x) => `${baseName(img.file.name)}-${x}.jpg`;
     bPhoto.onclick = () => ui.busy(bPhoto, async () => {
       const p = P(), c = photoCanvas(DPI);
-      download(await canvasBlob(c, 'image/jpeg', 0.95), fname(`${p.w}x${p.h}mm`));
+      download(await jpegDpi(await canvasBlob(c, 'image/jpeg', 0.95), DPI), fname(`${p.w}x${p.h}mm`));
       ui.say(`${c.width} × ${c.height} px · ${DPI} dpi`, 'good');
     });
     bSheet.onclick = () => ui.busy(bSheet, async () => {
@@ -925,7 +951,7 @@
         const x = px(x0 + k * (p.w + gap)), y = px(y0 + r * (p.h + gap));
         ctx.drawImage(one, x, y, one.width, one.height); ctx.strokeRect(x + 0.5, y + 0.5, one.width - 1, one.height - 1);
       }
-      download(await canvasBlob(c, 'image/jpeg', 0.95), fname(sheet.value === 'a4' ? 'A4' : '10x15cm'));
+      download(await jpegDpi(await canvasBlob(c, 'image/jpeg', 0.95), dpi), fname(sheet.value === 'a4' ? 'A4' : '10x15cm'));
       ui.say(t('ppCopies', { n: rows * cols }), 'good');
     });
   }

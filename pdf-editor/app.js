@@ -97,7 +97,7 @@ function updButtons() {
 
 /* ---------- PDF açma ---------- */
 async function loadSource(bytes, name) {
-  const task = pdfjsLib.getDocument({ data: bytes.slice(), fontExtraProperties: true, isEvalSupported: false });
+  const task = pdfjsLib.getDocument({ data: bytes.slice(), fontExtraProperties: true, isEvalSupported: false, cMapUrl: '/tools/lib/cmaps/', cMapPacked: true });
   task.onPassword = (update, reason) => {
     const p = prompt(reason === 2 ? T('pwWrong') : T('pwAsk', { n: name }));
     if (p === null) task.destroy(); else update(p);
@@ -1242,7 +1242,7 @@ async function buildPdf() {
   return await out.save();
 }
 async function flatten(bytes) {
-  const pdf = await pdfjsLib.getDocument({ data: bytes, isEvalSupported: false }).promise;
+  const pdf = await pdfjsLib.getDocument({ data: bytes, isEvalSupported: false, cMapUrl: '/tools/lib/cmaps/', cMapPacked: true }).promise;
   const out = await PDFDocument.create();
   for (let i = 1; i <= pdf.numPages; i++) {
     const pg = await pdf.getPage(i), vp = pg.getViewport({ scale: 1 });
@@ -1270,7 +1270,7 @@ async function save(safe) {
 async function writeFile(bytes, name) {
   if (window.showSaveFilePicker) {
     try {
-      const h = await showSaveFilePicker({ suggestedName: name, types: [{ description: 'PDF belgesi', accept: { 'application/pdf': ['.pdf'] } }] });
+      const h = await showSaveFilePicker({ suggestedName: name, types: [{ description: 'PDF', accept: { 'application/pdf': ['.pdf'] } }] });
       const w = await h.createWritable(); await w.write(bytes); await w.close(); toast(T('saved', { n: h.name })); return;
     } catch (e) { if (e.name === 'AbortError') { toast(T('cancelled')); return; } console.warn(e); }
   }
