@@ -164,13 +164,13 @@
 
     $("#navCenter").innerHTML = `
       <a href="#apps">${esc(t("nav.apps"))}</a>
+      <a href="${booksUrl}">${esc(t("nav.books"))}</a>
       <a href="#studio">${esc(t("nav.studio"))}</a>
       <a href="/pulse/">News Pulse</a>
       <a href="/pdf-editor/">${esc(t("nav.pdf"))}</a>
       <a href="/doc-editor/">${esc(t("nav.doc"))}</a>
       <a href="/sheet-editor/">${esc(t("nav.sheet"))}</a>
       ${toolsLink()}
-      <a href="${booksUrl}">${esc(t("nav.books"))}</a>
       <a href="#about">${esc(t("nav.about"))}</a>
       <a href="#contact">${esc(t("nav.contact"))}</a>`;
 
@@ -181,13 +181,13 @@
       </ul>
       <p class="drawer-label">Avora</p>
       <ul class="drawer-links">
+        <li><a href="${booksUrl}">${esc(t("nav.books"))}</a></li>
         <li><a href="#studio">${esc(t("nav.studio"))}</a></li>
         <li><a href="/pulse/">News Pulse</a></li>
         <li><a href="/pdf-editor/">${esc(t("nav.pdf"))}</a></li>
         <li><a href="/doc-editor/">${esc(t("nav.doc"))}</a></li>
         <li><a href="/sheet-editor/">${esc(t("nav.sheet"))}</a></li>
         ${toolsLink(true)}
-        <li><a href="${booksUrl}">${esc(t("nav.books"))}</a></li>
         <li><a href="#about">${esc(t("nav.about"))}</a></li>
         <li><a href="#contact">${esc(t("nav.contact"))}</a></li>
         <li><a href="privacy.html">${esc(t("app.privacy"))}</a></li>
