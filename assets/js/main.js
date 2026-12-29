@@ -9,7 +9,7 @@
   const LANGS = Object.keys(I18N);
   const STORE_KEY = "avora.lang";
   // Girişte ufuktan yükselen telefonlar, soldan sağa (ortadaki en yüksek).
-  const STAGE = ["pawlyn", "radarpilot", "okloop", "1839cam", "halalfoodradar", "skinblush", "lighto"];
+  const STAGE = ["pawlyn", "radarpilot", "okloop", "1839cam", "halalfoodradar", "platesure", "lighto"];
 
   /* ---------- Dil ---------- */
   function pickLang() {
@@ -381,7 +381,7 @@
 
   /* ---------- Giriş sahnesi 3D (three.js): sayfa yüklendikten sonra gelir; WebGL yoksa düz telefonlar kalır ---------- */
   // Halkadaki sıra: ortadaki telefon ve sağından başlayarak diğerleri; ilk yedisi düz sahnedekiyle aynı yerde.
-  const RING = ["1839cam", "halalfoodradar", "skinblush", "lighto", "kitescan", "tefter", "ovelo", "examencivique", "platesure", "pawlyn", "radarpilot", "okloop"];
+  const RING = ["1839cam", "halalfoodradar", "lighto", "kitescan", "tefter", "ovelo", "examencivique", "platesure", "pawlyn", "radarpilot", "okloop"];
   let scene3d = null, showApp = null;
   async function stage3d() {
     if (document.readyState !== "complete") await new Promise((ok) => window.addEventListener("load", ok, { once: true }));
