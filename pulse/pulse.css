@@ -9,7 +9,7 @@
   src: url("/assets/fonts/vazirmatn.woff2") format("woff2");
   unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+200C-200F, U+FB50-FDFF, U+FE70-FEFF; }
 
-:root { color-scheme: light; --paper: #fff; --mist: #f4f2f8; --mist-2: #e9e5f1; --ink: #17122b; --ink-2: #57516b; --line: #e4e1ea; --sun: #ffc23a; --sun-low: #ff7f4f; --accent: #b83c12;
+:root { color-scheme: light; --paper: #fff; --mist: #edf3f6; --mist-2: #dfe9ee; --ink: #10283a; --ink-2: #4b6070; --line: #dfe5e8; --sun: #ffc23a; --sun-low: #ff7f4f; --accent: #b8431a;
   --font: "Instrument Sans", "Avora Vazirmatn", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
@@ -42,12 +42,18 @@ a { color: inherit; }
 .card p { margin: 0; color: var(--ink-2); font-size: 16px; line-height: 1.5; }
 .card.big { display: grid; grid-template-columns: 1.35fr 1fr; margin-bottom: clamp(32px, 4vw, 56px); border-radius: 34px; overflow: hidden; background: var(--sun); }
 .card.big img, .card.big .ph { height: 100%; border-radius: 0; }
+.card.big .ph { aspect-ratio: auto; min-height: 260px; }
 .card.big .txt { padding: clamp(24px, 3.4vw, 48px); align-self: center; }
 .card.big h2 { font-size: clamp(28px, 3.1vw, 44px); line-height: 1.06; letter-spacing: -.035em; margin: 16px 0 14px; }
 .card.big:hover h2 { text-decoration-color: var(--ink); }
 .card.big p { font-size: 18px; color: var(--ink); }
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: clamp(28px, 3.4vw, 44px) clamp(20px, 2.4vw, 32px); padding-bottom: clamp(64px, 8vw, 112px); }
 @media (max-width: 760px) { .card.big { grid-template-columns: 1fr; } .card.big .txt { padding: 24px 22px 28px; } }
+
+/* stories without a photo show our landscape */
+.card .ph, .grid .card:nth-child(3n) .ph { background: #1f5878 url("/assets/img/manzara/giris-gun.webp") 78% 62% / cover; }
+.grid .card:nth-child(3n+2) .ph { background: #0a1c28 url("/assets/img/manzara/serit.webp") 78% 100% / cover; }
+.grid .card:nth-child(3n+1) .ph { background: #d6e9f0 url("/assets/img/manzara/sabah.webp") 90% 40% / 170%; }
 
 /* Kicker line */
 .kicker, .card .kicker { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin: 0; font-size: 14.5px; font-weight: 500; color: var(--ink-2); }
@@ -90,7 +96,7 @@ a { color: inherit; }
 /* House promo (our own apps, no third-party ads) */
 .promo { margin-top: 14px; }
 .promo a { display: flex; align-items: center; gap: 18px; padding: 22px 24px; border-radius: 26px; text-decoration: none; color: #fff; background: var(--ink); transition: background .2s; }
-.promo a:hover { background: #2b2349; }
+.promo a:hover { background: #1d4561; }
 .promo img { width: 64px; height: 64px; border-radius: 22%; flex: none; }
 .promo .ptxt { display: flex; flex-direction: column; min-width: 0; line-height: 1.4; }
 .promo small { color: var(--sun); font-size: 14px; font-weight: 500; }
@@ -100,7 +106,7 @@ a { color: inherit; }
 @media (max-width: 520px) { .promo .pcta { display: none; } }
 
 /* Footer */
-.foot { box-shadow: 0 -1px 0 var(--line); padding: 26px 0 34px; font-size: 15px; }
+.foot { margin-top: clamp(56px, 7vw, 100px); box-shadow: 0 -1px 0 var(--line); padding: 26px 0 34px; font-size: 15px; }
 .foot .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 24px; }
 .foot a { color: var(--ink); text-decoration: none; font-weight: 500; padding-block: 8px; }
 .foot a:hover { text-decoration: underline; text-underline-offset: 4px; }

@@ -11,16 +11,16 @@
   unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+200C-200F, U+FB50-FDFF, U+FE70-FEFF; }
 
 .avm, .avp, .avb {
-  --m-paper: #fff; --m-ink: #17122b; --m-ink2: #57516b; --m-line: #e4e1ea; --m-mist: #f4f2f8; --m-hot: #b83c12;
+  --m-paper: #fff; --m-ink: #10283a; --m-ink2: #4b6070; --m-line: #dfe5e8; --m-mist: #edf3f6; --m-hot: #b8431a;
   --m-font: "Instrument Sans", "Avora Vazirmatn", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial,
     "Noto Sans Arabic", Tahoma, "Noto Sans Devanagari", "Nirmala UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
 }
-.avm-dark { --m-paper: #0f0c1a; --m-ink: #fff; --m-ink2: #bdb8cc; --m-line: rgb(255 255 255 / .12); --m-mist: rgb(255 255 255 / .09); --m-hot: #ffb27a; }
-@media (prefers-color-scheme: dark) { .avm-auto { --m-paper: #0f0c1a; --m-ink: #fff; --m-ink2: #bdb8cc; --m-line: rgb(255 255 255 / .12); --m-mist: rgb(255 255 255 / .09); --m-hot: #ffb27a; } }
+.avm-dark { --m-paper: #0c2434; --m-ink: #fff; --m-ink2: #b9cfdc; --m-line: rgb(255 255 255 / .12); --m-mist: rgb(255 255 255 / .09); --m-hot: #ffb27a; }
+@media (prefers-color-scheme: dark) { .avm-auto { --m-paper: #0c2434; --m-ink: #fff; --m-ink2: #b9cfdc; --m-line: rgb(255 255 255 / .12); --m-mist: rgb(255 255 255 / .09); --m-hot: #ffb27a; } }
 
 /* ---------- Menu ---------- */
 .avm { position: sticky; top: 0; z-index: 60; flex: none; box-sizing: border-box; width: 100%; height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 24px;
-  padding-inline: max(clamp(18px, 3.4vw, 48px), env(safe-area-inset-left, 0px)); background: var(--m-paper); color: var(--m-ink); box-shadow: 0 1px 0 var(--m-line);
+  padding-inline: max(clamp(18px, 3.4vw, 48px), env(safe-area-inset-left, 0px)); background: var(--m-top, var(--m-paper)); color: var(--m-ink); box-shadow: 0 1px 0 var(--m-rule, var(--m-line));
   font: 500 15.5px/1.4 var(--m-font); text-align: start; -webkit-font-smoothing: antialiased; }
 .avm *, .avp *, .avb * { box-sizing: border-box; }
 .avm a, .avm a:hover { color: inherit; text-decoration: none; }
@@ -42,11 +42,11 @@
 .avm summary:hover, .avm-menu summary { background: var(--m-mist); }
 .avm details { margin: 0; padding: 0; border: 0; background: none; }
 .avm-lang { position: relative; }
-.avm .avm-langs { position: absolute; inset-inline-end: 0; top: calc(100% + 8px); min-width: 210px; max-height: min(70vh, 640px); overflow: auto; padding: 8px; border-radius: 20px; background: var(--m-paper); box-shadow: 0 0 0 1px var(--m-line), 0 14px 40px rgb(23 18 43 / .2); }
+.avm .avm-langs { position: absolute; inset-inline-end: 0; top: calc(100% + 8px); min-width: 210px; max-height: min(70vh, 640px); overflow: auto; padding: 8px; border-radius: 20px; background: var(--m-paper); box-shadow: 0 0 0 1px var(--m-line), 0 14px 40px rgb(8 28 42 / .2); }
 .avm-langs a { display: block; padding: 10px 14px; border-radius: 12px; }
 .avm-langs a:hover { background: var(--m-mist); }
-.avm .avm-langs a[aria-current] { background: #ffc23a; color: #17122b; }
-.avm-menu[open]::before { content: ""; position: fixed; inset: 0; z-index: 1; background: rgb(23 18 43 / .45); }
+.avm .avm-langs a[aria-current] { background: #ffc23a; color: #10283a; }
+.avm-menu[open]::before { content: ""; position: fixed; inset: 0; z-index: 1; background: rgb(8 28 42 / .45); }
 .avm-panel { position: fixed; z-index: 2; inset-block: 0; inset-inline-end: 0; width: min(420px, 100%); height: 100vh; height: 100dvh; overflow-y: auto; overscroll-behavior: contain; padding: 14px 24px 40px; background: var(--m-paper); animation: avm-in .3s cubic-bezier(.16, 1, .3, 1); }
 @keyframes avm-in { from { transform: translateX(40px); opacity: 0; } }
 [dir="rtl"] .avm-panel { animation-name: avm-in-rtl; }
@@ -80,12 +80,12 @@ html.avm-open { overflow: hidden; }
 .avp-go { display: inline-flex; align-items: center; min-height: 40px; padding: 4px 16px; border-radius: 12px; background: var(--on); color: var(--tile); font-size: 15px; line-height: 1.25; font-weight: 600; }
 .avp-soon { font-size: 14px; font-weight: 600; white-space: nowrap; }
 .avp-art { align-self: end; }
-.avp-phone { position: relative; display: block; aspect-ratio: 720 / 1540; padding: 3%; border-radius: 15% / 7%; background: #0c0a14; box-shadow: 0 0 0 1.5px rgb(255 255 255 / .22) inset, 0 24px 44px -20px rgb(23 18 43 / .5); }
+.avp-phone { position: relative; display: block; aspect-ratio: 720 / 1540; padding: 3%; border-radius: 15% / 7%; background: #0c0a14; box-shadow: 0 0 0 1.5px rgb(255 255 255 / .22) inset, 0 24px 44px -20px rgb(8 28 42 / .5); }
 .avp-phone img { display: block; width: 100%; height: 100%; max-width: none; margin: 0; border: 0; object-fit: cover; object-position: top; border-radius: 13% / 6%; }
 .avp-phone i { position: absolute; top: 3.1%; left: 50%; width: 27%; height: 3.3%; translate: -50% 0; background: #0c0a14; border-radius: 99px; }
 .avp-card .avp-phone { margin-bottom: -88%; transition: transform .45s cubic-bezier(.16, 1, .3, 1); }
 .avp-card:hover .avp-phone { transform: translateY(-10px); }
-.avp-card .avp-icon { display: block; width: 100%; height: auto; margin: 0 0 24px; border: 0; border-radius: 22.5%; box-shadow: 0 14px 30px -14px rgb(23 18 43 / .5); }
+.avp-card .avp-icon { display: block; width: 100%; height: auto; margin: 0 0 24px; border: 0; border-radius: 22.5%; box-shadow: 0 14px 30px -14px rgb(8 28 42 / .5); }
 @media (prefers-reduced-motion: reduce) { .avp-card .avp-phone, .avm-panel { transition: none; animation: none; } }
 
 /* ---------- Editors: menu in one slim row, one line for our app at the bottom ---------- */
@@ -95,15 +95,15 @@ html.avm-open { overflow: hidden; }
 #site .avm-links { height: 40px; column-gap: clamp(12px, 1.4vw, 24px); }
 #site .avm-links a { height: 40px; }
 #site summary { min-height: 40px; font-size: 14px; }
-.avb { flex: none; display: flex; align-items: center; gap: 12px; min-height: 46px; padding: 4px 12px; background: #17122b; color: #fff; font: 400 14px/1.35 var(--m-font); }
+.avb { flex: none; display: flex; align-items: center; gap: 12px; min-height: 46px; padding: 4px 12px; background: #10283a; color: #fff; font: 400 14px/1.35 var(--m-font); }
 .avb[hidden] { display: none; }
 .avb img { width: 28px; height: 28px; border-radius: 7px; flex: none; }
 .avb p { flex: 1 1 auto; min-width: 0; margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: inherit; }
 .avb strong { font-weight: 600; }
-.avb p span { color: #d5d1e0; margin-inline-start: 6px; }
+.avb p span { color: #c3d6e2; margin-inline-start: 6px; }
 .avb .avp-soon { color: #ffc23a; }
-.avb a { flex: none; display: inline-flex; align-items: center; min-height: 34px; padding: 0 14px; border-radius: 10px; background: #ffc23a; color: #17122b; font-weight: 600; text-decoration: none; white-space: nowrap; }
-.avb .avb-x { flex: none; display: grid; place-items: center; width: 36px; height: 36px; min-width: 0; padding: 0; border: 0; border-radius: 10px; background: none; color: #d5d1e0; cursor: pointer; }
+.avb a { flex: none; display: inline-flex; align-items: center; min-height: 34px; padding: 0 14px; border-radius: 10px; background: #ffc23a; color: #10283a; font-weight: 600; text-decoration: none; white-space: nowrap; }
+.avb .avb-x { flex: none; display: grid; place-items: center; width: 36px; height: 36px; min-width: 0; padding: 0; border: 0; border-radius: 10px; background: none; color: #c3d6e2; cursor: pointer; }
 .avb .avb-x:hover { background: rgb(255 255 255 / .12); color: #fff; }
 @media (max-width: 640px) { .avb { gap: 9px; } .avb p { white-space: normal; font-size: 13px; line-height: 1.25; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; } .avb .avp-soon { display: none; } .avb a { padding: 0 11px; } .avb .avb-x { width: 30px; } }
 
@@ -116,10 +116,47 @@ html.avm-open { overflow: hidden; }
 .av-app .avs-copy h1 { font-size: clamp(36px, 4.6vw, 58px); line-height: 1.05; letter-spacing: -.035em; margin-bottom: 18px; text-wrap: balance; }
 .av-app .avs-copy p, .av-app .avs-copy li { text-align: start; -webkit-hyphens: manual; hyphens: manual; }
 :lang(ar).av-app h1, :lang(fa).av-app h1, :lang(hi).av-app h1, :lang(zh).av-app h1 { letter-spacing: 0; line-height: 1.25; }
-.av-app .avs-copy .hero a[href*="apps.apple.com"] { display: inline-flex; align-items: center; min-height: 50px; padding: 0 22px; margin-inline-end: 8px; border-radius: 14px; background: #ffc23a; color: #17122b; font-weight: 600; text-decoration: none; }
+.av-app .avs-copy .hero a[href*="apps.apple.com"] { display: inline-flex; align-items: center; min-height: 50px; padding: 0 22px; margin-inline-end: 8px; border-radius: 14px; background: #ffc23a; color: #10283a; font-weight: 600; text-decoration: none; }
 .avs-art { position: sticky; top: 100px; display: grid; justify-items: center; align-items: end; min-height: 380px; padding: 44px 32px 0; border-radius: 34px; overflow: hidden; background: var(--tile); }
 .avs-art .avp-phone { width: min(260px, 82%); margin-bottom: -70px; }
-.avs-art .avs-icon { align-self: center; width: min(190px, 60%); height: auto; margin-bottom: 44px; border-radius: 22.5%; box-shadow: 0 30px 60px -24px rgb(23 18 43 / .5); }
+.avs-art .avs-icon { align-self: center; width: min(190px, 60%); height: auto; margin-bottom: 44px; border-radius: 22.5%; box-shadow: 0 30px 60px -24px rgb(8 28 42 / .5); }
 @media (max-width: 860px) { .av-app .avs-grid { grid-template-columns: minmax(0, 1fr); } .avs-art { position: static; min-height: 0; } .avs-art .avp-phone { margin-bottom: -46%; } }
 
 @media print { .avm, .avp, .avb { display: none !important; } }
+
+/* ---------- One day: morning at the top of every page, night with the lit cabin at the bottom ----------
+   Pictures: 2-atolye/tasarim (sahneler.mjs). The home page has its own, larger scenes. */
+.avm:not(.avm-dark, .avm-auto, #site) { --m-top: #d6e9f0; --m-rule: transparent; --m-mist: rgb(255 255 255 / .62); }
+body:has(> .avm:not(#site)):not(.landing) { position: relative; isolation: isolate; overflow-x: clip; }
+body:has(> .avm:not(#site)):not(.landing)::before { content: ""; position: absolute; z-index: -1; top: 0; left: 0; right: 0; height: clamp(520px, 43.4vw, 800px); background: #fff url("/assets/img/manzara/sabah.webp") 50% 100% / cover no-repeat; pointer-events: none; }
+[dir="rtl"] body::before { transform: scaleX(-1); }
+/* long texts stand on plain morning sky */
+body:has(> .avm:not(#site)):not(.landing):has(.article, main > .meta, main > section > .meta, main > header + .meta)::before { height: 460px; background: linear-gradient(180deg, #d6e9f0, #e9f1ee 40%, #fdf3e2 72%, #fff); }
+
+.avm:not(#site) ~ footer:not(.wrap), .avm:not(#site) ~ main footer { position: relative; isolation: isolate; box-shadow: none; border: 0; padding-top: clamp(200px, 17vw, 270px); padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px)); color: #c3d6e2; font-size: 15px; }
+.avm:not(#site) ~ footer:not(.wrap)::before, .avm:not(#site) ~ main footer::before { content: ""; position: absolute; z-index: -1; inset-block: 0; left: calc(50% - 50vw); width: 100vw; background: #0a1c28 url("/assets/img/manzara/serit.webp") 50% 100% / cover no-repeat; }
+.avm:not(#site) ~ footer:not(.wrap) :is(a, span), .avm:not(#site) ~ main footer :is(a, span) { color: #fff; text-align: start; }
+.avm:not(#site) ~ main:has(> footer) { padding-bottom: 0; }
+@media (max-width: 799px) {
+  body:has(> .avm:not(#site)):not(.landing)::before { height: 620px; background-image: url("/assets/img/manzara/sabah-m.webp"); }
+  .avm:not(#site) ~ footer:not(.wrap)::before, .avm:not(#site) ~ main footer::before { background-image: url("/assets/img/manzara/serit-m.webp"); }
+}
+
+/* App pages and the legal pages of the apps: the same light page, the colour of the app stays on its card */
+body:is(.av-app, :has(> .avm:is(.avm-dark, .avm-auto))):not(.landing) { color-scheme: light; --bg: #fff; --surface: #edf3f6; --surface2: #edf3f6; --line: #dfe5e8; --text: #10283a; --sub: #4b6070; background: #fff; color: #10283a;
+  font: 400 17px/1.6 "Instrument Sans", "Avora Vazirmatn", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans Arabic", Tahoma, "Noto Sans Devanagari", "Nirmala UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; -webkit-font-smoothing: antialiased; }
+body:not(.landing) > .avm:is(.avm-dark, .avm-auto) { --m-top: #d6e9f0; --m-rule: transparent; --m-paper: #fff; --m-ink: #10283a; --m-ink2: #4b6070; --m-line: #dfe5e8; --m-mist: rgb(255 255 255 / .62); --m-hot: #b8431a; }
+body:not(.landing) > .avm:is(.avm-dark, .avm-auto) ~ main :is(h1, h2, h3) { color: #10283a; font-family: inherit; font-weight: 600; letter-spacing: -.025em; text-wrap: balance; }
+body:not(.landing) > .avm:is(.avm-dark, .avm-auto) ~ main :is(p, li, td, th, .card, .box) { color: #33495a; text-align: start; -webkit-hyphens: manual; hyphens: manual; }
+body:not(.landing) > .avm:is(.avm-dark, .avm-auto) ~ main :is(.meta, .hero p) { color: #4b6070; }
+body:not(.landing) > .avm:is(.avm-dark, .avm-auto) ~ main :is(p, li, td, .langs, .meta, .box) a { color: #a83a12; }
+body:not(.landing) > .avm:is(.avm-dark, .avm-auto) ~ main > header a, .av-app .avs-copy > header a { color: #10283a; }
+body:not(.landing) > .avm:is(.avm-dark, .avm-auto) ~ main :is(.card, .box) { background: #edf3f6; border: 0; border-radius: 22px; }
+body:not(.landing) > .avm:is(.avm-dark, .avm-auto) ~ main .avora-home { color: #4b6070 !important; }
+.av-app .avs-copy :is(h1, h2) { color: #10283a; }
+.av-app .avs-copy h2 { font-size: clamp(22px, 2vw, 27px); line-height: 1.2; margin: 44px 0 10px; }
+.av-app .avs-copy .hero p { font-size: clamp(17px, 1.4vw, 19px); }
+.av-app .cta a { min-height: 50px; display: inline-flex; align-items: center; border-radius: 14px; }
+.av-app .cta .primary { background: #ffc23a; color: #10283a; }
+.av-app .cta .ghost { background: #fff; color: #10283a; box-shadow: inset 0 0 0 1.5px #dfe5e8; }
+.avs-art { box-shadow: 0 30px 60px -34px rgb(8 28 42 / .5); }
