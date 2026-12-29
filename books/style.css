@@ -36,7 +36,10 @@ h1, h2 { margin: 0; font-weight: 600; letter-spacing: var(--tight); line-height:
 .pages a { display: block; background: #fff; overflow: hidden; }
 .pages a:first-child { border-radius: 4px 0 0 4px; }
 .pages a:last-child { border-radius: 0 4px 4px 0; }
-.look details { margin-top: 22px; border-radius: 20px; background: var(--mist); }
+.look .print { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; margin: 26px 0 0; font-size: 17px; }
+.print .buy { flex: none; max-width: 100%; }
+.print span { flex: 1 1 280px; line-height: 1.45; }
+.look details { margin-top: 26px; border-radius: 20px; background: var(--mist); }
 .look summary { padding: 18px 24px; font-weight: 600; cursor: pointer; }
 .look details p { margin: 0; padding: 0 24px 20px; }
 
