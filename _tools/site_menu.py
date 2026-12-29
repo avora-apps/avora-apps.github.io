@@ -15,12 +15,12 @@ EDITORS = {"pdf-editor": ["kitescan", "ovelo"], "doc-editor": ["kitescan", "ovel
 EDITOR_LANGS = ["en", "tr", "de", "fr", "es"]
 IMAGE_TOOLS = {"passport-photo-maker", "remove-background", "enhance-photo", "compress-image", "resize-image"}
 RELATED = {  # shown at the end of each app's own page
-    "1839cam": ["lighto", "skinblush", "radarpilot"], "radarpilot": ["okloop", "1839cam", "kitescan"], "kitescan": ["ovelo", "tefter", "lighto"],
-    "okloop": ["pawlyn", "radarpilot", "ovelo"], "halalfoodradar": ["platesure", "skinblush", "okloop"], "lighto": ["1839cam", "kitescan", "ovelo"],
-    "platesure": ["halalfoodradar", "skinblush", "okloop"], "skinblush": ["platesure", "1839cam", "halalfoodradar"], "pawlyn": ["okloop", "platesure", "ovelo"],
+    "1839cam": ["lighto", "kitescan", "radarpilot"], "radarpilot": ["okloop", "1839cam", "kitescan"], "kitescan": ["ovelo", "tefter", "lighto"],
+    "okloop": ["pawlyn", "radarpilot", "ovelo"], "halalfoodradar": ["platesure", "kitescan", "okloop"], "lighto": ["1839cam", "kitescan", "ovelo"],
+    "platesure": ["halalfoodradar", "pawlyn", "okloop"], "pawlyn": ["okloop", "platesure", "ovelo"],
     "ovelo": ["kitescan", "tefter", "okloop"], "tefter": ["ovelo", "kitescan", "radarpilot"], "examencivique": ["kitescan", "ovelo", "okloop"]}
 DARK = {"1839cam", "halalfoodradar", "kitescan", "lighto", "platesure", "radarpilot", "tefter"}   # pages with a dark ground
-AUTO = {"ovelo", "skinblush"}                                                                      # follow the visitor's light/dark setting
+AUTO = {"ovelo"}                                                                      # follow the visitor's light/dark setting
 E = lambda s: html.escape(str(s), quote=True)
 LOGO = ('<svg viewBox="0 0 100 100" fill="none" aria-hidden="true"><path d="M18 82 L50 20 L82 82" stroke="currentColor" stroke-width="9" '
         'stroke-linecap="round" stroke-linejoin="round"/><path class="avm-sun" d="M33 82 A17 17 0 0 1 67 82 Z"/></svg>')
@@ -148,7 +148,7 @@ def apply(s, rel):
             ids = ["kitescan", "1839cam", "lighto"] if not slug else ["1839cam", "lighto"] if slug in IMAGE_TOOLS else ["tefter", "kitescan"] if slug == "qr-code-generator" else ["kitescan", "ovelo"]
             at = s.index('<section class="block faq">') if slug else s.index("</main>")
         else:
-            ids, at = ["platesure", "skinblush"], s.index("</main>")
+            ids, at = ["platesure", "okloop"], s.index("</main>")
         s = s[:at] + cards(ids, lang) + "\n" + s[at:]
     elif rel == "pulse/index.html":
         s = re.sub(r"<!-- apps -->.*?<!-- /apps -->\n?", "", s, flags=re.S)
