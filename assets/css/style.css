@@ -212,7 +212,7 @@ a:hover > .arr { transform: translateX(4px); }
 
 /* ---------- Uygulamalar ---------- */
 .apps { background: var(--morning); --ink-2: #5a5648; --line: #ecdcbc; }
-.live { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); }
+.live { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); }
 .app { position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; align-items: flex-start; height: clamp(600px, 47vw, 680px); padding: clamp(22px, 2.2vw, 34px); padding-bottom: 0; border-radius: var(--round); background: var(--tile); color: var(--on); }
 .app-id { display: flex; align-items: center; gap: 13px; line-height: 1.3; }
 .app-id h3 { font-size: 19px; font-weight: 600; letter-spacing: -.01em; }
@@ -229,6 +229,14 @@ a:hover > .arr { transform: translateX(4px); }
 .app-art .phone { width: min(240px, 74%); transition: transform .5s var(--ease); }
 .app:hover .phone { transform: translateY(-10px); }
 .big-icon { align-self: center; width: min(200px, 56%); height: auto; border-radius: 24%; box-shadow: 0 30px 60px -20px rgb(0 0 0 / .45); }
+/* Geniş ekranda kart yan yana: yazı bir yanda, telefon öbür yanda (dört uygulama, 2 x 2) */
+@media (min-width: 1100px) {
+  .app { display: grid; grid-template-columns: minmax(0, 1fr) min(240px, 38%); grid-template-rows: auto auto auto 1fr; column-gap: clamp(20px, 2.4vw, 40px); justify-items: start; height: clamp(430px, 32vw, 460px); }
+  .app > :not(.app-art) { grid-column: 1; }
+  .app-art { grid-column: 2; grid-row: 1 / -1; height: 100%; margin-top: 0; }
+  .app-art .phone { width: 100%; }
+  .big-icon { width: 100%; margin-bottom: clamp(22px, 2.2vw, 34px); }
+}
 .soon-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 24px; margin-top: clamp(44px, 5vw, 76px); padding-bottom: 18px; }
 .soon-head h3 { font-size: clamp(25px, 2.5vw, 36px); font-weight: 600; letter-spacing: -.03em; line-height: 1.15; }
 .soon-head a { font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }

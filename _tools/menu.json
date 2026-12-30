@@ -369,6 +369,208 @@
    }
   },
   {
+   "id": "halalfoodradar",
+   "name": "Halal Food Radar",
+   "tile": "#0e3f30",
+   "on": "#f6e7bd",
+   "island": true,
+   "store": "https://apps.apple.com/app/halal-food-radar-scanner/id6844984401",
+   "live": true,
+   "shots": [
+    "en"
+   ],
+   "text": {
+    "en": [
+     "Halal food scanner",
+     "Is it halal? Know in seconds."
+    ],
+    "tr": [
+     "Helal gıda tarayıcı",
+     "Helal mi? Saniyeler içinde öğrenin."
+    ],
+    "de": [
+     "Halal-Lebensmittelscanner",
+     "Ist es halal? In Sekunden Gewissheit."
+    ],
+    "fa": [
+     "اسکنر غذای حلال",
+     "حلال است یا نه؟ در چند ثانیه بفهمید."
+    ],
+    "ar": [
+     "فاحص الطعام الحلال",
+     "هل هو حلال؟ اعرف في ثوانٍ."
+    ],
+    "zh": [
+     "清真食品扫描",
+     "是否清真？几秒便知。"
+    ],
+    "es": [
+     "Escáner de comida halal",
+     "¿Es halal? Descúbrelo en segundos."
+    ],
+    "hi": [
+     "हलाल फ़ूड स्कैनर",
+     "क्या यह हलाल है? सेकंडों में जानें।"
+    ],
+    "fr": [
+     "Scanner d'aliments halal",
+     "Halal ou pas ? Réponse en quelques secondes."
+    ],
+    "pt": [
+     "Scanner de alimentos halal",
+     "É halal? Descubra em segundos."
+    ],
+    "it": [
+     "Scanner di cibo halal",
+     "È halal? Scoprilo in pochi secondi."
+    ],
+    "ru": [
+     "Сканер халяльных продуктов",
+     "Это халяль? Узнайте за секунды."
+    ],
+    "id": [
+     "Pemindai makanan halal",
+     "Halal atau tidak? Ketahui dalam hitungan detik."
+    ]
+   }
+  },
+  {
+   "id": "pawlyn",
+   "name": "Pawlyn",
+   "tile": "#1d7167",
+   "on": "#ffffff",
+   "island": false,
+   "store": "https://apps.apple.com/app/pawlyn-ai-pet-health-tracker/id6844689980",
+   "live": true,
+   "shots": [
+    "ar",
+    "de",
+    "en",
+    "es",
+    "fr",
+    "tr",
+    "zh"
+   ],
+   "text": {
+    "en": [
+     "Pet health & care",
+     "Your pet's health, all in one place."
+    ],
+    "tr": [
+     "Evcil hayvan sağlığı ve bakımı",
+     "Evcil dostunuzun sağlığı, tek bir yerde."
+    ],
+    "de": [
+     "Tiergesundheit & Pflege",
+     "Die Gesundheit deines Haustiers, an einem Ort."
+    ],
+    "fa": [
+     "سلامت و مراقبت از حیوان خانگی",
+     "همه‌چیز درباره سلامت حیوان خانگی‌تان، در یک جا."
+    ],
+    "ar": [
+     "صحة الحيوانات الأليفة ورعايتها",
+     "كل ما يخص صحة حيوانك الأليف، في مكان واحد."
+    ],
+    "zh": [
+     "宠物健康与护理",
+     "宠物健康，一处掌握。"
+    ],
+    "es": [
+     "Salud y cuidado de mascotas",
+     "La salud de tu mascota, en un solo lugar."
+    ],
+    "hi": [
+     "पालतू स्वास्थ्य और देखभाल",
+     "आपके पालतू की सेहत, एक ही जगह।"
+    ],
+    "fr": [
+     "Santé et soins des animaux",
+     "La santé de votre animal, au même endroit."
+    ],
+    "pt": [
+     "Saúde e cuidados do pet",
+     "A saúde do seu pet, tudo em um só lugar."
+    ],
+    "it": [
+     "Salute e cura degli animali",
+     "La salute del tuo animale, tutta in un unico posto."
+    ],
+    "ru": [
+     "Здоровье и уход за питомцами",
+     "Здоровье вашего питомца — всё в одном месте."
+    ],
+    "id": [
+     "Kesehatan & perawatan hewan",
+     "Kesehatan hewan peliharaan Anda, semua di satu tempat."
+    ]
+   }
+  },
+  {
+   "id": "examencivique",
+   "name": "Examen Civique Sans Stress",
+   "tile": "#1f2b4d",
+   "on": "#ffffff",
+   "island": true,
+   "store": "https://apps.apple.com/app/examen-civique-sans-stress/id6850390647",
+   "live": true,
+   "shots": [],
+   "text": {
+    "en": [
+     "Civic exam prep",
+     "All 530 official questions for the French civic exam, explained in your language. No account, no ads."
+    ],
+    "tr": [
+     "Vatandaşlık sınavı hazırlığı",
+     "Fransız vatandaşlık sınavının 530 resmi sorusu, kendi dilinizde açıklamalarla. Hesap yok, reklam yok."
+    ],
+    "de": [
+     "Vorbereitung auf den Einbürgerungstest",
+     "Alle 530 offiziellen Fragen des französischen examen civique, erklärt in deiner Sprache. Ohne Konto, ohne Werbung."
+    ],
+    "fa": [
+     "آمادگی آزمون مدنی",
+     "همه ۵۳۰ پرسش رسمی آزمون مدنی فرانسه، با توضیح به زبان شما. بدون حساب، بدون تبلیغ."
+    ],
+    "ar": [
+     "التحضير للامتحان المدني",
+     "كل الأسئلة الرسمية الـ530 للامتحان المدني الفرنسي، مشروحة بلغتك. بلا حساب ولا إعلانات."
+    ],
+    "zh": [
+     "公民考试备考",
+     "法国公民考试全部 530 道官方题目，配有你的语言讲解。无需账号，无广告。"
+    ],
+    "es": [
+     "Preparación del examen cívico",
+     "Las 530 preguntas oficiales del examen cívico francés, explicadas en tu idioma. Sin cuenta ni anuncios."
+    ],
+    "hi": [
+     "नागरिक परीक्षा की तैयारी",
+     "फ़्रांस की नागरिक परीक्षा के सभी 530 आधिकारिक प्रश्न, आपकी भाषा में समझाए गए। बिना अकाउंट, बिना विज्ञापन।"
+    ],
+    "fr": [
+     "Préparation à l'examen civique",
+     "Les 530 questions officielles de l'examen civique, expliquées dans votre langue. Sans compte, sans pub."
+    ],
+    "pt": [
+     "Preparação para o exame cívico",
+     "As 530 perguntas oficiais do exame cívico francês, explicadas no seu idioma. Sem conta, sem anúncios."
+    ],
+    "it": [
+     "Preparazione all'esame civico",
+     "Tutte le 530 domande ufficiali dell'esame civico francese, spiegate nella tua lingua. Niente account, niente pubblicità."
+    ],
+    "ru": [
+     "Подготовка к гражданскому экзамену",
+     "Все 530 официальных вопросов французского гражданского экзамена с объяснениями на вашем языке. Без аккаунта и рекламы."
+    ],
+    "id": [
+     "Persiapan ujian kewarganegaraan",
+     "Semua 530 pertanyaan resmi ujian kewarganegaraan Prancis, dijelaskan dalam bahasa Anda. Tanpa akun, tanpa iklan."
+    ]
+   }
+  },
+  {
    "id": "radarpilot",
    "name": "RadarPilot",
    "tile": "#2a5be8",
@@ -579,72 +781,6 @@
    }
   },
   {
-   "id": "halalfoodradar",
-   "name": "Halal Food Radar",
-   "tile": "#0e3f30",
-   "on": "#f6e7bd",
-   "island": true,
-   "store": "https://apps.apple.com/app/halal-food-radar-scanner/id6844984401",
-   "live": true,
-   "shots": [
-    "en"
-   ],
-   "text": {
-    "en": [
-     "Halal food scanner",
-     "Is it halal? Know in seconds."
-    ],
-    "tr": [
-     "Helal gıda tarayıcı",
-     "Helal mi? Saniyeler içinde öğrenin."
-    ],
-    "de": [
-     "Halal-Lebensmittelscanner",
-     "Ist es halal? In Sekunden Gewissheit."
-    ],
-    "fa": [
-     "اسکنر غذای حلال",
-     "حلال است یا نه؟ در چند ثانیه بفهمید."
-    ],
-    "ar": [
-     "فاحص الطعام الحلال",
-     "هل هو حلال؟ اعرف في ثوانٍ."
-    ],
-    "zh": [
-     "清真食品扫描",
-     "是否清真？几秒便知。"
-    ],
-    "es": [
-     "Escáner de comida halal",
-     "¿Es halal? Descúbrelo en segundos."
-    ],
-    "hi": [
-     "हलाल फ़ूड स्कैनर",
-     "क्या यह हलाल है? सेकंडों में जानें।"
-    ],
-    "fr": [
-     "Scanner d'aliments halal",
-     "Halal ou pas ? Réponse en quelques secondes."
-    ],
-    "pt": [
-     "Scanner de alimentos halal",
-     "É halal? Descubra em segundos."
-    ],
-    "it": [
-     "Scanner di cibo halal",
-     "È halal? Scoprilo in pochi secondi."
-    ],
-    "ru": [
-     "Сканер халяльных продуктов",
-     "Это халяль? Узнайте за секунды."
-    ],
-    "id": [
-     "Pemindai makanan halal",
-     "Halal atau tidak? Ketahui dalam hitungan detik."
-    ]
-   }
-  },
-  {
    "id": "lighto",
    "name": "Lighto",
    "tile": "#d5e2ff",
@@ -784,78 +920,6 @@
    }
   },
   {
-   "id": "pawlyn",
-   "name": "Pawlyn",
-   "tile": "#1d7167",
-   "on": "#ffffff",
-   "island": false,
-   "store": "",
-   "live": false,
-   "shots": [
-    "ar",
-    "de",
-    "en",
-    "es",
-    "fr",
-    "tr",
-    "zh"
-   ],
-   "text": {
-    "en": [
-     "Pet health & care",
-     "Your pet's health, all in one place."
-    ],
-    "tr": [
-     "Evcil hayvan sağlığı ve bakımı",
-     "Evcil dostunuzun sağlığı, tek bir yerde."
-    ],
-    "de": [
-     "Tiergesundheit & Pflege",
-     "Die Gesundheit deines Haustiers, an einem Ort."
-    ],
-    "fa": [
-     "سلامت و مراقبت از حیوان خانگی",
-     "همه‌چیز درباره سلامت حیوان خانگی‌تان، در یک جا."
-    ],
-    "ar": [
-     "صحة الحيوانات الأليفة ورعايتها",
-     "كل ما يخص صحة حيوانك الأليف، في مكان واحد."
-    ],
-    "zh": [
-     "宠物健康与护理",
-     "宠物健康，一处掌握。"
-    ],
-    "es": [
-     "Salud y cuidado de mascotas",
-     "La salud de tu mascota, en un solo lugar."
-    ],
-    "hi": [
-     "पालतू स्वास्थ्य और देखभाल",
-     "आपके पालतू की सेहत, एक ही जगह।"
-    ],
-    "fr": [
-     "Santé et soins des animaux",
-     "La santé de votre animal, au même endroit."
-    ],
-    "pt": [
-     "Saúde e cuidados do pet",
-     "A saúde do seu pet, tudo em um só lugar."
-    ],
-    "it": [
-     "Salute e cura degli animali",
-     "La salute del tuo animale, tutta in un unico posto."
-    ],
-    "ru": [
-     "Здоровье и уход за питомцами",
-     "Здоровье вашего питомца — всё в одном месте."
-    ],
-    "id": [
-     "Kesehatan & perawatan hewan",
-     "Kesehatan hewan peliharaan Anda, semua di satu tempat."
-    ]
-   }
-  },
-  {
    "id": "ovelo",
    "name": "Ovelo",
    "tile": "#ebe4d4",
@@ -982,70 +1046,6 @@
     "id": [
      "Buku utang",
      "Buku utang toko Anda, di saku Anda."
-    ]
-   }
-  },
-  {
-   "id": "examencivique",
-   "name": "Examen Civique Sans Stress",
-   "tile": "#1f2b4d",
-   "on": "#ffffff",
-   "island": true,
-   "store": "https://apps.apple.com/app/examen-civique-sans-stress/id6850390647",
-   "live": true,
-   "shots": [],
-   "text": {
-    "en": [
-     "Civic exam prep",
-     "All 530 official questions for the French civic exam, explained in your language. No account, no ads."
-    ],
-    "tr": [
-     "Vatandaşlık sınavı hazırlığı",
-     "Fransız vatandaşlık sınavının 530 resmi sorusu, kendi dilinizde açıklamalarla. Hesap yok, reklam yok."
-    ],
-    "de": [
-     "Vorbereitung auf den Einbürgerungstest",
-     "Alle 530 offiziellen Fragen des französischen examen civique, erklärt in deiner Sprache. Ohne Konto, ohne Werbung."
-    ],
-    "fa": [
-     "آمادگی آزمون مدنی",
-     "همه ۵۳۰ پرسش رسمی آزمون مدنی فرانسه، با توضیح به زبان شما. بدون حساب، بدون تبلیغ."
-    ],
-    "ar": [
-     "التحضير للامتحان المدني",
-     "كل الأسئلة الرسمية الـ530 للامتحان المدني الفرنسي، مشروحة بلغتك. بلا حساب ولا إعلانات."
-    ],
-    "zh": [
-     "公民考试备考",
-     "法国公民考试全部 530 道官方题目，配有你的语言讲解。无需账号，无广告。"
-    ],
-    "es": [
-     "Preparación del examen cívico",
-     "Las 530 preguntas oficiales del examen cívico francés, explicadas en tu idioma. Sin cuenta ni anuncios."
-    ],
-    "hi": [
-     "नागरिक परीक्षा की तैयारी",
-     "फ़्रांस की नागरिक परीक्षा के सभी 530 आधिकारिक प्रश्न, आपकी भाषा में समझाए गए। बिना अकाउंट, बिना विज्ञापन।"
-    ],
-    "fr": [
-     "Préparation à l'examen civique",
-     "Les 530 questions officielles de l'examen civique, expliquées dans votre langue. Sans compte, sans pub."
-    ],
-    "pt": [
-     "Preparação para o exame cívico",
-     "As 530 perguntas oficiais do exame cívico francês, explicadas no seu idioma. Sem conta, sem anúncios."
-    ],
-    "it": [
-     "Preparazione all'esame civico",
-     "Tutte le 530 domande ufficiali dell'esame civico francese, spiegate nella tua lingua. Niente account, niente pubblicità."
-    ],
-    "ru": [
-     "Подготовка к гражданскому экзамену",
-     "Все 530 официальных вопросов французского гражданского экзамена с объяснениями на вашем языке. Без аккаунта и рекламы."
-    ],
-    "id": [
-     "Persiapan ujian kewarganegaraan",
-     "Semua 530 pertanyaan resmi ujian kewarganegaraan Prancis, dijelaskan dalam bahasa Anda. Tanpa akun, tanpa iklan."
     ]
    }
   }

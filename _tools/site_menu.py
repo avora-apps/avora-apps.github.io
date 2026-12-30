@@ -79,7 +79,7 @@ def target(a, lang):
 
 def cards(ids, lang, title=None):
     out = ""
-    for i in ids:
+    for i in sorted(ids, key=lambda x: not APPS[x]["live"]):   # apps already in the store come first
         a = APPS[i]; to, label = target(a, lang)
         art = phone(a, lang) if shot(a, lang) else f'<img class="avp-icon" src="/{i}/icon.png" alt="" width="256" height="256" loading="lazy">'
         soon = "" if a["live"] else f'<span class="avp-soon">{E(L[lang]["soon"])}</span>'
