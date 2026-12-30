@@ -247,7 +247,7 @@
         <div class="wrap books-grid">
           <a class="books-pile" href="${booksUrl}" tabindex="-1" aria-hidden="true">
             <img class="page" src="/books/img/read-it-again-detective-p12.webp" alt="" width="1280" height="1600" loading="lazy" decoding="async">
-            <img class="cover" src="/books/img/read-it-again-detective-480.webp" srcset="/books/img/read-it-again-detective-480.webp 480w, /books/img/read-it-again-detective-960.webp 960w" sizes="(max-width: 899px) 52vw, 340px" alt="" width="960" height="1200" loading="lazy" decoding="async">
+            <span class="cover tome tome-detective"><span><img src="/books/img/read-it-again-detective-480.webp" srcset="/books/img/read-it-again-detective-480.webp 480w, /books/img/read-it-again-detective-960.webp 960w" sizes="(max-width: 899px) 52vw, 340px" alt="" width="960" height="1200" loading="lazy" decoding="async"><img class="spine" src="/books/img/read-it-again-detective-spine.webp" alt="" width="64" height="1000" loading="lazy" decoding="async"><i></i></span></span>
           </a>
           <div>
             <h2>${esc(t("books.title"))}</h2>
@@ -370,7 +370,7 @@
     app.setAttribute("aria-label", a.name);
     site.setAttribute("aria-label", t("hero.web"));
     $("p", site).textContent = t("hero.sample");
-    const ready = [$("img", book), $("img", site)].map((i) => i.decode().catch(() => {}));
+    const ready = [...$$("img", book), $("img", site)].map((i) => i.decode().catch(() => {}));
     if (old.getAttribute("src") === src) ready.push(old.decode().catch(() => {}));
     else {
       const img = new Image(720, 1560);
