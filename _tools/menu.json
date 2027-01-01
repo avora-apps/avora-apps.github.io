@@ -507,6 +507,73 @@
    }
   },
   {
+   "id": "kitescan",
+   "name": "KiteScan",
+   "tile": "#311a63",
+   "on": "#ffffff",
+   "island": true,
+   "store": "https://apps.apple.com/app/kitescan-pdf-scanner-ocr/id6848596310",
+   "live": true,
+   "shots": [
+    "en",
+    "tr"
+   ],
+   "text": {
+    "en": [
+     "Document scanner",
+     "Paper in. Clean PDF out. No ads, no account, works offline."
+    ],
+    "tr": [
+     "Belge tarayıcı",
+     "Kâğıdı çek, temiz PDF al. Reklam yok, hesap yok, internetsiz çalışır."
+    ],
+    "de": [
+     "Dokumentenscanner",
+     "Papier rein, sauberes PDF raus. Ohne Werbung, ohne Konto, auch offline."
+    ],
+    "fa": [
+     "اسکنر اسناد",
+     "کاغذ را اسکن کنید، PDF تمیز بگیرید. بدون تبلیغ، بدون حساب، آفلاین."
+    ],
+    "ar": [
+     "ماسح المستندات",
+     "صوّر الورقة واحصل على PDF نظيف. بلا إعلانات ولا حساب، يعمل دون إنترنت."
+    ],
+    "zh": [
+     "文档扫描",
+     "拍下纸张，得到清晰的 PDF。无广告、无需账号，可离线使用。"
+    ],
+    "es": [
+     "Escáner de documentos",
+     "Papel dentro, PDF limpio fuera. Sin anuncios ni cuenta, sin conexión."
+    ],
+    "hi": [
+     "दस्तावेज़ स्कैनर",
+     "कागज़ स्कैन करें, साफ़ PDF पाएं। बिना विज्ञापन और अकाउंट के, ऑफ़लाइन।"
+    ],
+    "fr": [
+     "Scanner de documents",
+     "Du papier au PDF net. Sans pub ni compte, hors ligne."
+    ],
+    "pt": [
+     "Scanner de documentos",
+     "Entra papel, sai um PDF limpo. Sem anúncios, sem conta, funciona offline."
+    ],
+    "it": [
+     "Scanner di documenti",
+     "Entra la carta, esce un PDF pulito. Niente pubblicità, niente account, funziona offline."
+    ],
+    "ru": [
+     "Сканер документов",
+     "Бумага на входе — чистый PDF на выходе. Без рекламы, без аккаунта, работает офлайн."
+    ],
+    "id": [
+     "Pemindai dokumen",
+     "Kertas masuk. PDF rapi keluar. Tanpa iklan, tanpa akun, berfungsi offline."
+    ]
+   }
+  },
+  {
    "id": "examencivique",
    "name": "Examen Civique Sans Stress",
    "tile": "#1f2b4d",
@@ -637,73 +704,6 @@
     "id": [
      "Peringatan kamera kecepatan",
      "Peringatan suara untuk kamera kecepatan, lampu merah, dan kecepatan rata-rata. Berfungsi offline."
-    ]
-   }
-  },
-  {
-   "id": "kitescan",
-   "name": "KiteScan",
-   "tile": "#311a63",
-   "on": "#ffffff",
-   "island": true,
-   "store": "",
-   "live": false,
-   "shots": [
-    "en",
-    "tr"
-   ],
-   "text": {
-    "en": [
-     "Document scanner",
-     "Paper in. Clean PDF out. No ads, no account, works offline."
-    ],
-    "tr": [
-     "Belge tarayıcı",
-     "Kâğıdı çek, temiz PDF al. Reklam yok, hesap yok, internetsiz çalışır."
-    ],
-    "de": [
-     "Dokumentenscanner",
-     "Papier rein, sauberes PDF raus. Ohne Werbung, ohne Konto, auch offline."
-    ],
-    "fa": [
-     "اسکنر اسناد",
-     "کاغذ را اسکن کنید، PDF تمیز بگیرید. بدون تبلیغ، بدون حساب، آفلاین."
-    ],
-    "ar": [
-     "ماسح المستندات",
-     "صوّر الورقة واحصل على PDF نظيف. بلا إعلانات ولا حساب، يعمل دون إنترنت."
-    ],
-    "zh": [
-     "文档扫描",
-     "拍下纸张，得到清晰的 PDF。无广告、无需账号，可离线使用。"
-    ],
-    "es": [
-     "Escáner de documentos",
-     "Papel dentro, PDF limpio fuera. Sin anuncios ni cuenta, sin conexión."
-    ],
-    "hi": [
-     "दस्तावेज़ स्कैनर",
-     "कागज़ स्कैन करें, साफ़ PDF पाएं। बिना विज्ञापन और अकाउंट के, ऑफ़लाइन।"
-    ],
-    "fr": [
-     "Scanner de documents",
-     "Du papier au PDF net. Sans pub ni compte, hors ligne."
-    ],
-    "pt": [
-     "Scanner de documentos",
-     "Entra papel, sai um PDF limpo. Sem anúncios, sem conta, funciona offline."
-    ],
-    "it": [
-     "Scanner di documenti",
-     "Entra la carta, esce un PDF pulito. Niente pubblicità, niente account, funziona offline."
-    ],
-    "ru": [
-     "Сканер документов",
-     "Бумага на входе — чистый PDF на выходе. Без рекламы, без аккаунта, работает офлайн."
-    ],
-    "id": [
-     "Pemindai dokumen",
-     "Kertas masuk. PDF rapi keluar. Tanpa iklan, tanpa akun, berfungsi offline."
     ]
    }
   },

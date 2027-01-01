@@ -116,7 +116,7 @@ html.avm-open { overflow: hidden; }
 .av-app .avs-copy h1 { font-size: clamp(36px, 4.6vw, 58px); line-height: 1.05; letter-spacing: -.035em; margin-bottom: 18px; text-wrap: balance; }
 .av-app .avs-copy p, .av-app .avs-copy li { text-align: start; -webkit-hyphens: manual; hyphens: manual; }
 :lang(ar).av-app h1, :lang(fa).av-app h1, :lang(hi).av-app h1, :lang(zh).av-app h1 { letter-spacing: 0; line-height: 1.25; }
-.av-app .avs-copy .hero a[href*="apps.apple.com"] { display: inline-flex; align-items: center; min-height: 50px; padding: 0 22px; margin-inline-end: 8px; border-radius: 14px; background: #ffc23a; color: #10283a; font-weight: 600; text-decoration: none; }
+.av-app .avs-copy .hero :is(a[href*="apps.apple.com"], a[href*="play.google.com"]) { display: inline-flex; align-items: center; min-height: 50px; padding: 0 22px; margin-block-end: 10px; margin-inline-end: 8px; border-radius: 14px; background: #ffc23a; color: #10283a; font-weight: 600; text-decoration: none; }
 .avs-art { position: sticky; top: 100px; display: grid; justify-items: center; align-items: end; min-height: 380px; padding: 44px 32px 0; border-radius: 34px; overflow: hidden; background: var(--tile); }
 .avs-art .avp-phone { width: min(260px, 82%); margin-bottom: -70px; }
 .avs-art .avs-icon { align-self: center; width: min(190px, 60%); height: auto; margin-bottom: 44px; border-radius: 22.5%; box-shadow: 0 30px 60px -24px rgb(8 28 42 / .5); }
@@ -159,7 +159,8 @@ body:not(.landing) > .avm:is(.avm-dark, .avm-auto) ~ main .avora-home { color: #
 .av-app .avs-copy :is(h1, h2) { color: #10283a; }
 .av-app .avs-copy h2 { font-size: clamp(22px, 2vw, 27px); line-height: 1.2; margin: 44px 0 10px; }
 .av-app .avs-copy .hero p { font-size: clamp(17px, 1.4vw, 19px); }
-.av-app .avs-copy .hero a[href*="apps.apple.com"] { color: #10283a !important; }
+.av-app .avs-copy .hero :is(a[href*="apps.apple.com"], a[href*="play.google.com"]) { color: #10283a !important; }
+.av-app .avs-copy .hero p:has(> a[href*="apps.apple.com"]) { text-align: start !important; }
 .av-app .avs-copy h1 span { color: #a83a12 !important; }
 .av-app .avs-copy .badge { display: inline-block; padding: 6px 14px; border-radius: 999px; background: #edf3f6; color: #10283a; border: 0; }
 .av-app .cta a { min-height: 50px; display: inline-flex; align-items: center; border-radius: 14px; }

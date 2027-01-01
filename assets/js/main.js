@@ -220,6 +220,8 @@
     // 3. Uygulamalar: mağazadakiler büyük, yakında çıkacaklar sade liste
     const live = APPS.filter((a) => a.status === "live"), next = APPS.filter((a) => a.status !== "live");
     const DOWN = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m-4.5-4.5L12 15l4.5-4.5M5 20h14"/></svg>';
+    const storeLink = (url, key) => url ? `<a class="store" href="${esc(url)}" rel="noopener">${DOWN}${esc(t(key))}</a>` : "";
+    const stores = (a) => a.googlePlay ? `<div class="stores">${storeLink(a.appStore, "app.appStore")}${storeLink(a.googlePlay, "app.googlePlay")}</div>` : storeLink(a.appStore, "app.appStore");
     const apps = `
       <section class="section apps" id="apps">
         <div class="wrap">
@@ -229,7 +231,7 @@
             <article class="app" id="${a.id}" style="--tile:${a.tile};--on:${a.on}">
               <div class="app-id">${appIcon(a)}<div><h3><a href="${appUrl(a)}"><bdi>${esc(a.name)}</bdi></a></h3><p>${esc(t(`apps.${a.id}.category`))}</p></div></div>
               <p class="tagline${t(`apps.${a.id}.tagline`).length > 70 ? " long" : ""}">${esc(t(`apps.${a.id}.tagline`))}</p>
-              ${a.appStore ? `<a class="store" href="${esc(a.appStore)}" rel="noopener">${DOWN}${esc(t("app.appStore"))}</a>` : ""}
+              ${stores(a)}
               <p class="app-meta">${platforms(a)}${a.android === "soon" ? ` · <bdi>Android</bdi>: ${esc(t("app.soon"))}` : ""}</p>
               <div class="app-art">${screenFor(a) ? phone(a) : `<img class="big-icon" src="/${esc(a.icon)}" alt="" width="512" height="512" loading="lazy" decoding="async">`}</div>
             </article>`).join("")}

@@ -32,6 +32,9 @@
 .card .tic.code { font-size: 12px; }
 .promo.hfr { background: #0d4a37; }
 .promo.hfr a.btn { background: #e8c976; color: #10170f; }
+.promo .btns { display: flex; flex-direction: column; gap: 10px; flex: none; margin-inline-start: auto; }
+.promo .btns .btn { margin: 0; text-align: center; justify-content: center; }
+@media (max-width: 640px) { .promo .btns { width: 100%; margin: 0; } }
 .promo .note { font-size: 13.5px; color: rgba(255,255,255,.75); margin-top: 6px; }
 .back { margin-top: 18px; }
 .updated { color: var(--muted); font-size: 13px; margin: 40px 0 0; }
