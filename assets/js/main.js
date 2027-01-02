@@ -254,7 +254,7 @@
           <div>
             <h2>${esc(t("books.title"))}</h2>
             <p class="lead">${esc(t("books.body"))}</p>
-            <div class="books-foot"><a class="btn btn-sun" href="${booksUrl}">${esc(t("books.cta"))}</a><span>${esc(t("books.soon"))}</span></div>
+            <div class="books-foot"><a class="btn btn-sun" href="${booksUrl}">${esc(t("books.cta"))}</a><a class="btn btn-glass" href="https://www.amazon.com/dp/B0HYKTJ8LT" rel="noopener">${esc(t("books.buy"))}</a></div>
           </div>
         </div>
       </section>`;
