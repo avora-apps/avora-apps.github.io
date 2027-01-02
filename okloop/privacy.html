@@ -21,9 +21,9 @@
   <header><img class="logo" src="icon.png" alt=""><a href="./">OKloop</a></header>
 
   <h1>Privacy Policy</h1>
-  <p class="meta">Effective December 7, 2026</p>
+  <p class="meta">Effective January 2, 2027</p>
 
-  <div class="card"><p><strong>In short:</strong> OKloop lets the people you choose know that you are OK. To do that, our server stores your name, your check-in settings and times, and the contacts you add. It sends you reminders and, if you miss a check-in or press SOS, sends your contacts a message by SMS, WhatsApp or email. Your location is used only if you turn it on, or when you press SOS. No ads, no analytics, no tracking, no in-app purchases. We never sell your data. You can delete everything in the app at any time.</p></div>
+  <div class="card"><p><strong>In short:</strong> OKloop lets the people you choose know that you are OK. To do that, our server stores your name, your check-in settings and times, and the contacts you add. It sends you reminders and, if you miss a check-in or press SOS, sends your contacts a message by email or Telegram. Your location is used only if you turn it on, or when you press SOS. No ads, no analytics, no tracking, no in-app purchases. We never sell your data. You can delete everything in the app at any time.</p></div>
 
   <p>This policy explains what information the OKloop app ("OKloop", "we", "us") handles, why, and the choices you have. It applies to the OKloop mobile app, the contact pages our server shows to your contacts, and this website. OKloop is made by Avora Apps (see section 15).</p>
 
@@ -33,7 +33,7 @@
     <li><strong>Your profile:</strong> the name you enter and, if you add it, your phone number</li>
     <li><strong>Your settings:</strong> reminder time, which days or how often, how long to wait before your contacts are told, whether all contacts are told at once, app language, time zone and country (the country is used to show the right local emergency number)</li>
     <li><strong>Emergency notes</strong>, only if you write them (for example where the spare key is, pets or medication)</li>
-    <li><strong>Your contacts:</strong> the name, phone number and/or email address of each person you add, their language, their order, and whether they confirmed, are pending or declined</li>
+    <li><strong>Your contacts:</strong> the name and email address of each person you add, their language, their order, and whether they confirmed, are pending or declined. If a contact turns on Telegram alerts, also the ID of their Telegram chat with our bot</li>
   </ul>
 
   <h2>2. Check-ins, mood and alerts</h2>
@@ -53,16 +53,16 @@
   <h2>5. What your contacts see and receive</h2>
   <p>When you add a contact, we send them one message asking whether they agree to be your contact. Only contacts who confirm receive alerts, and they can stop at any time with "No thanks" on their page.</p>
   <p>Confirmed contacts can open a page that shows your name, the time of your last check-in, the mood you chose, when your next check-in is expected, whether you paused check-ins and, if you entered your phone number, a button to call you. Your emergency notes are shown <strong>only during an alert</strong> (a missed check-in or SOS). Your location is shown during an alert only if location sharing is on; the place where you pressed SOS is always shared. The location appears as coordinates with a link to Google Maps, which opens Google Maps only if your contact taps it.</p>
-  <p><strong>Information about your contacts:</strong> we use your contacts' names and phone numbers or email addresses only to send them the confirmation message and your alerts. Please add only people who know you are adding them.</p>
+  <p><strong>Information about your contacts:</strong> we use your contacts' names, email addresses and, if they turned it on, Telegram chat IDs only to send them the confirmation message and your alerts. Please add only people who know you are adding them.</p>
 
   <h2>6. Messages to your contacts</h2>
   <p>To deliver messages we use:</p>
   <ul>
-    <li><strong>Twilio</strong> (Twilio Inc.) for SMS</li>
-    <li><strong>WhatsApp Business Platform</strong> (Meta Platforms Ireland Ltd.) for WhatsApp messages</li>
     <li><strong>Resend</strong> (Resend, Inc.) for email</li>
+    <li><strong>Telegram</strong> (Telegram Messenger Inc., through the Telegram Bot API) for messages to contacts who chose Telegram</li>
   </ul>
-  <p>They receive the recipient's phone number or email address and the message text, which includes your name and a link to the contact page. We keep a delivery log (recipient, channel, message text, time and whether it was delivered) to make sure alerts get through and to fix problems.</p>
+  <p>Resend receives the recipient's email address, Telegram the recipient's chat ID, and both receive the message text, which includes your name and a link to the contact page. We keep a delivery log (recipient, channel, message text, time and whether it was delivered) to make sure alerts get through and to fix problems.</p>
+  <p><strong>Telegram is optional.</strong> A contact who has confirmed can tap the Telegram button on their page and start our bot. Only then do we store their chat ID and send them alerts there as well. They can stop this at any time by sending <em>/stop</em> to the bot or by blocking it. Telegram handles these messages under its own <a href="https://telegram.org/privacy" rel="noopener">privacy policy</a>.</p>
 
   <h2>7. Legal basis (GDPR)</h2>
   <ul>
@@ -73,14 +73,14 @@
   </ul>
 
   <h2>8. Abuse prevention</h2>
-  <p>To stop misuse, for example sending many messages to strangers, our server counts requests per IP address, per user and per phone number for a short time (at most one hour). These counters are kept only in memory and are not saved. We also limit how many contacts you can add and how often a confirmation message can be sent again.</p>
+  <p>To stop misuse, for example sending many messages to strangers, our server counts requests per IP address, per user and per contact address for a short time (at most one day). These counters are kept only in memory and are not saved. We also limit how many contacts you can add and how often a confirmation message can be sent again.</p>
 
   <h2>9. How long we keep data</h2>
   <ul>
     <li><strong>Message delivery logs:</strong> 30 days, then deleted automatically</li>
     <li><strong>Check-in and event history:</strong> 180 days, then deleted automatically</li>
     <li><strong>Your profile, settings, notes, latest location and contacts:</strong> until you delete them or your account</li>
-    <li><strong>A contact:</strong> until you remove them or delete your account. If they decline, the contact stays marked as declined, so they are not asked again, until you remove them.</li>
+    <li><strong>A contact:</strong> until you remove them or delete your account. Their Telegram chat ID is deleted earlier if they stop or block the bot or decline. If they decline, the contact stays marked as declined, so they are not asked again, until you remove them.</li>
   </ul>
   <p><strong>Deleting your account:</strong> <em>Settings → Delete my account</em> immediately deletes your profile, contacts, history and delivery logs from our server. After that, no reminders or alerts are sent for you. See also <a href="delete.html">how to delete your data</a>.</p>
 
@@ -100,12 +100,11 @@
   <ul>
     <li><strong>Google Cloud</strong> (Google LLC, United States region): runs our server and database</li>
     <li><strong>Expo, Apple, Google:</strong> push notifications</li>
-    <li><strong>Twilio:</strong> SMS</li>
-    <li><strong>Meta (WhatsApp Business Platform):</strong> WhatsApp messages</li>
     <li><strong>Resend:</strong> email</li>
+    <li><strong>Telegram</strong> (Telegram Messenger Inc., Telegram Bot API): messages to contacts who chose Telegram</li>
     <li><strong>Apple App Store / Google Play:</strong> app distribution</li>
   </ul>
-  <p>Each provider processes data only to provide its service to us, under a data processing agreement or its own privacy policy. Some of them are based in the United States; these transfers rely on the EU-U.S. Data Privacy Framework or the European Commission's standard contractual clauses. All communication between the app, our server and these providers uses encrypted HTTPS connections.</p>
+  <p>Each provider processes data only to provide its service to us, under a data processing agreement or its own privacy policy. Some of them are based in the United States; these transfers rely on the EU-U.S. Data Privacy Framework or the European Commission's standard contractual clauses. Messages go through Telegram only for contacts who started our bot themselves; Telegram processes them under its own privacy policy. All communication between the app, our server and these providers uses encrypted HTTPS connections.</p>
 
   <h2>13. Your rights</h2>
   <p><strong>Under the GDPR</strong> you have the right to access your data (Art. 15), rectification (Art. 16), erasure (Art. 17), restriction (Art. 18), data portability (Art. 20), to object (Art. 21), and to withdraw consent at any time without affecting earlier processing (Art. 7(3)). You can also complain to a supervisory authority (Art. 77). The authority responsible for us is the Hessian Commissioner for Data Protection and Freedom of Information (Hessischer Beauftragter für Datenschutz und Informationsfreiheit, HBDI), Gustav-Stresemann-Ring 1, 65189 Wiesbaden, Germany. You may also contact the authority where you live.</p>
